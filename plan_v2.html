@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国考33天冲刺计划 v2 · 复盘完整版（10.27–11.29）</title>
+<style>
+  :root{
+    --ink:#1f2430; --sub:#5a6272; --line:#e3e6ee; --bg:#f6f7fb; --card:#ffffff;
+    --red:#c0392b; --redbg:#fdeeec; --blue:#1f4e78; --bluebg:#eaf1f8;
+    --green:#1e7d4f; --greenbg:#e9f5ef; --amber:#9a6b00; --amberbg:#fdf5e0; --purple:#5b3fa8; --purplebg:#f0ebfa;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; font-size:15px;}
+  .wrap{max-width:900px; margin:0 auto; padding:18px 14px 60px;}
+  h1{font-size:22px; line-height:1.4; margin-bottom:4px;}
+  h2{font-size:19px; margin:34px 0 12px; padding-left:10px; border-left:5px solid var(--blue);}
+  h3{font-size:16px; margin:20px 0 8px;}
+  p{margin:8px 0;}
+  .meta{color:var(--sub); font-size:13px; margin-bottom:14px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:12px 0;}
+  .tag{display:inline-block; font-size:12px; padding:1px 9px; border-radius:10px; margin:0 6px 6px 0; vertical-align:middle;}
+  .t-red{background:var(--redbg); color:var(--red);} .t-blue{background:var(--bluebg); color:var(--blue);}
+  .t-green{background:var(--greenbg); color:var(--green);} .t-amber{background:var(--amberbg); color:var(--amber);}
+  .t-purple{background:var(--purplebg); color:var(--purple);}
+  table{width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px; background:#fff;}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  th{background:var(--bluebg); color:var(--blue); font-weight:600; white-space:nowrap;}
+  tr:nth-child(even) td{background:#fafbfe;}
+  .goal{font-size:12px; color:var(--sub); margin-top:6px; padding:6px 10px; background:var(--bg); border-left:3px solid #b8c2d8; border-radius:0 6px 6px 0;}
+  .goal b{color:var(--blue);}
+  .hl{background:linear-gradient(transparent 62%, #fff3b8 62%); font-weight:600;}
+  .big{font-size:17px; font-weight:700;}
+  ul,ol{padding-left:22px; margin:6px 0;}
+  li{margin:5px 0;}
+  .score-box{display:flex; gap:10px; flex-wrap:wrap; margin:12px 0;}
+  .score-item{flex:1 1 150px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; text-align:center;}
+  .score-item .num{font-size:26px; font-weight:800; color:var(--blue);}
+  .score-item .lbl{font-size:12px; color:var(--sub);}
+  .phase{border-left:4px solid var(--blue);}
+  .warn{background:var(--redbg); border:1px solid #f3c4bd; border-radius:10px; padding:12px 14px; margin:10px 0;}
+  .tip{background:var(--greenbg); border:1px solid #bfe3d0; border-radius:10px; padding:12px 14px; margin:10px 0;}
+  .chat{background:var(--purplebg); border:1px solid #d8ccf2; border-radius:10px; padding:12px 14px; margin:10px 0;}
+  code, .cmd{background:#eef1f7; border:1px solid var(--line); border-radius:6px; padding:1px 7px; font-size:13px; font-family:Consolas,monospace; color:var(--purple);}
+  .divider{height:1px; background:var(--line); margin:26px 0;}
+  .footnote{color:var(--sub); font-size:12.5px;}
+  @media print{ body{background:#fff;} .card{border:1px solid #ccc; page-break-inside:avoid;} }
+  @media (max-width:600px){ body{font-size:14px;} table{font-size:12px;} th,td{padding:5px 6px;} .score-item .num{font-size:22px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>国考33天冲刺计划 <span style="color:var(--blue)">v2 · 复盘完整版</span></h1>
+<div class="meta">10.27 – 11.29 ｜ 目标：总分 130+（行测 70 ＋ 申论 60，140 算突破）｜ 基线：限时模考 53.1 → 补做后 58.7 ｜ 捆绑技能：行测复盘一体版 ＋ 花生十三 ＋ 朱批录错题本 ＋ 申论复盘一体版</div>
+
+<div class="tip">
+<b>这版和 v1 的唯一区别：复盘不再是"你自己扛"。</b><br>
+你说过懒得复盘——看解析懂了就跳过，本质是因为复盘里<b>最重的三块活（归因、整理、汇总）都压在你身上</b>。v2 把分工改了：<span class="hl">你只做"标记"和"隔天重做"这两件替不了的事（每天 ≤ 15 分钟），讲解、错因卡、重复错误榜、改排期、申论批改，全部我来干</span>。你复盘时给我的时间上限是 1 小时，够我把一套卷盘透。
+</div>
+
+<h2>〇、分数账：130 从哪来</h2>
+<div class="score-box">
+  <div class="score-item"><div class="num">70</div><div class="lbl">行测目标</div></div>
+  <div class="score-item"><div class="num">60</div><div class="lbl">申论目标</div></div>
+  <div class="score-item"><div class="num">127</div><div class="lbl">岗位去年进面分</div></div>
+  <div class="score-item"><div class="num">+11.3</div><div class="lbl">行测缺口（58.7→70）</div></div>
+</div>
+<table>
+<tr><th>增量来源</th><th>预计贡献</th><th>怎么来</th><th>服务目标</th></tr>
+<tr><td><b>复盘挖"会做却丢的分"</b></td><td>+4~5</td><td>你 53 分里藏着大量"△题"（蒙对/二选一/超时）——这是全网复盘帖公认的金矿，53→70 的大半增量在这</td><td>行测 70 的第一支柱，且<b>零新增学习量</b>，纯靠盘</td></tr>
+<tr><td><b>资料分析限时提速</b></td><td>+3~4</td><td>截位直除练到条件反射（花生十三体系），20 题从"没时间做全"到 25–28 分钟做完且正确率 80%+</td><td>资料是投入产出比最高的模块（网搜多源一致），分值密度最高必须先做先对</td></tr>
+<tr><td><b>蒙题区碎片背</b></td><td>+3~4</td><td>政治理论 20 题约 14 分：每天 15 分钟碎片背高频，正确率从 25%（纯蒙）拉到 45%；数量 2h 速成 4 类必拿题型＋其余统一蒙</td><td>不系统学（你已决定），只捡性价比最高的碎片分</td></tr>
+<tr><td><b>申论小题踩点</b></td><td>小题 34</td><td>你跟过袁东系统课，底子在；每天 1–2 道小题发我批改，练"90% 答案来自材料"的踩点手感</td><td>申论 60 = 小题 34 ＋ 大作文 24</td></tr>
+<tr><td><b>大作文不跑偏</b></td><td>作文 24</td><td>提纲多练＋全文只写 3 篇；中心论点三步走（盯题干→盯针对性材料→扫小题没用过的段落），保二类文上沿</td><td>大作文 30 分里，跑偏是最大扣分项，结构稳就赢一半</td></tr>
+</table>
+<p class="footnote">注：国考只是练手＋给央国企笔试铺路，省考才是退路——所以整个计划<b>不追求知识全覆盖</b>，只追"这三十三天能涨的每一分"。</p>
+
+<h2>一、33 天总节奏（四阶段）</h2>
+<div class="card phase">
+<h3>阶段① 10.27–11.2 ｜ 限时提速 ＋ 申论小题回炉 <span class="tag t-blue">地基周</span></h3>
+<ul>
+<li><b>行测主线</b>：资料分析每天 2 篇限时（目标 8 分钟/篇内），用花生十三的截位直除＋先扫选项再列式；言语/判断各 20 题保手感。三大模块你 3–6 月有底子，这周只做一件事：把"会做"变成"限时内做对"。</li>
+<li><b>申论主线</b>：每天 1–2 道小题（归纳概括/综合分析轮着来），做完拍照发我批改——我按"材料→点池→你的作答逐条评点"给你档位，你只管写。</li>
+<li><b>碎片</b>：政治理论 15 分钟/天（高频会议表述＋政策逻辑，网搜确认 2025 起独立 20 题约 14 分，要理解不能死背，但咱只做碎片版）。</li>
+<div class="goal">▸ 服务目标：把 58.7 里的"虚分"坐实——资料提速是行测 70 的确定性来源；申论小题回炉直接锁定 34 分底盘。</div>
+</ul>
+</div>
+
+<div class="card phase" style="border-color:#5b3fa8">
+<h3>阶段② 11.3–11.9 ｜ 弱点专项 ＋ 数量蒙题 2h ＋ 大作文启动 <span class="tag t-purple">补枪周</span></h3>
+<ul>
+<li>用第一周的复盘数据（我出的"重复错误榜"）定专项：哪个错因重复最多就练哪个，<b>不平均用力</b>。</li>
+<li>数量关系只花 2 小时速成 4 类必拿题型（工程/利润/和差倍比/基础行程——花生十三"挑 5 类"策略的压缩版），其余考场统一蒙同一选项。</li>
+<li>大作文启动：先学审题搭框架，<b>每 2 天一个提纲（标题＋开头＋3 个分论点）</b>，全文这周只写 1 篇发我批。</li>
+<div class="goal">▸ 服务目标：把阶段①暴露的 2–3 个"重复问题"打掉（复盘帖原话：不需要一周解决所有短板，只要同一错误下次少出现一次）；数量 2h 换考场上 5–8 分钟的确定性取舍。</div>
+</ul>
+</div>
+
+<div class="card phase" style="border-color:#1e7d4f">
+<h3>阶段③ 11.10–11.23 ｜ 整卷期 <span class="tag t-green">实战周×2</span></h3>
+<ul>
+<li><b>行测整卷 6 套</b>：11.1 / 11.8 / 11.11 / 11.14 / 11.18 / 11.21（两天一套，中间那天盘卷＋专项）。</li>
+<li><b>申论整卷 1 次</b>：11.22 下午 14:00–17:00 全真，对齐考试生物钟（上午行测 9:00–11:00、下午申论 14:00–17:00，中途不中断不查资料——网搜多源一致强调）。</li>
+<li>每套卷后走下面的【一套卷复盘 SOP】（我来干重活）。做题顺序 11.1 试、<b>11.14 锁死</b>，之后不再换。</li>
+<div class="goal">▸ 服务目标：整卷练的不是知识是<b>节奏</b>——时间分配、涂卡、取舍。复盘帖说的"考场暴露问题全写下来→专项回补→下一套检查有没有改掉"，就是这个循环。</div>
+</ul>
+</div>
+
+<div class="card phase" style="border-color:#9a6b00">
+<h3>阶段④ 11.24–11.28 ｜ 减量保温 ＋ 考前清单 <span class="tag t-amber">收口周</span></h3>
+<ul>
+<li>不再刷新题（网搜确认：考前一周只做三件事——回归错题本、保持手感、调生物钟）。</li>
+<li>每天：一组资料＋一组言语保手感 ＋ 翻<b>考前提醒清单</b>（我从你 33 天错因卡里提炼的"重复两次以上错误"单页）＋ 公式 A4 随手翻 ＋ 政治理论时政集中过一遍。</li>
+<li>作息切到考试节奏：早上 9 点进入行测状态。11.28 早睡，11.29 上场（<b>注意今年新规：开考 15 分钟后禁止入场，务必提前到</b>）。</li>
+<div class="goal">▸ 服务目标：把 33 天攒的分"守住"，不折腾新东西；考前提醒清单=你上考场前唯一要看的一张纸。</div>
+</ul>
+</div>
+
+<h2>二、复盘协作 SOP（v2 核心：你 15 分钟，我 1 小时）</h2>
+
+<div class="card">
+<h3>2.1 分工表 —— 哪些活是你的，哪些是我的</h3>
+<table>
+<tr><th style="width:18%">谁</th><th>做什么</th><th style="width:16%">耗时</th></tr>
+<tr><td><b>你</b></td><td><b>①三色标记</b>（对完答案立刻做）：✗ 错题 / △ 蒙对·二选一·超时 / ✓ 思路清楚秒过直接跳。✓ 的题从此不碰。<br><b>②隔天重做</b>：第二天遮答案，把我标了"重点"的题重做一遍（仍不会=知识点没补上；会但慢=熟练度不够；连续两次快速做对=移出清单）。<br><b>③把标记的卷子发我</b>：拍照或报题号＋你的答案，丢给我就行。</td><td>①5 分钟<br>②10 分钟<br>③顺手</td></tr>
+<tr><td><b>我（小灯）</b></td><td>①<b>逐题诊断</b>：按"行测复盘"流程，先问你当时怎么想的（还原考场路径，才知道错在哪一步——这是复盘帖强调的关键动作），再完整讲解；你说"讲吧"我就直接讲，不逼你回忆。<br>②<b>错因归类＋错因卡</b>：每题归到四类（知识盲区 / 审题失误 / 计算失误 / 时间不够），写成错题卡存档（题型、正确答案、你的答案、错因、知识点、二刷状态、复习建议）。<br>③<b>重复错误榜</b>：同一错因出现 2 次以上自动上榜——这就是你真正要解决的问题（题目会换，问题不会自己消失）。<br>④<b>改排期</b>：结论直接接到训练上——比如发现"资料计算慢"→我明天就给你加截位估算专项；发现"言语总被程度过重的选项带走"→我找同类题给你对比。<br>⑤<b>申论批改</b>：小题/大作文发我，我按材料→点池→逐条评点给档位＋改法。<br>⑥<b>周日 5 问</b>：我提问你口头答，我记录。</td><td>我干<br>≤1h</td></tr>
+</table>
+<div class="goal">▸ 服务目标：把你最讨厌的"写一堆字、看解析就过"整个砍掉——你的复盘动作只剩<b>标记、说思路（或不说）、重做</b>三件，其余全自动外包给我。这正是粉笔复盘帖说的"自己先想、对照答案固化思路"和 60→80 帖说的"复盘=给下一轮训练下指令"，只是执行人换成了我。</div>
+</div>
+
+<div class="card">
+<h3>2.2 一套卷复盘流程（整卷期每天版，总计约 1 小时——我干活，你只出现在①和④）</h3>
+<table>
+<tr><th style="width:10%">步</th><th>内容</th><th style="width:14%">谁·耗时</th></tr>
+<tr><td>①</td><td>对答案＋三色标记</td><td>你 · 5min</td></tr>
+<tr><td>②</td><td><b>筛选</b>：✓ 全跳过；✗△ 每题你只说一件事——当时怎么选的（一句话，说不出来就跳过，我会说"讲吧"）。<br><b>逐题诊断</b>：资料分析先分"慢还是错"（错→圈时间/主体/单位/问法对照列式，找掉链子的一环；慢→三病灶：公式生/找数慢/算得磨蹭）；言语找文段依据不记答案，错题压成一句短总结；图推只记"看到什么先试什么"；定义判断比二选一两个选项差在哪个限定上；逻辑判断重点弄懂<b>那个看起来也对的干扰项为什么不够</b>；数量只盘"值不值得做"；政治理论从一道题延伸主题核心概念进碎片时间。</td><td>我 · 40min</td></tr>
+<tr><td>③</td><td><b>产出三样东西</b>：错因卡存档 ＋ 每题一句"下次动作"（写"先圈比较时间"这种可执行的话，不写"以后认真"） ＋ 更新重复错误榜。</td><td>我 · 10min</td></tr>
+<tr><td>④</td><td><b>结论接训练</b>：我直接改你明天的排期（加专项/减题量），告诉你明天只优先解决哪 1–2 件事。</td><td>我 · 5min</td></tr>
+<tr><td>⑤</td><td><b>隔天重做</b>：遮答案重做我标的题。</td><td>你 · 10min（第二天）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>2.3 每周日 5 问（11.1 / 11.8 / 11.15 / 11.22 晚，10 分钟）</h3>
+<p>我来问、你口头答、我记录并出下周重点。这 5 问是全网复盘帖收敛后的最小集：</p>
+<ol>
+<li>这周最常重复的错误是什么？</li>
+<li>哪些题是会做却没拿到分的？</li>
+<li>哪个模块最拖时间？</li>
+<li>哪些调整已经有效（下周保留）？</li>
+<li>下周只优先解决哪 2–3 件事？</li>
+</ol>
+<div class="goal">▸ 服务目标：一周只抓两三个核心问题，比列一长串缺点更容易真的改变（截图原话）；同时给我数据出"考前提醒清单"。</div>
+</div>
+
+<div class="chat">
+<b>💬 你实际怎么用（口令卡，存手机备忘录）：</b>
+<ul>
+<li>单题：发题＋<code>行测复盘 我选B，参考答案D</code> → 我先问你思路再讲；不想回忆就写<code>讲吧</code>。</li>
+<li>整页/整卷：直接甩图＋<code>帮我盘了</code> → 我按整页错题流程：列清单（共X题/可判定Y/错Z/待核对W）→逐题诊断→错因卡→重复错误榜。</li>
+<li>申论：小题/大作文发我＋<code>申论批改</code> → 我给档位＋逐条改法；写完限时重写同类型题（复盘帖强调：知道怎么改≠考场写得完）。</li>
+<li>每日打卡：晚上一句话，如<code>言语4错 判断8错 资料3错</code> → 我记录＋点出明天先补哪块。</li>
+<li>周日：发<code>周日5问</code> → 我开始问。</li>
+<li>考前（11.24 起）：发<code>考前清单</code> → 我把 33 天重复错误榜浓缩成一页纸给你。</li>
+</ul>
+</div>
+
+<h2>三、考场作战表（11.1 试运行，11.14 锁死）</h2>
+<div class="card">
+<table>
+<tr><th>顺序</th><th>模块</th><th>限时</th><th>策略（花生十三体系＋你的情况）</th></tr>
+<tr><td>1</td><td>政治理论＋常识</td><td><b>10 min</b></td><td>会就选不会就蒙，单题 ≤30 秒，绝不纠结。你的目标不是做对是"不耗时间＋蒙出 12–15 题"。</td></tr>
+<tr><td>2</td><td><b>资料分析</b></td><td><b>28 min</b></td><td>分值密度最高，必须先做且做对。截位直除＋动笔前先扫选项（差距开不开、上行下行）。每篇前 4 题必须稳吃，第 5 题（综合分析）果断。做完立刻涂卡。</td></tr>
+<tr><td>3</td><td>判断推理</td><td>35 min</td><td>图推卡住 30 秒没规律就跳（到点跳题要在整卷里练成习惯）；定义判断圈主体/条件/方式/结果；逻辑判断重点抓论证链。</td></tr>
+<tr><td>4</td><td>言语理解</td><td>32 min</td><td>逻辑填空两词都能放→比程度/对象/感情色彩；主旨题选"真正的主旨"不是"说得对的话"；防"表述没毛病但偏离中心"的选项。</td></tr>
+<tr><td>5</td><td>数量关系</td><td>剩余 10 min</td><td>只挑 4 类必拿题型（工程/利润/和差倍比/基础行程），其余<b>统一蒙同一选项</b>（别空着，全蒙同期望≈3题，比你零散乱蒙多近1题）。没思路的超 40 秒直接蒙。</td></tr>
+</table>
+<p><b>涂卡纪律</b>：分两次涂（资料做完一次、言语判断做完一次），绝不留到最后 10 分钟。<span class="tag t-red">硬纪律</span></p>
+<div class="goal">▸ 服务目标：三大模块（资料17-18题＋判断29-30＋言语27-28）贡献 ~47-49 分，是这个计划的地基；顺序固定后考场上零决策成本。</div>
+</div>
+
+<h2>四、申论速成路径（60 分打法）</h2>
+<div class="card">
+<h3>4.1 小题（目标 34/70）——你跟过袁东，底子在，练"踩点"就够</h3>
+<ul>
+<li><b>节奏</b>：阶段①②每天 1–2 道小题，阶段③每周 2–3 道，题目清一色挑真题。</li>
+<li><b>动作</b>：限时 8–12 分钟读材料勾关键词 → 15 分钟成文 → <b>发我批改</b>。我按"题干责任清单→材料点池→你的作答逐条评点（材料依据→命中→缺口→改法）"给档位。</li>
+<li><b>核心原则</b>（网搜多源一致）：90% 答案来自材料，问什么答什么，下笔保留材料原话原词；公文题先过格式关。</li>
+<li><b>盘法</b>（截图方法论）：不只数漏了几个点——反推得分点来自材料哪一句、原句经过怎样的概括、几个零散信息为什么归到同一层；漏点/找到但概括不准/要点齐但层次乱/表达口语化占字多，四种问题改法完全不同，我批改时会告诉你是哪种。</li>
+</ul>
+<h3>4.2 大作文（目标 24/30）——提纲多练，全文只写 3 篇</h3>
+<ul>
+<li><b>中心论点三步走</b>：盯紧题干 → 盯紧针对性材料 → 扫一眼前面小题没用过的段落（截图方法）。</li>
+<li><b>分论点</b>：并列或排比，修辞尽量从题干抠原句；论据从不同侧面给分论点做注脚（材料里的案例就是现成论据，别浪费）。</li>
+<li><b>节奏</b>：11.2 启动，每 2 天一个提纲；全文 3 篇（11.8 / 11.18 / 11.22 整卷）都发我批——跑偏是最大扣分项，结构稳＋立意不偏就保二类文上沿。</li>
+</ul>
+<h3>4.3 考场节奏（11.22 整卷对齐）</h3>
+<p>材料阅读 ≤50 分钟（先看题目再读材料），作答留足 130 分钟；每答完一题用 1 分钟自查：字数达标？分条？有没有口语化？字迹不求漂亮求工整。</p>
+<div class="goal">▸ 服务目标：申论很难客观自评，所以全程走"你写→我批→你限时改"的闭环，用外部批改代替你自己的复盘（这正是你申论复盘中欠的那块，外包给我）。</div>
+</div>
+
+<h2>五、应急规则（医院 · 秋招 · 断档）</h2>
+<div class="card">
+<table>
+<tr><th>情况</th><th>执行</th><th>服务目标</th></tr>
+<tr><td><b>去医院陪爸爸</b></td><td>只做<b>保底包 ≤50 分钟</b>：资料 1 篇（8min）＋言语 10 题（12min）＋政治理论碎片 15min＋错题重做 10min。候诊、路上都能拆着做。</td><td>保住"每天不间断"的心理线，绝不因单日减量产生摆烂感</td></tr>
+<tr><td><b>秋招笔试/面试日</b></td><td>笔试本身就是行测练习（完事把蒙的题发我盘）；面试日只做保底包。当天不补其他进度。</td><td>秋招不中断，但不再为它留整块时间</td></tr>
+<tr><td><b>投简历</b></td><td>压缩到碎片时间批量投（电梯/排队 10 分钟一批），<b>主线让位给考公</b>——这是你自己决定的 33 天主次。</td><td>秋招是保底，考公是主线，互不抢时间</td></tr>
+<tr><td><b>连断两天</b></td><td>只补"错题重做"30 分钟，其他进度<b>不补</b>，直接从当天继续。欠账才是放弃的开始。</td><td>防"补进度"幻觉导致整周崩盘</td></tr>
+<tr><td><b>状态崩溃想摆烂</b></td><td>直接跟我说，我陪你聊——该切轻量切轻量，但注意：你只是吐槽时我不会动你的排期。</td><td>33 天是马拉松不是冲刺跑，情绪也是分数的一部分</td></tr>
+</table>
+</div>
+
+<h2>六、每日骨架（可滑动模板，实际以后我每天早上给你当日版）</h2>
+<div class="card">
+<table>
+<tr><th>时段</th><th>内容</th><th>时长</th></tr>
+<tr><td>早上</td><td>政治理论碎片背（高频会议表述＋时政，饭前后皆可）</td><td>15 min</td></tr>
+<tr><td>上午主块</td><td>当日主线（专项/整卷/申论小题——按四阶段走）</td><td>2–2.5 h</td></tr>
+<tr><td>下午主块</td><td>当日副线（言语判断保手感 / 申论批改回改 / 大作文提纲）</td><td>1.5–2 h</td></tr>
+<tr><td>晚上</td><td>对答案＋标记（5min）→ 发我复盘（我干）→ 明日任务我列给你</td><td>你 ≤15 min</td></tr>
+<tr><td>机动</td><td>医院/笔试/面试按应急规则替换</td><td>—</td></tr>
+</table>
+<p class="footnote">每天学多少、干什么，我会按你前一晚的复盘结果动态调——你不用自己排，早上打开对话看当日版就行。</p>
+</div>
+
+<div class="warn">
+<b>最后三句实话：</b><br>
+1. 130 在账上是算得出来的，但它成立的前提是<b>复盘闭环真的转起来</b>——这套 v2 里你的部分已经轻到不能再轻（每天 ≤15 分钟），剩下的全在我，你只管把卷子丢过来。<br>
+2. 数量、常识、政治理论<b>永远不回头系统学</b>，任何"要不还是补一下"的念头都直接否掉——性价比已算过账。<br>
+3. 国考是练手＋央国企笔试的陪练，省考才是本命战场。稳住节奏，考完当晚把考场暴露的问题发我，省考接着用这套循环。
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三大模块速回炉宝典 · 刘雪国考冲刺</title>
+<style>
+  :root{
+    --bg:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --zi:#eef2ff; --zi-b:#6366f1;      /* 资料分析 紫 */
+    --pan:#ecfdf5; --pan-b:#10b981;    /* 判断推理 绿 */
+    --yan:#fff7ed; --yan-b:#f59e0b;    /* 言语理解 橙 */
+    --red:#fee2e2; --red-b:#ef4444;    /* 重点/易错 红 */
+    --ok:#dcfce7; --ok-b:#22c55e;      /* 已会 绿 */
+    --card:#f8fafc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:15px}
+  .wrap{max-width:920px;margin:0 auto;padding:18px 16px 80px}
+  header{background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;border-radius:14px;padding:22px 22px;margin-bottom:18px}
+  header h1{margin:0 0 6px;font-size:23px}
+  header p{margin:4px 0;opacity:.92;font-size:13.5px}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:9;display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin-bottom:18px}
+  nav a{flex:1;min-width:108px;text-align:center;text-decoration:none;color:#fff;font-size:13px;padding:8px 6px;border-radius:8px;font-weight:600}
+  nav a.m1{background:var(--zi-b)} nav a.m2{background:var(--pan-b)} nav a.m3{background:var(--yan-b)}
+  .mod{margin:26px 0 8px;padding:12px 16px;border-radius:12px;font-weight:800;font-size:18px;color:#fff}
+  .mod.z{background:var(--zi-b)} .mod.p{background:var(--pan-b)} .mod.y{background:var(--yan-b)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin:12px 0}
+  .card h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .tag.know{background:var(--ok);color:#15803d}     /* 已会 */
+  .tag.new{background:var(--red);color:#b91c1c}     /* 从零补 */
+  .tag.key{background:var(--zi);color:var(--zi-b)}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#eef2f7;font-weight:700}
+  .formula{background:#0f172a;color:#e2e8f0;font-family:"Cascadia Code",Consolas,monospace;padding:10px 12px;border-radius:8px;font-size:14px;margin:8px 0;overflow-x:auto}
+  .tip{background:#fffbeb;border-left:4px solid var(--yan-b);padding:8px 12px;font-size:13px;margin:8px 0;border-radius:0 8px 8px 0}
+  .warn{background:#fef2f2;border-left:4px solid var(--red-b);padding:8px 12px;font-size:13px;margin:8px 0;border-radius:0 8px 8px 0}
+  .easy{background:var(--ok);border-left:4px solid var(--ok-b);padding:8px 12px;font-size:13px;margin:8px 0;border-radius:0 8px 8px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}nav a{min-width:90px}}
+  .pill{display:inline-block;background:#eef2f7;border-radius:6px;padding:2px 8px;margin:2px;font-size:12.5px}
+  .step{background:#fff;border:1px dashed var(--zi-b);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:13.5px}
+  .mono{font-family:Consolas,monospace}
+  .small{font-size:12.5px;color:var(--muted)}
+  .sec{font-weight:700;font-size:15px;margin:14px 0 4px;color:var(--zi-b)}
+  .sec.p{color:var(--pan-b)} .sec.y{color:var(--yan-b)}
+  .kou{background:var(--zi);color:var(--zi-b);font-weight:700;padding:6px 10px;border-radius:8px;font-size:13.5px;margin:8px 0;display:inline-block}
+  footer{margin-top:40px;padding:16px;background:#f1f5f9;border-radius:12px;font-size:13px;color:var(--muted)}
+  @media print{body{font-size:11px}nav{display:none}.card{break-inside:avoid}header{background:#4f46e5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>三大模块速回炉宝典</h1>
+  <p>📌 适用：刘雪 · 国考冲刺（11.29 考试）· 公式/规律/速算全忘，资料分析目前只会求基期</p>
+  <p>📌 用法：手机存一份随时翻；打印 A4 双面带去医院/考场候考。配合《33天计划v2》的"小灯主导"复盘用。</p>
+  <p>📌 标记说明：<span class="tag know">已会</span> 你本来就懂、过一遍即可；<span class="tag new">从零补</span> 全忘的，先背公式卡再做题。</p>
+</header>
+
+<nav>
+  <a class="m1" href="#z">📊 资料分析</a>
+  <a class="m2" href="#p">🔍 判断推理</a>
+  <a class="m3" href="#y">🗣 言语理解</a>
+</nav>
+
+<!-- ===================== 资料分析 ===================== -->
+<div class="mod z" id="z">📊 模块一 · 资料分析（20题/4篇，目标25–30分钟，正确率冲90%+）</div>
+
+<div class="card">
+  <h3>① ABRX 四要素 <span class="tag key">万能底座</span></h3>
+  <p class="small">资料分析 90% 的题本质都是"已知两个量，求另外两个"。先把这四个符号刻进脑子：</p>
+  <table>
+    <tr><th>符号</th><th>含义</th><th>别名</th><th>互推公式</th></tr>
+    <tr><td><b>A</b></td><td>现期量</td><td>今年/本期</td><td>A = B × (1+R)</td></tr>
+    <tr><td><b>B</b></td><td>基期量</td><td>去年/上期</td><td>B = A / (1+R)</td></tr>
+    <tr><td><b>R</b></td><td>增长率</td><td>增速/幅度</td><td>R = (A−B)/B = X/B</td></tr>
+    <tr><td><b>X</b></td><td>增长量</td><td>净增量</td><td>X = A−B = B×R</td></tr>
+  </table>
+  <div class="formula">已知任意两个 → 求另外两个。看见"上年同期/基期"就找 B；看见"增长X%"就找 R；看见"增长了X亿"就找 X。</div>
+  <div class="kou">口诀：现期除以(1+R)得基期，基期乘R得增量</div>
+</div>
+
+<div class="card">
+  <h3>② 三大速算 <span class="tag new">从零补</span></h3>
+
+  <div class="sec">速算一：截位直除法（最常用，求基期/比值都靠它）</div>
+  <div class="step">步骤：①看选项差距（首位不同→分母截2位；首位同、第二位不同→截3位）②分母四舍五入截位 ③直接除</div>
+  <div class="formula">例：4287 / 32456 → 选项首位不同→截2位 → 43 / 325 ≈ 13.2% → 选对应项</div>
+  <div class="warn">⚠ 下降时 1+R 变成 1−|R|！如"下降6.1%"→ 除以 0.939，别写成 1.061。分母是1或2开头时多截一位。</div>
+
+  <div class="sec">速算二：415 份数法（专求增长量，已知现期+增长率）</div>
+  <div class="step">核心比例：基期 : 增长量 : 现期 = 100 : R : (100+R)。<br>①写比例 ②化简 ③每份 = 现期/(100+R) ④增长量 = 每份 × R</div>
+  <div class="formula">例：GDP 48810亿，+4.6% → 比例 104.6 : 4.6 → 每份≈48810/105≈465 → 增量=465×4.6≈2140</div>
+  <table>
+    <tr><th>增长率R</th><th>现期:增量（化简）</th><th>速记</th></tr>
+    <tr><td>10%</td><td>110:10 = 11:1</td><td>现期/11</td></tr>
+    <tr><td>20%</td><td>120:20 = 6:1</td><td>现期/6</td></tr>
+    <tr><td>25%</td><td>125:25 = 5:1</td><td>现期/5</td></tr>
+    <tr><td>33%</td><td>133:33 ≈ 4:1</td><td>现期/4</td></tr>
+    <tr><td>50%</td><td>150:50 = 3:1</td><td>现期/3</td></tr>
+  </table>
+
+  <div class="sec">速算三：假设分配法（求基期，增长率5%–25%最准）</div>
+  <div class="step">①假设基期=现期（增量暂算0）②假设增量=现期×R ③真实增量=假设增量/(1+R) ④基期=现期−真实增量</div>
+  <div class="formula">例：5460万吨，+14% → 假设增量=5460×14%=764.4 → 真实=764.4/1.14≈670 → 基期=5460−670=4790</div>
+  <div class="kou">选择流程：求基期→截位直除；求现期(已知基期+R)→假设分配；求增量(现期+R)→415；求增量(基期+R)→直接乘</div>
+</div>
+
+<div class="card">
+  <h3>③ 九大题型公式卡 <span class="tag new">从零补</span></h3>
+
+  <div class="grid2">
+    <div class="step"><b>1. 基期 <span class="tag know">已会</span></b><br>B = A/(1+R) 或 B = A−X<br><span class="small">识别："上年同期/基期"</span></div>
+    <div class="step"><b>2. 增长量</b><br>X = A×R/(1+R)（用415）<br>X = B×R（已知基期直接乘）<br><span class="small">识别："增长了X亿/万吨"</span></div>
+    <div class="step"><b>3. 增长率</b><br>R = (A−B)/B = X/B<br>比较：比 A/B 大小即可<br><span class="small">识别："增长百分之几/增速"</span></div>
+    <div class="step"><b>4. 比重</b><br>现期比重=部分/整体<br>基期比重=(部分/整体)×[(1+整R)/(1+部R)]<br>升降：部R>整R → 升<br><span class="small">识别："占/比重"</span></div>
+    <div class="step"><b>5. 平均数</b><br>现期平均=总量/份数<br>平均增长率=(总R−份R)/(1+份R)<br><span class="small">识别："平均/每/人均"</span></div>
+    <div class="step"><b>6. 倍数</b><br>是几倍=A/B；多几倍=A/B−1<br><span class="small">⚠"多几倍"比"是几倍"少1！</span></div>
+    <div class="step"><b>7. 年均增长率</b><br>末期/初期=(1+r)^n<br>n=年份差（2018→2023 是5年）<br><span class="small">"十三五"=5年</span></div>
+    <div class="step"><b>8. 拉动/贡献</b><br>拉动=部分增量/整体基期<br>贡献率=部分增量/整体增量</div>
+    <div class="step" style="grid-column:1/3"><b>9. 综合分析（每篇最后一题）</b><br>策略：先验证计算量小的（比重/排名）→ D选项先验（正确率略高但不迷信）→ 找到一个能推出/不能推出的立即选，不验其余。<br><span class="warn" style="display:inline-block;margin-top:6px">⚠ "超过">、"不低于"≥、"不足"<、"约/左右"多半对</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>④ 最易混：比重差 = 百分点 <span class="tag new">从零补</span></h3>
+  <div class="formula">比重差 = (部分/整体) × [(部R − 整R) / (1+部R)]　→ 结果单位是"百分点"，不是"%"！</div>
+  <div class="tip">例：部R 2.5% > 整R 1.1% → 比重上升；差值=32%×(1.4%/1.025)≈0.44个百分点。别把32%当100%算成4个百分点。</div>
+  <table>
+    <tr><th>易错点</th><th>避坑</th></tr>
+    <tr><td>时间范围"1—3月"vs"3月"</td><td>划题干时间对照材料</td></tr>
+    <tr><td>单位 万/亿/%/‰</td><td>看表头单位</td></tr>
+    <tr><td>"增长X"(量) vs "增长X%"(率)</td><td>看有无%</td></tr>
+    <tr><td>同比(与上年同季) vs 环比(与上月)</td><td>同比看年，环比看月</td></tr>
+    <tr><td>顺差(出口>进口) vs 逆差</td><td>别搞反</td></tr>
+  </table>
+</div>
+
+<!-- ===================== 判断推理 ===================== -->
+<div class="mod p" id="p">🔍 模块二 · 判断推理（40题：图推10/定义10/类比10/逻辑10，目标35分钟）</div>
+
+<div class="card">
+  <h3>① 图形推理 <span class="tag new">规律全忘</span></h3>
+  <div class="kou">优先级口诀：相同看位置，相似看样式，不同看数量，都不行看属性</div>
+  <table>
+    <tr><th>规律</th><th>识别</th><th>考什么</th></tr>
+    <tr><td>位置</td><td>元素相同</td><td>平移/旋转/翻转/遍历</td></tr>
+    <tr><td>样式</td><td>元素相似</td><td>加减同异、黑白叠加(每题规则不同)</td></tr>
+    <tr><td>数量</td><td>元素不同</td><td>点→线→角→面→素（按优先级数）</td></tr>
+    <tr><td>属性</td><td>无上述规律</td><td>对称/曲直/封闭</td></tr>
+  </table>
+  <div class="sec p">一笔画（高频！）</div>
+  <div class="easy">奇点数=0或2 → 可一笔画（奇点=引出奇数条线的点）。奇点4/6/8→不能一笔画。常见可一笔画：圆、三角形、五角星。</div>
+  <div class="sec p">立体图（1–2题）</div>
+  <div class="step">折纸盒：相对面不能同时出现（展开图Z字两端/间隔一个）；相邻面用公共边/公共点/时针法。<br>截面：正方体→三角/四边/五边/六边形；圆柱→圆/矩形/椭圆。<br>三视图：主视(正)、俯视(上)、左视(左)。</div>
+</div>
+
+<div class="card">
+  <h3>② 定义判断 <span class="tag new">从零补</span></h3>
+  <div class="sec p">八大要素拆解法（每定义拆出来逐选项比对）</div>
+  <table>
+    <tr><th>要素</th><th>关注词</th><th>要素</th><th>关注词</th></tr>
+    <tr><td>主体(谁做)</td><td>谁/什么人</td><td>目的</td><td>为了/目的是</td></tr>
+    <tr><td>客体(对谁)</td><td>对什么</td><td>方式</td><td>通过/以…方式</td></tr>
+    <tr><td>条件</td><td>在…情况下</td><td>原因</td><td>因为/由于</td></tr>
+    <tr><td>结果</td><td>导致/使得</td><td>性质</td><td>是/属于</td></tr>
+  </table>
+  <div class="warn">⚠ 看清问"属于"还是"不属于"；有一个要素不符立刻排除。主体不符（定义政府、选项是企业）最常被坑。</div>
+</div>
+
+<div class="card">
+  <h3>③ 类比推理 <span class="tag new">从零补</span></h3>
+  <table>
+    <tr><th>大类</th><th>关系</th><th>例子</th></tr>
+    <tr><td>语义</td><td>近义/反义/象征/比喻</td><td>鸽子:和平</td></tr>
+    <tr><td>逻辑</td><td>全同/并列/交叉/包含/组成</td><td>苹果:水果(包含) 轮胎:汽车(组成)</td></tr>
+    <tr><td>对应</td><td>功能/材料/职业/因果/工具/配套/顺承</td><td>笔:写字 医生:医院</td></tr>
+    <tr><td>语法</td><td>主谓/动宾/偏正</td><td>阅读:书籍</td></tr>
+  </table>
+  <div class="warn">⚠ 包含("一种")vs 组成("一部分")必考；多个选项关系相同时二级辨析：方向/程度/词性/褒贬/必然偶然。</div>
+</div>
+
+<div class="card">
+  <h3>④ 逻辑判断 <span class="tag new">从零补</span></h3>
+  <div class="sec p">翻译推理（含"如果/只有/除非"等关联词）</div>
+  <table>
+    <tr><th>关联词</th><th>翻译</th></tr>
+    <tr><td>如果A那么B / 只要A就B</td><td>A → B（前推后）</td></tr>
+    <tr><td>只有A才B / A是B的必要条件</td><td>B → A（后推前）</td></tr>
+    <tr><td>除非A否则B</td><td>¬A → B</td></tr>
+  </table>
+  <div class="easy">推理规则：逆否等价(A→B ⇔ ¬B→¬A)；肯前必肯后、否后必否前；<b>肯后、否前都推不出确定结论！</b></div>
+  <div class="sec p">真假推理（找矛盾）</div>
+  <div class="step">矛盾必一真一假：所有是↔有的非；所有非↔有的是；A→B ↔ A且¬B。步骤：找矛盾→绕开看其余→定真假→回矛盾。</div>
+  <div class="sec p">加强 / 削弱（3–4题，重点拿分）</div>
+  <table>
+    <tr><th>削弱力度</th><th>加强力度</th></tr>
+    <tr><td>①否定论点(最强)</td><td>①加强论点(最强)</td></tr>
+    <tr><td>②断开联系/因果倒置(强)</td><td>②建立联系/搭桥(强)</td></tr>
+    <tr><td>③另有他因(中)</td><td>③排除他因(中)</td></tr>
+    <tr><td>④举例反驳(弱)</td><td>④举例支持(弱)</td></tr>
+  </table>
+  <div class="tip">先找论点(结论)和论据(前提)，再判选项作用在哪一环。否定论点永远最强，举例最弱。</div>
+</div>
+
+<!-- ===================== 言语理解 ===================== -->
+<div class="mod y" id="y">🗣 模块三 · 言语理解（40题：填空20/片段17–18/语句2–3，目标35分钟）</div>
+
+<div class="card">
+  <h3>① 逻辑填空（20题） <span class="tag new">方法论全忘</span></h3>
+  <div class="sec y">核心：语境分析（答案的暗示一定在上下文）</div>
+  <table>
+    <tr><th>对应类型</th><th>标志词</th><th>空格应填</th></tr>
+    <tr><td>反义对应</td><td>但是/然而/却</td><td>与前文相反</td></tr>
+    <tr><td>并列对应</td><td>和/与/同时</td><td>近义</td></tr>
+    <tr><td>递进对应</td><td>甚至/不仅…还</td><td>更重一层</td></tr>
+    <tr><td>解释对应</td><td>即/也就是说/冒号</td><td>同义替换</td></tr>
+  </table>
+  <div class="sec y">六大关联词（关联词后是重点）</div>
+  <div class="step">转折(但是/然而)→重点在后；递进(而且/甚至)→重点在后；因果(因此/所以)→重点在结果；条件(只有…才)→重点在条件；假设(如果…就)→重点在主句；并列(和/同时)→无主次。</div>
+  <div class="sec y">词义辨析三招</div>
+  <div class="step">①语素差异：遏制(控制)vs遏止(停止) ②程度轻重：阻碍→阻挠→破坏(由轻到重) ③感情色彩：褒/贬/中要对准语境。</div>
+  <div class="sec y">必背固定搭配（错配最常丢分）</div>
+  <div>
+    <span class="pill">汇聚/凝聚力量</span><span class="pill">提升/提高水平</span><span class="pill">推动/促进发展</span>
+    <span class="pill">维护/捍卫权益</span><span class="pill">履行/践行承诺</span><span class="pill">传承/弘扬文化</span>
+    <span class="pill">破解/化解难题</span><span class="pill">激发/释放活力</span><span class="pill">筑牢/夯实基础</span>
+    <span class="pill">扩大范围(✗提高范围)</span><span class="pill">改正缺点(✗改善缺点)</span><span class="pill">保持水平(✗维持水平)</span>
+  </div>
+  <div class="warn">⚠ 成语别望文生义："不刊之论"=不能更改的言论(褒义)；"首当其冲"=最先受冲击(非"第一名")；"万人空巷"=都出门看热闹(非没人)。</div>
+</div>
+
+<div class="card">
+  <h3>② 片段阅读 <span class="tag new">从零补</span></h3>
+  <div class="sec y">中心理解（最多，识别："主要说明/强调/意在"）</div>
+  <div class="step">①找中心句位置：首句(总分)/尾句(分总)/中间(转折递进后)<br>②关联词后、对策(应该/必须/需要)是重点<br>③主题词法：文段反复出现的词，答案必须含它，不含直接排除<br>④提问题+给对策→优先选对策</div>
+  <div class="sec y">细节判断（识别："正确/错误/符合"）</div>
+  <div class="warn">逐项比对，六类陷阱：偷换概念(主客体)、偷换时态(将/已)、偷换范围(部分/全部)、偷换语气(可能/必然)、无中生有、正反颠倒。</div>
+  <div class="sec y">标题/语句填入/下文推断</div>
+  <div class="step">标题：含主题词>概括>吸引。语句填入：看位置(首概括/中承启/尾总结)+话题一致。下文：顺承尾句话题，排除已讲过。</div>
+</div>
+
+<div class="card">
+  <h3>③ 语句排序（2–3题） <span class="tag new">从零补</span></h3>
+  <div class="step">①看首句：代词(这/那/其)开头、关联词后半句、举例→不能做首句；下定义/宏观引入→适合首句<br>②找捆绑：代词前必有指代对象；"虽然…但是"配对；顺序词(首先…其次)<br>③看尾句：总结/对策/展望做尾句<br>④首尾+捆绑锁定唯一顺序</div>
+</div>
+
+<!-- ===================== 回炉节奏 ===================== -->
+<div class="card" style="border:2px solid var(--zi-b)">
+  <h3>📅 配合极限状态的"每天回炉15分钟"节奏</h3>
+  <p class="small">你时间被医院+秋招切碎，这份宝典不要在一天啃完。按下面每天吃一张卡，配合做题，33天足够回炉3遍：</p>
+  <table>
+    <tr><th>阶段</th><th>回炉内容（每天15min过卡片+做题验证）</th></tr>
+    <tr><td>第1周(10.27–11.2)</td><td>资料：ABRX+截位直除+基期/增长量/增长率三卡（你最弱，先打底）</td></tr>
+    <tr><td>第2周(11.3–11.9)</td><td>资料：比重/平均数/倍数+415份数+假设分配；判断：图推优先级+一笔画</td></tr>
+    <tr><td>第3周(11.10–11.16)</td><td>判断：定义八要素+类比六关系+翻译推理；言语：逻辑填空语境四对应</td></tr>
+    <tr><td>第4周(11.17–11.23)</td><td>言语：中心理解+细节陷阱+排序；判断：加强削弱力度</td></tr>
+    <tr><td>第5周(11.24–11.28)</td><td>整本速扫，只背标<span class="tag new">从零补</span>且还卡壳的卡；进考场前只看本页+《考前提醒清单》</td></tr>
+  </table>
+  <div class="tip">用法：做题时遇到不会的题，先翻对应卡→看懂公式/规律→再做→对完答案把错题丢给"小灯"按v2复盘流程盘。卡片是"字典"，不是"书"，缺啥查啥。</div>
+</div>
+
+<footer>
+  💡 小灯提示：这份宝典解决"看见题知道用什么方法"，但手感靠做题。每天回炉15分钟 + 资料1篇/言语10题/判断10题的保底练习（见v2计划），到11.29三大模块从"全忘"回到正确率85%+是账上算得出的。<br>
+  配套文件：《国考33天冲刺计划v2_复盘完整版.html》《考前提醒清单》(11.24生成)。口令：单题发"行测复盘 我选B 参考D"，整卷直接甩图+「帮我盘了」。
+</footer>
+
+</div>
+</body>
+</html>

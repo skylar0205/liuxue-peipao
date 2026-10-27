@@ -15,6 +15,8 @@
   .head h1{font-size:19px;font-weight:800}
   .head p{font-size:12.5px;opacity:.92;margin-top:5px}
   .tabs{display:flex;gap:6px;margin-bottom:12px}
+  .gkbtn{display:block;text-align:center;background:linear-gradient(135deg,#2f6bff,#7a52d6);color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;margin:8px 0;box-shadow:0 2px 8px rgba(47,107,255,.25)}
+  .gkbtn:active{opacity:.85}
   .tab{flex:1;text-align:center;padding:10px 1px;border-radius:12px;background:var(--card);border:1px solid var(--line);
     font-weight:700;font-size:13px;color:var(--sub);cursor:pointer;user-select:none}
   .tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -108,6 +110,7 @@
   <div class="tab" id="tab-week" onclick="showTab('week')">🗓️ 周计划</div>
   <div class="tab" id="tab-month" onclick="showTab('month')">📆 月计划</div>
   <div class="tab" id="tab-check" onclick="showTab('check')">✅ 打卡总览</div>
+  <div class="tab" id="tab-gk" onclick="showTab('gk')">📚 公考</div>
 </div>
 
 <!-- ======= 日视图 ======= -->
@@ -349,7 +352,7 @@ let cur = todayOffset();
 const WKCOLOR = {1:'t-blue',2:'t-green',3:'t-amber',4:'t-pur',5:'t-teal'};
 
 function showTab(t){
-  ['day','week','month','check'].forEach(k=>{
+  ['day','week','month','check','gk'].forEach(k=>{
     const tab=document.getElementById('tab-'+k), view=document.getElementById('view-'+k);
     if(tab) tab.className='tab'+(t===k?' on':'');
     if(view) view.className = t===k?'':'hidden';
@@ -474,5 +477,39 @@ function renderCheck(){
 renderDay();
 renderCheck();
 </script>
+
+<!-- ======= 公考窗口 ======= -->
+<div id="view-gk" class="hidden">
+  <div class="card">
+    <div class="head">📚 国考冲刺 130 · 11.29 笔试</div>
+    <div class="lead">目标 <b>130+</b>（行测70＋申论60）。爸爸住院＋秋招并行，<b>极限备考</b>：只攻三大模块＋蒙题，数量/政治常识不学只蒙。核心每天看这里，详细点下面按钮进完整页。</div>
+
+    <h2>🎯 分数账（凭什么到 130）</h2>
+    <div class="m" style="font-size:14px;line-height:1.6;margin:7px 0"><b>行测 70</b>＝三大模块(资料/言语/判断)稳拿 47–49 ＋ 蒙题区(数量蒙3–4题＋政治常识蒙对12–15题)补 9–11。你 58.7 里三大模块已给 53，缺的 11 分＝复盘挖"会做但丢的分"＋资料提速＋政治常识每天15分钟(正确率25%→45%，全计划性价比最高)。</div>
+    <div class="m" style="font-size:14px;line-height:1.6;margin:7px 0"><b>申论 60</b>＝小题 34 ＋ 大作文 24。袁东小题底子够，大作文"提纲多练＋全文只写3篇"保二类上沿。</div>
+
+    <h2>🗓️ 33 天四阶段</h2>
+    <div class="m" style="font-size:14px;line-height:1.6;margin:5px 0"><b>① 10.27–11.2</b> 限时提速＋申论小题回炉</div>
+    <div class="m" style="font-size:14px;line-height:1.6;margin:5px 0"><b>② 11.3–11.9</b> 弱点专项＋数量蒙题2h速成＋大作文启动</div>
+    <div class="m" style="font-size:14px;line-height:1.6;margin:5px 0"><b>③ 11.10–11.23</b> 整卷期：行测6套(两天一套)，11.22下午申论整卷对齐生物钟</div>
+    <div class="m" style="font-size:14px;line-height:1.6;margin:5px 0"><b>④ 11.24–11.28</b> 减量保温＋错题清单＋早睡</div>
+
+    <h2>⚡ 做题顺序（11.14 锁死）</h2>
+    <div class="m" style="font-size:14px;line-height:1.6;margin:7px 0">资料→言语→判断→常识蒙→数量蒙，全程留涂卡时间。先做有把握的，蒙题区最后统一猜。</div>
+
+    <h2>🔁 复盘：你只做 ≤15 分钟</h2>
+    <div class="m" style="font-size:14px;line-height:1.6;margin:7px 0">对答案三色标记(✗错／△蒙对·二选一·超时／✓跳过) 5分钟 → 卷子丢给我 → 隔天遮答案重做我标的题 10分钟。<b>其余我干</b>：逐题诊断、错因四归类、错题卡存档、重复错误榜(同错因≥2次上榜)、改第二天排期、申论批改、周日5问。11.24 起我把榜浓缩成"考前提醒清单"，进考场前只看那张。</div>
+
+    <h2>🚨 应急保底包（≤50 分钟，医院也能做）</h2>
+    <div class="m" style="font-size:14px;line-height:1.6;margin:7px 0">资料1篇＋言语10题＋错题重做＋政治理论15min。笔试/面试当天＝本身就是行测练习，只做保底包。连断两天→只补"错题重做"30分钟，进度不补，直接继续。</div>
+
+    <a class="gkbtn" href="baodian.html">📚 三大模块速回炉宝典（公式·规律·速算）</a>
+    <a class="gkbtn" href="plan_v2.html">📅 33天完整计划（复盘SOP＋应急＋口令卡）</a>
+
+    <h2>🎫 口令卡（存手机备忘录）</h2>
+    <div class="m" style="font-size:14px;line-height:1.6;margin:7px 0">· <b>行测复盘</b> 我选B 参考D → 我讲题<br>· <b>整卷</b> 甩图＋"帮我盘了" → 我盘分<br>· <b>申论批改</b> 发卷＋"申论批改" → 我批<br>· <b>晚打卡</b> "言语4错资料3错" → 我记</div>
+  </div>
+</div>
+
 </body>
 </html>
