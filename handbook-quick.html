@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行测秒题·蒙题 冲刺合并版</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1c2733;--ink2:#405163;--ink3:#7b8b9c;--line:#dde5ed;--accent:#2563eb;--gold:#b8860b;--ok:#0f7b5f;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 80px}
+header.hero{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff;border-radius:16px;padding:26px 24px;margin-bottom:18px}
+header.hero h1{margin:0 0 8px;font-size:23px}
+header.hero p{margin:4px 0;font-size:14px;opacity:.92}
+.tagline{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:3px 12px;font-size:12.5px;margin-top:10px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:20px}
+nav.toc b{display:block;margin-bottom:8px;color:var(--ink)}
+nav.toc a{display:inline-block;margin:3px 14px 3px 0;color:var(--accent);text-decoration:none;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:20px}
+h2{font-size:20px;margin:0 0 6px;padding-bottom:10px;border-bottom:2px solid var(--accent)}
+.mod-desc{color:var(--ink2);background:#f0f6ff;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:9px 13px;margin:12px 0 18px;font-size:14px}
+h3{font-size:16px;margin:22px 0 10px;color:var(--accent)}
+.skill{border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:10px 0;background:#fcfdfe}
+.skill .name{font-weight:700;font-size:15.5px;color:var(--ink);margin-bottom:6px}
+.skill .name .num{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:12px;padding:0 7px;margin-right:7px;vertical-align:1px}
+.skill .line{margin:4px 0;font-size:14.3px;color:var(--ink2)}
+.skill .line b{color:var(--ink);display:inline-block;min-width:52px}
+.skill .eg{background:#fff8e6;border-radius:6px;padding:7px 10px;margin-top:7px;font-size:13.6px;color:#6b5310}
+.k{color:var(--red);font-weight:600}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.6px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef3f9;color:var(--ink);font-size:13px}
+.callout{border-radius:10px;padding:12px 15px;margin:12px 0;background:#eefaf5;border:1px solid #b9dfcd;font-size:14px}
+.warn{background:#fff5f3;border-color:#f3c4bc}
+.list{margin:6px 0;padding-left:22px}
+.list li{margin:4px 0}
+.foot{color:var(--ink3);font-size:13px;text-align:center;margin-top:26px}
+@media print{body{background:#fff}section,nav{break-inside:avoid}header.hero{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>行测秒题 · 蒙题｜冲刺合并版</h1>
+  <p>同一条技巧，不管几个老师讲过，这里只留一个最全的版本。</p>
+  <p>按 6 大模块重排 · 不看出处 · 只讲方法和怎么做。</p>
+  <span class="tagline">执法卷 130 题：政治20 · 常识15 · 言语30 · 数量10 · 判断35 · 资料20</span>
+</header>
+
+<nav class="toc">
+  <b>模块导航</b>
+  <a href="#m1">① 资料分析</a>
+  <a href="#m2">② 判断推理</a>
+  <a href="#m3">③ 言语理解</a>
+  <a href="#m4">④ 常识判断</a>
+  <a href="#m5">⑤ 政治理论</a>
+  <a href="#m6">⑥ 数量关系</a>
+  <a href="#m7">⑦ 考场执行</a>
+  <a href="#m8">词汇速记</a>
+</nav>
+
+<!-- ============ 资料分析 ============ -->
+<section id="m1">
+  <h2>① 资料分析（20 题 · 最先做）</h2>
+  <p class="mod-desc">这个模块讲：怎么不算硬算也能选出答案。公式固定、技巧最稳，是全场性价比最高的 20 题，必须优先拿下 17+。核心只有一句——<span class="k">不要精确计算，只要够区分选项的精度</span>。</p>
+
+  <div class="skill"><div class="name"><span class="num">1</span>核心心法：看菜下饭</div>
+    <div class="line"><b>怎么做</b>先看选项再决定算到第几位：选项首位不同 → 只算到首位；首位相同 → 算到次位。这一步省掉约 60% 计算量。</div>
+    <div class="eg">例：选项 12%、13%、45%、78%，首位全不同 → 分子分母各取前两位直除，首位是 1 就锁在 A/B，再算一次次位定答案。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">2</span>必背：分数—百分数互化表</div>
+    <div class="line"><b>怎么做</b>把增长率化成 1/n，增长量题一步出结果。1/6≈16.7%　1/7≈14.3%　1/8=12.5%　1/9≈11.1%　1/11≈9.1%　1/12≈8.3%　1/13≈7.7%　1/14≈7.1%　1/15≈6.7%；反向也背：12.5%=1/8、28.6%=2/7、42.9%=3/7、57.1%=4/7、71.4%=5/7、85.7%=6/7、5%=1/20。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">3</span>增长量：现期 × r/(1+r)</div>
+    <div class="line"><b>怎么做</b>把 r 化成 1/n → 增长量 = 现期/(n+1)，看选项首位就能定。R 靠近简单分数且 &gt;10% 用「415 份数法」；|R|&lt;10% 或不接近分数用「假设分配法」；R 极小直接用 B×R 代替 A×R。</div>
+    <div class="eg">例：现期 168 亿、增长 16.7%（≈1/6），求增长量 → 168÷(6+1)=24 亿，直接选。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">4</span>415 份数法（求增长量最稳）</div>
+    <div class="line"><b>怎么做</b>R=25% 时现期占 5 份、增量占 1 份、基期占 4 份。流程：R 化分数 → 定 A/X/B 份数 → 算每份 → 求 X → A=B−X。<span class="k">误差方向：R 估大则 X 估大、A 估小；用 B−X 求 A，别用 A 份数直接乘（误差加倍）。</span></div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">5</span>假设分配法（R 小 / 负数也能用）</div>
+    <div class="line"><b>怎么做</b>已知现期 B 和增长率 R 求基期 A、增量 X：①A 取整（末位 0）；②B 多位只取前 3 位；③把 R 拆成几份分开分配，正负都行；④X=X1+X2；⑤A=B−X，符号与 B 同。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">6</span>隔年 / 年均 / 比重 / 混合</div>
+    <div class="line"><b>隔年增长率</b> r₁+r₂+r₁·r₂（r 小可忽略乘积）。</div>
+    <div class="line"><b>比值增长率</b> (a−b)/(1+b)；分母不变时 = 分子增长率。</div>
+    <div class="line"><b>两期比重差</b> (A/B)×(a−b)/(1+a)，别漏乘 A/B。只比大小：部分增速 a&gt;整体增速 b → 比重上升。问"变化多少个百分点"时四个选项里选最小的。</div>
+    <div class="line"><b>混合增长率（盐水法）</b>整体增速必在两部分之间，且靠近基期量大的一侧；求两部分量之比用十字相乘（量之比=R 之差的反比）。</div>
+    <div class="line"><b>年均增长量</b>(末期−基期)÷年份差，2016→2021 是 5 年不是 6 年。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">7</span>速算四招：直除 / 估算 / 拆分修正 / 比大小</div>
+    <div class="line"><b>直除法</b>只除到能区分选项的位数就停。<b>化除为乘</b>÷1.12 ≈ ×0.893。<b>拆分法</b>除数拆成整数+零头分步除；<b>修正法</b>分母凑整后按比例回推。<b>比大小</b>两分数交叉相乘看分子，或看分子/分母变化幅度。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">8</span>做题前 10 秒检查清单（防看错题）</div>
+    <div class="line">①材料单位与选项单位是否一致；②圈出「约/近/累计/同比/平均/增量/增长率/百分点」；③确认主体（全市/全省、进口/出口）；④确认排序方向和求最大还是最小；⑤区分"增长率最大"还是"增量最大"；⑥"多几倍"记得减 1；⑦"平均"写 ÷12/÷365/÷4；⑧出生率、犯罪率、自然增长率是千分数；⑨综合分析先跳最复杂项；⑩增长率正负单独确认。</div>
+    <div class="eg">丢分里看错题占绝大多数、算错只占少数——这 10 秒比多算三道题值钱。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">9</span>直接找数 & 常见公式</div>
+    <div class="line"><b>直接找数</b>题干问什么回材料定位什么，柱状图/趋势图快速找，完全不用算。</div>
+    <div class="line"><b>公式</b>利润率=利润/收入（数量题里是利润/成本）；对外贸易额=出口+进口；GDP=三大产业增加值之和；财政赤字=支出−收入；名义增长率=实际增长率+通胀率；人口自然增长率=(出生−死亡)/平均人口；1 公顷=15 亩；拉动增长率=部分增量/基期整体；增量贡献率=部分增量/整体增量。</div>
+  </div>
+</section>
+
+<!-- ============ 判断推理 ============ -->
+<section id="m2">
+  <h2>② 判断推理（35 题 · 题量最大）</h2>
+  <p class="mod-desc">这个模块讲：把文字翻译成逻辑，再用固定规则推。图推、定义可以快，逻辑要稳。技巧性最强、提分最快的一块。</p>
+
+  <div class="skill"><div class="name"><span class="num">1</span>翻译推理：先翻译，再推理</div>
+    <div class="line"><b>前推后</b>：如果…就、只要…就、所有…都、为了…一定、凡是…都。<b>后推前</b>：只有…才、除非…否则、不…不、必须、前提是、必要条件。</div>
+    <div class="line"><b>德摩根</b>：并非(A 且 B)=非A 或 非B；并非(A 或 B)=非A 且 非B。</div>
+    <div class="line"><b>推理规则</b>：肯前必肯后、否后必否前；<span class="k">否前、肯后都推不出任何结论</span>——四个选项里必放一个"否前"当干扰。A→B 等价于 ¬B→¬A，不等价于 ¬A→¬B。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">2</span>真假推理：找矛盾</div>
+    <div class="line"><b>看到什么</b>「只有一句真话 / 只有一句假话 / 两真两假」。</div>
+    <div class="line"><b>怎么做</b>①找矛盾对：A 与 ¬A、「所有是」与「有的不是」、「A→B」与「A 且 ¬B」；②矛盾对必有一真一假；③剩下的话全假（只有一真时）或全真（只有一假时），<span class="k">假话反说即为真话</span>；④用反说后的信息推答案。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">3</span>分析推理：最大信息 / 3+2 / 四三二一</div>
+    <div class="line"><b>最大信息</b>一拖五材料题，先找出现次数最多的人或条件当突破口；"所有"开头的条件优先用；难判用排除法。</div>
+    <div class="line"><b>3+2 型</b>五人分 3 人组和 2 人组，把反复提到的两个人归到 3 人组那侧（归到 2 人会超员）。</div>
+    <div class="line"><b>四三二一型</b>通过三人组确定知识丰富者，再找二人组中与其同组的人。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">4</span>集合三段论：去同存异 + 大大则大</div>
+    <div class="line">题干两个「有些」→ 选项找「所有」；题干含「所有」→ 去同存异（找相同项、保留不同项）。比较两组"比例×基数"时，比例和基数都大的那组必然更大。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">5</span>加强 / 削弱：先划论点，再比力度</div>
+    <div class="line"><b>第一步</b>划出论点（结论句）、论据。没划论点就读选项必错。</div>
+    <div class="line"><b>加强（强→弱）</b>搭桥 &gt; 直接加强论点 &gt; 解释原因 &gt; 举例子。</div>
+    <div class="line"><b>削弱（强→弱）</b>拆桥 &gt; 否定论点 &gt; 另有他因 &gt; 削弱论据 &gt; 举反例。</div>
+    <div class="line"><b>因果类</b>加强用"无因无果""排除他因"；削弱用"另有他因""因果倒置"。<b>实验类</b>只看实验组与对照组条件是否相同。<b>隐含前提</b>用"没它不行"验证：否定选项，论点塌了就是必要前提。</div>
+    <div class="line"><b>必杀排除</b><span class="k">题干没提的信息出现在选项里 → 无关项，直接排</span>，一次排掉 1–2 个。正确答案通常同时提到通篇两个关键词。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">6</span>定义判断：三要素 + 看提问</div>
+    <div class="line">①先看提问是"属于"还是"不属于"（看反整题白做）；②单定义抓<span class="k">大前提（范围）+ 方式 + 目的</span>，任一不符即排；③多定义只读被问的那个，能省 40 秒。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">7</span>类比推理：三层顺序</div>
+    <div class="line">①语义：近义、反义、象征比喻；②逻辑：全同、并列（矛盾/反对）、包含（种属/组成）、交叉、对应（因果、功能、时间先后、属性必然或然、必要条件）；③语法：主谓、动宾、偏正。一层定不了做二级辨析，再定不了做三级。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">8</span>图形推理：按变化幅度分类</div>
+    <div class="line"><b>变化不大</b>→位置类：平移、旋转+翻转、样式。<b>变化较大</b>→数量类：点、线、面、素；属性类：对称、开闭、曲直。<b>怪图复杂</b>→找共性：共同元素数量、位置、汉字（封闭部分、笔画、拼音）。<b>空间重构</b>→橡皮法、小刀模拟、相邻面法、画边法、一笔画。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">9</span>日常结论 & 欺软怕硬</div>
+    <div class="line"><b>日常结论</b>两不选：不选"无中生有"（文段没提）、慎选绝对化（全部、所有）。</div>
+    <div class="line"><b>结论型选弱语气</b>题干出现"所有、必然、一定、唯一"强条件时，正确选项常是语气最弱的（可能、有些、一般）。</div>
+  </div>
+</section>
+
+<!-- ============ 言语理解 ============ -->
+<section id="m3">
+  <h2>③ 言语理解（30 题 · 稳定得分）</h2>
+  <p class="mod-desc">这个模块讲：快速找到作者真正想说的那句。靠语感也能维持，中心理解看结构、逻辑填空看对应关系。</p>
+
+  <div class="skill"><div class="name"><span class="num">1</span>中心理解：五个"重点在哪"的信号</div>
+    <div class="line"><b>转折后</b>：可是、但是、然而、却、其实、事实上 → 只读转折后那句，转折前不看。多个转折看最后一个。</div>
+    <div class="line"><b>必要条件/对策后</b>：只有…才、除非…否则、必须、应当、关键在于、前提是 → 圈出对策，"问题是什么"和"该怎么办"同时出现选后者（但问"主要说明什么问题"时选问题本身）。</div>
+    <div class="line"><b>因果结论后</b>：因此、所以、可见、总之、正因如此 → 结论词后是重点；倒装"之所以…是因为"重点在"是因为"后。</div>
+    <div class="line"><b>设问的答句</b>：自问自答，重点是"答"那句；反问句重点在它表达的判断。</div>
+    <div class="line"><b>行文脉络</b>：总分→选首句；分总→选尾句；总分总→选同时覆盖首尾的；分总分→选中间那句。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">2</span>识别"这是不是例子"</div>
+    <div class="line">①看选项有没有专门复述这段——有，它多半是例子（排除）；②看这段与前后是不是并列举例关系；③单纯"比如/以…为例/数据显示"不算观点，带作者评价的才算。</div>
+    <div class="eg">陷阱：出题人最爱设"把例子概括得很准"的选项，一看"文段里确实有"就选，正好掉坑。但寓言故事、纯叙事类，例子本身是主旨载体，要选寓意。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">3</span>标题填入 / 接语选择 / 语句衔接</div>
+    <div class="line"><b>标题</b>找能概括全文主旨的，兼顾吸引力，别选只覆盖某一段的。</div>
+    <div class="line"><b>接语（下文推断）</b>只看文段最后一句的话题，选紧接着能接上的；文段已论述过的内容不能再选。</div>
+    <div class="line"><b>语句衔接</b>填的句子要和前后话题一致、关联词搭配得上。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">4</span>语句排序</div>
+    <div class="line">①先看选项首句，排除不能当首句的（含"这、其、也、又、但"等指代/关联词的）；②抓捆绑：有关联词、指代关系的句子必须相邻；③验证语序：时间顺序、逻辑顺序（提出→分析→解决）。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">5</span>逻辑填空：找提示信息</div>
+    <div class="line">①在空前后找<span class="k">解释、并列、转折、递进</span>的提示——空格的答案往往由前文某句直接给出；②关联词和固定搭配优先（"不但…而且"、"既…又"、动词搭配名词）；③辨析实词看语义轻重、范围、感情色彩、搭配对象；④成语看感情色彩、语体、适用对象。</div>
+    <div class="eg">例："他做事从不___，总是深思熟虑"——空与"深思熟虑"反向并列，填"草率/鲁莽"类，不填"仔细"。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">6</span>细节判断：三类常见错误</div>
+    <div class="line">①无中生有（原文没说）；②偷换概念（张冠李戴、范围扩大缩小）；③混淆时态/程度（已然未然、可能必然）。把选项逐字回原文核对。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">7</span>公文知识</div>
+    <div class="line"><b>行文方向</b>上行（请示、报告）、下行（命令、决定、通知、批复）、平行（函）。<b>文种辨析</b>请示"一文一事、事前"；报告"事后、不夹带请示"；函用于不相隶属机关。<b>主送机关</b>排序按先外后内、先上级后下级，标点用冒号。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">8</span>言语蒙题（实在读不懂时）</div>
+    <div class="line">片段阅读：正确答案常是"看起来概括得比较全、语气中肯"的那项；把例子复述得很准的、只覆盖局部的先排。逻辑填空：先看有没有固定搭配能秒排两项，剩下的选语义最贴合提示信息的。</div>
+  </div>
+</section>
+
+<!-- ============ 常识判断 ============ -->
+<section id="m4">
+  <h2>④ 常识判断（15 题 · 会的直接选）</h2>
+  <p class="mod-desc">这个模块讲：知识盲区里怎么靠语气和选项关系缩小范围。铁律——<span class="k">常识积累 &gt; 逻辑分析 &gt; 猜题技巧</span>。明确知道就按知识选，只有完全不会时才用技巧。</p>
+
+  <div class="skill"><div class="name"><span class="num">1</span>绝对化大概率错，相对化大概率对（最硬一条）</div>
+    <div class="line"><b>绝对词</b>：只、仅、全部、最、任何、所有、唯一、必须、一定、应当、一律、完全、就是、直接、不能、不会。<b>相对词</b>：可以、一般、可能、不一定、通常、之一、主要、辩证、特定条件。</div>
+    <div class="line"><b>用法</b>四个选项先扫词，带绝对词的优先怀疑，带相对词的优先保留。"应当"错、"可以"对。可举反例验证。进行时/发展/变化/将来常对，完成态（已实现）常错。</div>
+    <div class="line"><b>例外</b>法律条文、党章原文本身就是绝对表述的正确项，年年都有——是"往往有错"不是"一定错"。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">2</span>矛盾选项：答案必在其中</div>
+    <div class="line">两个选项完全对立（是 A / 不是 A、属于 A / 属于 B），正确答案必是二者之一，其他直接排。注意逻辑上的反对关系也常一真一假。</div>
+    <div class="eg">A"该法 2021 年生效"与 B"该法未生效"矛盾 → C、D 先排，二选一。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">3</span>去同存异 / 排同求异</div>
+    <div class="line">四个选项里三个同质（同一特征、同义、同画风），剩下那个不同的常是答案——尤其问"不属于"时。AB 同义则同真同假，单选题里可一起排。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">4</span>数字 / 时间 / 地点 / 流程：重点怀疑对象</div>
+    <div class="line">选项里出现具体数值、年份、朝代、地点、先后、"先…后…""直接" → 逐字核对。这类信息越具体、越非高频考点，出错率越高。有数字且是要考你的点，一般错。</div>
+    <div class="eg">"生理盐水浓度 9%"错（实际 0.9%）；"脱贫目标 2030 年实现"错（2020 已实现）。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">5</span>言多必失：信息越多的选项越容易错</div>
+    <div class="line">一个选项塞了三个以上信息点，只要一个点错整项就错。画蛇添足、带数字、细节堆砌的先怀疑；短而稳的更可靠。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">6</span>立场 / 三观 / 中国优先</div>
+    <div class="line">涉及党、国家、领导人、人民利益的选项，不违背常识一般就是对的；消极唱衰、损害劳动者/消费者/弱势群体的先排。党的领导地位、以人民为中心、公平正义、民族团结这类表述优先。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">7</span>主体匹配：谁的活谁来干</div>
+    <div class="line">机构与职权必须对上，不能越位、张冠李戴。法院=审判、检察院=检察、人大=立法、政府=行政。描述里"才不配位""文不对题"的错。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">8</span>关键词对应 / 字面联想 / 从熟悉入手</div>
+    <div class="line">题干核心词（政策、事件、人物）与选项主题一致的优先，答非所问的排。科技工程名按字面猜功能，对不上的就是坑（"天河二号"是超算不是深潜器）。先搁置不熟悉的信息，从熟悉知识点找突破口。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">9</span>时间最近 / 年份就近</div>
+    <div class="line">历史、时政题拿不准时，时间靠后的选项概率更高；会议题时间越近越可能对。结合时代背景排除明显错位的。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">10</span>法律题专用：但书优先 + 保护弱者</div>
+    <div class="line">带"但是、除…外、一般、原则上"的留余地表述常对；保护劳动者、消费者、弱势群体、体现公平正义的选项正确率高。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">11</span>经济 / 历史 / 地理锚点</div>
+    <div class="line"><b>经济</b>：财政、货币、供需双锚锁定；顺差=出口&gt;进口。<b>历史</b>：按时间轴锚定，就近取材。<b>地理人文</b>：区域画像对应（省份与特产、气候、地形对得上）。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">12</span>纯兜底（完全没思路才用）</div>
+    <div class="line">三长一短选最短、三短一长选最长；正确选项长短适中；问"正确几项"选最多/第二多、"错误几项"选最少/第二少；字母兜底 C&gt;B&gt;D&gt;A；正确看中间、错误看两边。<span class="k">这些正确率约 50–70%，比瞎蒙强，但不如前面几条靠谱。</span></div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">13</span>答案分布 & 第一印象</div>
+    <div class="line">连选 3 个同字母时第 4 个谨慎、连 4 个基本有问题（统计特征，不是预测）。只剩 1–2 题不会时，看整页哪个字母出现最少就蒙它。<b>相信第一印象，不要改答案</b>——常识没有推理过程，改答案等于重掷骰子。</div>
+  </div>
+</section>
+
+<!-- ============ 政治理论 ============ -->
+<section id="m5">
+  <h2>⑤ 政治理论（20 题 · 2025 起独立成模块）</h2>
+  <p class="mod-desc">这个模块讲：党的创新理论和时政方针。很多题靠立场和三观就能判断——正向、全面、留有余地的表述通常对，绝对化和唱衰的通常错。它和常识的猜题逻辑高度重合，合起来记即可。</p>
+
+  <div class="skill"><div class="name"><span class="num">1</span>正向表述优先</div>
+    <div class="line">涉及中国的描述绝大多数积极正向；领导人说的话、含领导人的选项一般正确；"笼统句/概括全面"大概率对（涵盖其他选项的更可能对）。中庸、留余地表述优先。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">2</span>限定词越多越可能是坑</div>
+    <div class="line">限定词、具体数值越多越容易挖坑，模糊表述大概率对。不留余地、太绝对的表述大概率错（宪法/党章/法律条文原文除外）。前后不搭配、内容和主体不搭配（因果/主次/作用方向搞反）的排掉。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">3</span>常规技巧沿用常识模块</div>
+    <div class="line">矛盾选项二选一、主体匹配、关键词对应、三观立场、会议题时间就近、数字警惕、三长一短兜底、C&gt;B&gt;D&gt;A——做法见上一模块，不重复。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">4</span>时政重点方向</div>
+    <div class="line">关注当年全国两会、中央一号文件、《求是》重要文章、中央政治局会议精神。结合政策场景理解运用，死记硬背拿不到高分。</div>
+  </div>
+</section>
+
+<!-- ============ 数量关系 ============ -->
+<section id="m6">
+  <h2>⑥ 数量关系（10 题 · 放最后做）</h2>
+  <p class="mod-desc">这个模块讲：挑 5–6 道会做的拿下，剩下统一填。<span class="k">行政执法卷不考数列（数字推理）</span>，这里全是数学运算。时间不够就用蒙题法，别死磕。</p>
+
+  <div class="skill"><div class="name"><span class="num">1</span>有数学依据的秒题（优先用）</div>
+    <div class="line"><b>整除/倍数特性</b>比例、分数、"恰好分完"→答案带整除约束，逐项验（男∶女=3∶4 → 总数必是 7 的倍数）。</div>
+    <div class="line"><b>尾数法</b>选项末位各不相同 → 只算个位（选项末位有重复、涉及除法开方时不能用）。</div>
+    <div class="line"><b>奇偶/不定方程</b>先看奇偶 → 再看尾数 → 最后代选项。</div>
+    <div class="line"><b>代入排除</b>年龄、余数、和差倍比题，从中间大小的选项代起，一次排一半。</div>
+    <div class="line"><b>设特值</b>工程/行程/浓度没给具体量时：总量设时间的最小公倍数，浓度设溶液 100。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">2</span>高频模型公式</div>
+    <div class="line"><b>鸡兔同笼</b>假设全是 A →（实际−假设）÷单个差=B 数量。<b>牛吃草</b> y=(n−x)t，识别信号是排比句式。<b>空瓶换水</b>N 个换 1 瓶=每(N−1)个喝到 1 瓶。<b>青蛙跳井</b>最后一次不滑落，先减一次上跳再除净上升+1。</div>
+    <div class="line"><b>相遇追及</b>相向速度和、同向速度差；多次相遇两端出发第 n 次路程和=(2n−1)全程。<b>等距离平均速度</b>2v₁v₂/(v₁+v₂)。<b>环形跑道</b>再次同时回起点用最小公倍数。</div>
+    <div class="line"><b>十字交叉</b>两部分混合，差的比=量之比。<b>容斥</b>二集合|A∪B|=|A|+|B|−|A∩B|。<b>排列组合</b>捆绑（相邻）、插空（不相邻）、隔板（相同元素分组）、错位排序 D₁=0/D₂=1/D₃=2/D₄=9/D₅=44。</div>
+    <div class="line"><b>最不利构造</b>"至少…才能保证"→最倒霉情况全凑齐再加 1。<b>几何</b>相似比 k→面积 k²、体积 k³；按图比例的量图法（示意图不按比例时失效）。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">3</span>蒙题法（读不懂题时用）</div>
+    <div class="line"><b>大小法</b>把四个选项按数值排队，取中间两个（次小、次大）；问最小选第二小、问最大选第二大。极值常是算错一步的诱饵。</div>
+    <div class="line"><b>反代法</b>选项排序后代中间两个（AC 或 BD），不成立再换另一对，省一半计算。</div>
+    <div class="line"><b>倍数/特殊数字</b>排列组合、单位换算题答案常是 6 的倍数；利润题选最整齐的数；区间选项选闭区间。</div>
+    <div class="line"><b>选项结构</b>三奇一偶选其偶、三偶一奇选其奇；有零有整优先选整数；明显整百整千先代入；两个选项满足题干某等量关系时，一干扰一正确；其余都是正整数时小数/负数可能性大。</div>
+    <div class="line"><b>十大蒙题术一句话版</b>最值选次值、图形看交集、条件看倍数、特殊数字、乘积因子、命题思维、估值估算、数字比例贴近题干、多法叠加、看选项分布。</div>
+  </div>
+</section>
+
+<!-- ============ 考场执行 ============ -->
+<section id="m7">
+  <h2>⑦ 考场执行（全场通用）</h2>
+  <p class="mod-desc">这个模块讲：120 分钟怎么分配、最后三分钟怎么救、涂卡别出事。</p>
+
+  <div class="skill"><div class="name"><span class="num">1</span>做题顺序与时间</div>
+    <div class="line">①资料分析 25–28 分钟（脑子最清醒时做，20 题拿下 17+）；②判断推理 30–33 分钟；③言语理解 30–32 分钟；④常识 8 分钟；⑤数量关系 10–15 分钟（挑会的做，剩下统一填，放最后）。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">2</span>最后 3 分钟应急</div>
+    <div class="line">0:00–0:30 先把已做的全涂卡；0:30–2:00 数量用大小法扫一遍、几何看能否量图、其余全填同一个；2:00–2:30 常识剩余题排掉绝对化、选与题干关键词重合最多的；2:30–3:00 检查漏涂、串行。</div>
+  </div>
+
+  <div class="skill"><div class="name"><span class="num">3</span>三条铁律</div>
+    <div class="line">①会做的先做，不会的果断跳，不为一题耗满全场；②常识不回头改答案；③交卷前务必核对涂卡完整、无串行。</div>
+  </div>
+</section>
+
+<!-- ============ 词汇速记 ============ -->
+<section id="m8">
+  <h2>⑧ 词汇速记（逻辑填空 · 高频辨析）</h2>
+  <p class="mod-desc">这个模块讲：容易混的实词和成语，按组背，重点看差别那一个字。</p>
+  <table>
+    <thead><tr><th style="width:46%">词组</th><th>辨析要点</th></tr></thead>
+    <tbody>
+      <tr><td>推托 / 推脱</td><td>推托=借故拒绝（托词）；推脱=推卸（责任、问题）</td></tr>
+      <tr><td>营利 / 盈利</td><td>营利=谋求利润（目的）；盈利=已经得到利润（结果）</td></tr>
+      <tr><td>遏止 / 遏制</td><td>遏止=用力阻止使停（已发生）；遏制=控制约束（进行中）</td></tr>
+      <tr><td>不齿 / 不耻</td><td>不齿=不愿提及（鄙视）；不耻=不以为耻（不耻下问）</td></tr>
+      <tr><td>折射 / 反射 / 投射</td><td>折射=间接反映本质；反射=直接反照；投射=主观感情投到对象上</td></tr>
+      <tr><td>披露 / 透露 / 暴露 / 泄露</td><td>披露=正式公开；透露=有意无意说出；暴露=显露问题；泄露=不该说被说出</td></tr>
+      <tr><td>和衷共济 / 守望相助 / 休戚与共</td><td>共济=共同渡难关；守望=邻里互助；休戚=利害与共关系最紧</td></tr>
+      <tr><td>各抒己见 / 莫衷一是 / 众说纷纭</td><td>各抒己见=各自发表；莫衷一是=不能形成一致结论；众说纷纭=说法多而杂</td></tr>
+      <tr><td>惟妙惟肖 / 栩栩如生</td><td>惟妙惟肖=模仿逼真；栩栩如生=艺术形象像活的一样</td></tr>
+      <tr><td>趋之若鹜 / 蜂拥而至</td><td>都含贬义倾向，赶着去/拥着来；趋之若鹜多指追逐名利</td></tr>
+      <tr><td>千锤百炼 / 大浪淘沙 / 披沙拣金</td><td>千锤百炼=经受考验锻炼；大浪淘沙=筛选淘汰；披沙拣金=从多中精选</td></tr>
+      <tr><td>一鳞半爪 / 浮光掠影</td><td>一鳞半爪=片段零碎；浮光掠影=观察不深入、印象不深</td></tr>
+      <tr><td>大行其道 / 风靡一时 / 蔚然成风</td><td>大行其道=贬义盛行；风靡一时=中性一时流行；蔚然成风=褒义形成风气</td></tr>
+      <tr><td>同日而语 / 等量齐观 / 混为一谈 / 相提并论</td><td>同日而语多用于否定（不可同日而语）；混为一谈=把不同事物说成一样；相提并论=把不同放一起谈论</td></tr>
+      <tr><td>浩如烟海 / 汗牛充栋 / 恒河沙数</td><td>都形容多；浩如烟海多指文献资料；汗牛充栋专指藏书多</td></tr>
+      <tr><td>天差地别 / 云泥之别 / 相形见绌</td><td>天差地别=差距极大；相形见绌=相比之下显得不足</td></tr>
+      <tr><td>一脉相承 / 一脉相通 / 随波逐流</td><td>一脉相承=由同一传统传下（褒/中）；随波逐流=没有主见（贬）</td></tr>
+      <tr><td>炉火纯青 / 登堂入室 / 登峰造极</td><td>技艺由精通→达到相当水平→最高境界（程度递增）</td></tr>
+      <tr><td>积习难改 / 积重难返</td><td>积习难改=个人习惯难改；积重难返=长期形成的问题难以扭转（程度重）</td></tr>
+      <tr><td>独善其身 / 明哲保身</td><td>独善其身=只顾自己修养（中性）；明哲保身=因怕连累而回避原则（贬）</td></tr>
+      <tr><td>击节赞叹 / 弹冠相庆 / 额手称庆</td><td>击节赞叹=赞赏；弹冠相庆=贬义小人得势相庆；额手称庆=庆幸</td></tr>
+    </tbody>
+  </table>
+  <p class="foot">本页为去重合并版：同一技巧只保留一个最完整表述，不含出处与原文照录。完整版（含出处、原文、例子演示）见原《行测秒题蒙题手册》。</p>
+</section>
+
+</div>
+</body>
+</html>
