@@ -31,6 +31,17 @@
   .q{background:#fff8e6;border-left:4px solid #e0a800;border-radius:8px;padding:11px 14px;margin:12px 0;font-size:14px}
   .warnbox{background:var(--warn);border-left:4px solid #c0392b;border-radius:8px;padding:11px 14px;margin:12px 0;font-size:14px}
   .okbox{background:var(--soft);border-left:4px solid var(--primary);border-radius:8px;padding:11px 14px;margin:12px 0;font-size:14px}
+  /* 对着老师这样说——答辩口述台词 */
+  .saybox{background:#f3f0ff;border:1.5px solid #8b7fd4;border-radius:12px;padding:14px 18px;margin:14px 0}
+  .sayhd{font-weight:700;color:#4b3fa0;font-size:15px;margin-bottom:10px}
+  .sayhd span{font-weight:400;color:#7a6fc0;font-size:12px;margin-left:8px}
+  .sayol{margin:0;padding-left:0;list-style:none;counter-reset:say}
+  .sayol li{counter-increment:say;position:relative;padding:8px 0 8px 34px;border-top:1px dashed #d8d0f5}
+  .sayol li:first-child{border-top:none}
+  .sayol li::before{content:counter(say);position:absolute;left:0;top:9px;width:23px;height:23px;background:#6c5fc7;color:#fff;border-radius:50%;font-size:12px;text-align:center;line-height:23px;font-weight:700}
+  .saycode{font-family:Consolas,"Courier New",monospace;font-size:12.5px;color:#3b2f8f;background:#e9e4ff;border-radius:5px;padding:2px 8px;display:inline-block;margin-bottom:4px;word-break:break-all}
+  .saytext{font-size:14px;line-height:1.75;color:#3a3452}
+  .saytext code{background:#e4defb;color:#4b3fa0}
   code{font-family:Consolas,"Courier New",monospace;background:#eef2f0;padding:1px 5px;border-radius:4px;font-size:13px;color:#0d4f48}
   pre{background:var(--code);color:var(--codeink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:12.8px;line-height:1.7;margin:10px 0}
   pre code{background:none;color:inherit;padding:0;font-size:12.8px}
@@ -693,6 +704,22 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 <div class="nx">↳ 常量：报名中=1</div>
 </div>
 <h3>方法 1 · pageQuery 分页查询（54-85 行）</h3>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>分页查询 pageQuery（老师最爱问，逐句讲） · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">Page&lt;Activity&gt; pageParam = new Page&lt;&gt;(page, pageSize);</div><div class="saytext">“老师，我这个是活动列表的分页查询，我按代码从上往下讲。第一步先造一个分页对象 <code>Page</code>，把当前第几页 <code>page</code>、每页几条 <code>pageSize</code> 放进去。它的作用是告诉框架我要分页，不要一次把整张表查出来。”</div></li>
+<li><div class="saycode">LambdaQueryWrapper&lt;Activity&gt; qw = new LambdaQueryWrapper&lt;&gt;();</div><div class="saytext">“第二步造一个条件构造器 <code>qw</code>，后面所有筛选条件都往它身上拼。这里用 Lambda 写法，好处是字段名写错编译就报错，不用手写字符串字段名。”</div></li>
+<li><div class="saycode">qw.like(StringUtils.hasText(title), Activity::getTitle, title);</div><div class="saytext">“第三步是标题模糊查询，这一行我重点讲。<code>like</code> 就是模糊查询——比如用户输入‘环保’，标题里带‘环保’两个字的都能查出来。它有三个参数：第一个 <code>StringUtils.hasText(title)</code> 是个开关，先判断搜索框有没有填标题，填了才拼这个条件，没填就不拼，防止传空值进来变成 like 一个空字符串、反而把所有数据都查出来；第二个 <code>Activity::getTitle</code> 是告诉它按标题这个字段去比对；第三个 <code>title</code> 就是用户实际输入的值。连起来一句话：标题不为空的时候，按标题字段做模糊查询。”</div></li>
+<li><div class="saycode">qw.eq(StringUtils.hasText(type), Activity::getType, type);</div><div class="saytext">“第四步是类型查询，用的是 <code>eq</code>，精确匹配，跟上一步的 like 模糊不一样——类型必须完全相等。前面一样加 <code>hasText</code> 判断，用户没选类型就不拼这个条件。”</div></li>
+<li><div class="saycode">if (&quot;STUDENT&quot;.equals(role)) { qw.ne(Activity::getStatus, STATUS_OFF); }</div><div class="saytext">“第五步是状态处理，这里我特意做了区分。先把常量 <code>STUDENT</code> 写在前面调用 equals，是为了防止 role 为空的时候报空指针。如果用户是学生，就用 <code>ne</code>，也就是不等于，把状态是 0 的已下架活动排除掉——学生看不到下架的活动。”</div></li>
+<li><div class="saycode">else { qw.eq(status != null, Activity::getStatus, status); }</div><div class="saytext">“如果用户不是学生，是管理员或者组织者，才允许按状态筛选，因为他们要看到下架的活动去管理。<code>status != null</code> 就是传了状态才拼这个条件。”</div></li>
+<li><div class="saycode">qw.ge(Activity::getStartTime, startDate.atStartOfDay());</div><div class="saytext">“第六步是时间区间。填了开始日期，用 <code>ge</code> 表示大于等于，<code>atStartOfDay</code> 把日期补成那天的 00:00:00，从零点开始查。”</div></li>
+<li><div class="saycode">qw.le(Activity::getStartTime, endDate.atTime(23, 59, 59));</div><div class="saytext">“结束日期用 <code>le</code> 表示小于等于，<code>atTime(23,59,59)</code> 补到当天晚上 23 点 59 分 59 秒。为什么要补这个？因为前端只传日期不带时分秒，不补的话当天白天发的活动就被漏掉了。”</div></li>
+<li><div class="saycode">qw.orderByDesc(Activity::getCreateTime);</div><div class="saytext">“第七步排序，按创建时间倒序 <code>orderByDesc</code>，最新发布的活动排在最前面。”</div></li>
+<li><div class="saycode">page(pageParam, qw);</div><div class="saytext">“第八步才真正执行查询，把分页对象和条件交给框架，它自动生成带 LIMIT 的 SQL，只查这一页。注意不是先把整张表查出来再切成一页一页，那样数据一多就卡。”</div></li>
+<li><div class="saycode">fillExtra(pageParam.getRecords(), userId);</div><div class="saytext">“第九步，查出来之后调 <code>fillExtra</code> 补三个字段：发布人姓名、报名人数、我有没有报名。因为活动表里只有发布人 id，这几个是页面要显示、但表里没有的。”</div></li>
+<li><div class="saycode">return new PageResult&lt;&gt;(pageParam.getTotal(), pageParam.getRecords());</div><div class="saytext">“最后一步，把总条数 <code>total</code> 和这一页数据 <code>records</code> 打包成 <code>PageResult</code> 返回，总条数是给前端算一共几页用的。所以整个方法就是：造分页对象、拼条件、执行查询、补字段、打包返回，五步。”</div></li>
+</ol></div>
 <p class="lead"><b>干什么：</b>按条件查活动列表。<b>解决什么：</b>列表页的搜索、筛选、分页全靠它。</p>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">    @Override</span></div>
@@ -747,6 +774,15 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 </div>
 <div class="okbox"><b>三个能讲的点：</b>① <code>StringUtils.hasText(title)</code>：没填就不拼条件，避免查错。② <code>"STUDENT".equals(role)</code> 常量在前防空指针。③ 结束时间补到 <code>23:59:59</code>，否则当天活动漏查。</div>
 <h3>方法 2 · detail 详情（87-95 行）★ 你之前问的就在这一行</h3>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>活动详情 detail · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">public Activity detail(Long id, Long userId)</div><div class="saytext">“老师，这个方法有两个 Long 参数，我想说明一下为什么是两个。<code>id</code> 是网址里的活动编号，比如 /api/activity/5 里的 5，回答的是‘看哪场活动’；<code>userId</code> 是拦截器从 token 里解出来的当前登录人，回答的是‘我是谁’，用来算我报没报名。这两个来源不一样。”</div></li>
+<li><div class="saycode">Activity activity = getById(id);</div><div class="saytext">“这一行 <code>getById(id)</code>，就是按主键查一条活动，等价于 select * from activity where id = 5。”</div></li>
+<li><div class="saycode">if (activity == null) { throw new BusinessException(&quot;活动不存在&quot;); }</div><div class="saytext">“查不到就抛一个业务异常，全局异常处理器会把它变成一句友好提示返回前端，不会甩一个 500 报错。”</div></li>
+<li><div class="saycode">fillExtra(List.of(activity), userId);</div><div class="saytext">“<code>fillExtra</code> 收的是列表，我用 <code>List.of</code> 把这一条活动包成一个只有一条的列表传进去，一样补那三个字段。”</div></li>
+<li><div class="saycode">return activity;</div><div class="saytext">“最后返回。前端拿到 <code>joined</code> 字段，就知道按钮该显示‘已报名’还是‘立即报名’。”</div></li>
+</ol></div>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">    @Override</span></div>
 <div class="cl"><span class="ln">2</span><span class="cs">    public Activity detail(Long id, Long userId) {</span></div>
@@ -766,6 +802,16 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 </div>
 <div class="q"><b>把 <code>getById(id)</code> 拆开看：</b> <code>Long id</code> 是参数——<b>Long</b>=长整数类型，<b>id</b>=变量名，合起来「一个叫 id 的长整数」。<code>getById(id)</code> 是框架白给的方法，按编号查一条。<b>为什么 detail 有两个参数？</b> id 回答「看哪场活动」，userId 回答「我是谁」——后者用来算 joined，决定按钮显示「已报名」还是「立即报名」。</div>
 <h3>方法 3 · addActivity 发布（101-111 行）</h3>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>发布活动 addActivity（防篡改重点） · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">checkManageRole(role);</div><div class="saytext">“老师，发布这个方法我最想讲的是防篡改——就是不能完全相信前端传来的数据。第一步先查角色，只有管理员和组织者能发，学生直接拦掉。”</div></li>
+<li><div class="saycode">checkActivityField(activity);</div><div class="saytext">“第二步校验字段，名称、类型、地点、时间先后、人数都查一遍。”</div></li>
+<li><div class="saycode">activity.setId(null);</div><div class="saytext">“这一行是关键，把 id 强制清空。防止前端塞一个 id 进来，把‘新增’伪装成‘修改’，覆盖掉别人已有的活动。”</div></li>
+<li><div class="saycode">activity.setPublisherId(publisherId);</div><div class="saytext">“发布人也覆盖成 token 里的真实身份，不信前端传的——前端可以谎报身份，但伪造不了 token。”</div></li>
+<li><div class="saycode">activity.setStatus(STATUS_RECRUITING); activity.setCreateTime(LocalDateTime.now());</div><div class="saytext">“状态默认设成 1 报名中，发布时间用服务器当前时间，也都不用前端给的。”</div></li>
+<li><div class="saycode">save(activity);</div><div class="saytext">“最后存库，id 由数据库自增生成。所以这几行核心就一句：身份和时间这些关键字段，全都以服务器和 token 为准。”</div></li>
+</ol></div>
 <p class="lead"><b>干什么：</b>发布新活动。<b>这几行是防篡改核心，每行都能讲一分钟。</b></p>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">    @Override</span></div>
@@ -790,6 +836,15 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 </div>
 <div class="okbox"><b>为什么 ③④⑥ 这么重要：</b>前端发来的 activity 对象<b>完全不可信</b>——他能塞个假 id、塞个假的 publisherId、塞个假时间。所以 id 清空、发布人覆盖、时间用服务器。这几行就是防越权、防篡改的。</div>
 <h3>方法 4 · updateActivity 修改（117-133 行）</h3>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>修改活动 updateActivity · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">if (activity.getId() == null) throw new BusinessException(&quot;活动 ID 不能为空&quot;);</div><div class="saytext">“老师，修改和发布最大的区别是要先把原来的记录查出来。先检查有没有 id，修改必须带 id。”</div></li>
+<li><div class="saycode">Activity old = getById(activity.getId());</div><div class="saytext">“然后按 id 查出数据库里的原记录。”</div></li>
+<li><div class="saycode">checkOwner(old, userId, role);</div><div class="saytext">“接着用这条原记录判断是不是当前用户发布的。注意是用数据库里的发布人来判断，不是用前端传的——不然等于让小偷自己证明自己是主人。”</div></li>
+<li><div class="saycode">activity.setPublisherId(old.getPublisherId()); activity.setCreateTime(old.getCreateTime());</div><div class="saytext">“下面两行很关键：用旧记录里的发布人和创建时间，把前端可能伪造的值覆盖回去，这两个字段不允许被改。”</div></li>
+<li><div class="saycode">updateById(activity);</div><div class="saytext">“最后执行更新。整个方法就是：查原记录、判权限、校验字段、锁死不能改的字段、再更新。”</div></li>
+</ol></div>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">    @Override</span></div>
 <div class="cl"><span class="ln">2</span><span class="cs">    public void updateActivity(Activity activity, Long userId, String role) {</span></div>
@@ -822,6 +877,14 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 </div>
 <div class="okbox"><b>为什么查两遍：</b>第一次 <code>getById</code> 不是为了拿数据，是为了拿到<b>数据库里真实的发布人</b>来做权限判断 + 覆盖前端可能伪造的字段。直接用前端传来的判断权限，等于让小偷自己说自己是不是主人。</div>
 <h3>方法 5 · deleteActivity 删除（139-153 行）</h3>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>删除活动 deleteActivity · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">Activity old = getById(id);  checkOwner(old, userId, role);</div><div class="saytext">“老师，删除这个方法重点是防止留下孤儿数据。先查原记录、校验是不是自己的，和管理那几个方法一样。”</div></li>
+<li><div class="saycode">registrationMapper.selectCount(new LambdaQueryWrapper&lt;Registration&gt;().eq(Registration::getActivityId, id));</div><div class="saytext">“然后查报名表里有多少条报名指向这个活动。”</div></li>
+<li><div class="saycode">if (regCount != null &amp;&amp; regCount &gt; 0) { throw new BusinessException(&quot;...不能删除，可以改为下架&quot;); }</div><div class="saytext">“只要有人报名就不让删，提示改成下架。因为硬删掉的话，报名记录就指向一个不存在的活动了，数据就断了、统计也对不上。”</div></li>
+<li><div class="saycode">removeById(id);</div><div class="saytext">“没人报名才真正删掉。另外数据库外键本身也会拦一道，我在应用层先查一次，只是为了给用户一句听得懂的提示。”</div></li>
+</ol></div>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">    @Override</span></div>
 <div class="cl"><span class="ln">2</span><span class="cs">    public void deleteActivity(Long id, Long userId, String role) {</span></div>
@@ -851,6 +914,14 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 </div>
 <div class="okbox"><b>解决什么问题：</b>有报名的活动直接删，registration 表里那些报名记录就指向一个不存在的活动，成了「孤儿数据」。所以先查报名数，有就不让删，提示改成下架。<b>数据库外键 RESTRICT 其实也会拦</b>，应用层先查一次只是为了给人话提示。</div>
 <h3>方法 6 · updateStatus 上下架（159-174 行）</h3>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>上架下架 updateStatus · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">if (status == null || (status != 0 &amp;&amp; status != 1)) throw new BusinessException(&quot;状态只能是 0（下架）或 1（上架）&quot;);</div><div class="saytext">“老师，上下架其实只改一个字段。第一步先校验状态只能是 0 或 1，传别的就报错。”</div></li>
+<li><div class="saycode">Activity old = getById(id);  checkOwner(old, userId, role);</div><div class="saytext">“再查原记录、校验权限，跟删除一样只能操作自己的活动。”</div></li>
+<li><div class="saycode">Activity update = new Activity(); update.setId(id); update.setStatus(status);</div><div class="saytext">“这里我特意 new 了一个新对象，只装 id 和新状态，而不是直接改查出来的 old。因为新对象其他字段都是空的，更新时只会改非空字段，这样就只动 status 这一列，不会把别的字段覆盖乱。”</div></li>
+<li><div class="saycode">updateById(update);</div><div class="saytext">“最后更新。这也是下架和删除的区别：下架只是改状态、数据还在，随时能再上架；删除是真删。”</div></li>
+</ol></div>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">    @Override</span></div>
 <div class="cl"><span class="ln">2</span><span class="cs">    public void updateStatus(Long id, Integer status, Long userId, String role) {</span></div>
@@ -882,6 +953,13 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 </div>
 <div class="okbox"><b>为什么 new 一个新对象而不直接改 old：</b>新对象只有 id 和 status，updateById 时只改这两列。如果直接改 old 再存，old 里其他字段的前端旧值可能把数据覆盖乱。<b>短板（老师问可主动提）：</b>只校验了传的是不是 0/1，没做状态迁移规则（已结束能不能改回报名中）。</div>
 <h3>方法 7 · myPage 我发布的（176-187 行）</h3>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>我发布的 myPage · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">qw.eq(Activity::getPublisherId, publisherId);</div><div class="saytext">“老师，这个‘我发布的’跟分页查询几乎是同一套，区别就这一行：强制只查发布人是当前用户的活动。所以天然就是自己的，不需要传角色、也不需要标题搜索。”</div></li>
+<li><div class="saycode">qw.eq(status != null, Activity::getStatus, status); qw.orderByDesc(Activity::getCreateTime);</div><div class="saytext">“传了状态才按状态筛，仍按创建时间倒序。”</div></li>
+<li><div class="saycode">fillExtra(pageParam.getRecords(), publisherId);  return new PageResult&lt;&gt;(...);</div><div class="saytext">“后面一样补字段、打包返回。整套逻辑和分页查询复用，只是多加了一个发布人等于我这个条件。”</div></li>
+</ol></div>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">    @Override</span></div>
 <div class="cl"><span class="ln">2</span><span class="cs">    public PageResult&lt;Activity&gt; myPage(Integer page, Integer pageSize, Long publisherId, Integer status) {</span></div>
@@ -907,6 +985,17 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 </div>
 <p>和 pageQuery 几乎一样，区别只有一行：<code>eq(publisherId, 当前用户)</code>。它不接收 role、不接收 title——「我发布的」天然只看自己。</p>
 <h3>方法 8 · fillExtra 补齐字段（195-235 行）★★ 全文件最重要</h3>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>补齐字段 fillExtra（N+1 优化，最拿分） · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">// 问题：1 次主查询 + 每条各查 2 次 = 一页 20 条就 41 条 SQL</div><div class="saytext">“老师，这个方法是整个模块我最想讲的，它解决了 N+1 查询问题。先说问题：列表要显示发布人姓名、报名人数、我有没有报名，但活动表里只有发布人 id，这些数据散在三张表里。如果每条活动都去查一次发布人、查一次人数，一页 20 条就是 1 加 40，四十多条 SQL，人一多就卡。”</div></li>
+<li><div class="saycode">List&lt;Long&gt; publisherIds = list.stream().map(Activity::getPublisherId).filter(Objects::nonNull).distinct().toList();</div><div class="saytext">“我的做法是先把这一页所有活动的发布人 id 取出来，<code>distinct</code> 去重，因为同一个人的活动不用重复查。”</div></li>
+<li><div class="saycode">userMapper.selectBatchIds(publisherIds)  →  Map&lt;Long,String&gt; nameMap</div><div class="saytext">“然后用一次批量查询，一条 SQL 的 where id in 把所有发布人都查出来，装进一个 Map，key 是 id、value 是姓名，查名字的时候按 id 取很快。”</div></li>
+<li><div class="saycode">registrationMapper.countByActivityIds(activityIds)  →  Map&lt;Long,Integer&gt; countMap</div><div class="saytext">“报名人数用一条 group by 的 SQL 一次统计完，也装进 Map。”</div></li>
+<li><div class="saycode">Set&lt;Long&gt; joinedIds ... ne(Registration::getAuditStatus, 2)</div><div class="saytext">“我有没有报名，查一次当前用户在这一页活动里的报名记录， <code>ne ... 2</code> 把被驳回的不算，把活动 id 放进一个 Set，判断在不在用 contains 很快。”</div></li>
+<li><div class="saycode">for (Activity a : list) { a.setPublisherName(...); a.setRegisteredCount(getOrDefault(id,0)); a.setJoined(joinedIds.contains(id)); }</div><div class="saytext">“最后遍历每条活动，从 Map 和 Set 里按 id 取值贴回去。<code>getOrDefault(id,0)</code> 是防止没人报名时取到 null。”</div></li>
+<li><div class="saycode">// 固定 3 条 SQL，不随条数增长</div><div class="saytext">“所以不管一页 20 条还是 50 条，都是固定 3 条 SQL，不随条数增长——这就是我解决 N+1 的办法。”</div></li>
+</ol></div>
 <p class="lead"><b>干什么：</b>给查出来的活动补三样表里没有的东西：发布人姓名、已报名人数、我是否已报名。<b>这是 N+1 优化发生的地方，也是答辩最能拿分的地方。</b></p>
 <div class="warnbox"><b>什么叫 N+1 问题：</b>一页 20 条活动，如果「每条查一次发布人 + 查一次报名人数」，就是 1 次主查询 + 20×2 = 41 条 SQL，人一多就卡。你的做法是把 20 个 id 一次性打包，<b>3 条 SQL 搞定全部</b>。</div>
 <div class="codeblock">
@@ -989,6 +1078,11 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 </table>
 <h3>私有工具方法 9-11（238-274 行）</h3>
 <h4>checkManageRole — 谁能发布</h4>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>谁能发布 checkManageRole · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">if (!&quot;ADMIN&quot;.equals(role) &amp;&amp; !&quot;ORGANIZER&quot;.equals(role)) throw new BusinessException(&quot;只有管理员或组织者可以发布活动&quot;);</div><div class="saytext">“老师，这个方法是判断谁能发布活动，逻辑很简单：用两个 equals 判断，既不是管理员 <code>ADMIN</code>、也不是组织者 <code>ORGANIZER</code>，就抛异常拦住。这里常量写在前面，还是为了防 role 为空时空指针。”</div></li>
+</ol></div>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">    private void checkManageRole(String role) {</span></div>
 <div class="nx">↳ role=当前用户角色</div>
@@ -1001,6 +1095,12 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 </div>
 <p>只有管理员 ADMIN 和组织者 ORGANIZER 能发布，学生 STUDENT 不行。角色从 token 来，不是从前端参数来。</p>
 <h4>checkOwner — 只能改自己的 ★ 高频追问</h4>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>只能改自己的 checkOwner（高频追问） · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">if (&quot;ADMIN&quot;.equals(role)) { return; }</div><div class="saytext">“老师，这个方法是判断‘这个活动是不是你发布的’，修改、删除、上下架都会调它。第一行：管理员直接放行，能改所有人的活动。”</div></li>
+<li><div class="saycode">if (!Objects.equals(activity.getPublisherId(), userId)) throw new BusinessException(&quot;只能操作自己发布的活动&quot;);</div><div class="saytext">“第二行是您可能追问的地方：比较活动发布人和当前用户是不是一个人。这里必须用 <code>Objects.equals</code>，不能用 <code>==</code>。因为两个都是 Long 对象，<code>==</code> 比的是内存地址，数字超过 127 就没有缓存了，两个相同的值会变成两个对象，<code>==</code> 就误判成不相等，用户就改不了自己的活动。<code>Objects.equals</code> 比的是值，还能处理 null。”</div></li>
+</ol></div>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">    private void checkOwner(Activity activity, Long userId, String role) {</span></div>
 <div class="nx">↳ activity=数据库里的原活动</div>
@@ -1018,6 +1118,14 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 </div>
 <div class="q"><b>老师必问：为什么用 <code>Objects.equals</code> 不用 <code>==</code>？</b><br>答：这里两个都是 Long 对象。<code>==</code> 比的是内存地址，Long 在 -128~127 之间有缓存小数字碰巧相等，超过 127 就是两个不同对象，<code>==</code> 会误判成不相等，导致用户改不了自己的活动。<code>Objects.equals</code> 比的是数值还能处理 null。<b>这题高频，必须秒答。</b></div>
 <h4>checkActivityField — 字段校验</h4>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>字段校验 checkActivityField · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">!StringUtils.hasText(activity.getTitle()) → 名称不能为空</div><div class="saytext">“老师，这里校验名称、类型、地点不能为空，用 <code>hasText</code> 判断有没有内容。”</div></li>
+<li><div class="saycode">!activity.getEndTime().isAfter(activity.getStartTime()) → 结束时间必须晚于开始时间</div><div class="saytext">“这一行用 <code>isAfter</code> 判断结束时间必须严格晚于开始时间，相等也不行。”</div></li>
+<li><div class="saycode">activity.getRecruitNum() == null || &lt;= 0 → 招募人数必须大于 0</div><div class="saytext">“招募人数必须大于 0。”</div></li>
+<li><div class="saycode">// 前端校验了，后端为什么还校验？</div><div class="saytext">“您可能问前端不是已经校验过吗？前端校验只是体验好，用户用接口工具直接调就能绕过，所以后端必须再挡一次，这是最后一道门。”</div></li>
+</ol></div>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">    private void checkActivityField(Activity activity) {</span></div>
 <div class="nx">↳ 校验活动字段</div>
@@ -1107,6 +1215,14 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 <div class="cl"><span class="ln">14</span><span class="cs">}</span></div>
 </div>
 <h3>核心：load 加载数据（144-162 行）</h3>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>列表页加载数据 load · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">const params = { title: query.title || undefined, status: query.status ?? undefined, ... }</div><div class="saytext">“老师，这是列表页加载数据的方法。先组装发给后端的查询参数。您看 <code>title</code> 后面用 <code>|| undefined</code>，意思是搜索框空着就不带这个参数；<code>status</code> 用的是 <code>??</code> 不是 <code>||</code>，因为 0 已下架是个有效状态，用 <code>||</code> 会被当成空值丢掉。”</div></li>
+<li><div class="saycode">const data = await activityApi.page(params)</div><div class="saytext">“这一行调后端的分页接口，<code>await</code> 是等后端返回结果。”</div></li>
+<li><div class="saycode">list.value = data.rows; total.value = data.total;</div><div class="saytext">“拿到结果把活动和总条数存起来，页面就自动刷新了。”</div></li>
+<li><div class="saycode">finally { loading.value = false }</div><div class="saytext">“<code>finally</code> 保证不管成功失败，转圈的加载状态都会关掉，不会一直转。”</div></li>
+</ol></div>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">async function load() {</span></div>
 <div class="nx">↳ async=这个函数里有 await（等后端返回）</div>
@@ -1415,6 +1531,13 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 <div class="cl"><span class="ln">18</span><span class="cs">})</span></div>
 </div>
 <h3>表单校验规则（83-102 行）★ 和后端呼应</h3>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>发布弹窗的校验规则 · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">title/type/location/startTime: [{ required: true, ... }]</div><div class="saytext">“老师，这是发布弹窗的校验规则。名称、类型、地点、开始时间都是必填，期权的时候弹红字。”</div></li>
+<li><div class="saycode">validator: (rule, value, callback) =&gt; { if (value &lt;= form.startTime) callback(new Error(...)) }</div><div class="saytext">“重点是结束时间这个自定义校验：如果结束时间不晚于开始时间，就报错，表单下面弹红字，提交按钮点不动。这跟后端 <code>checkActivityField</code> 里那条是同一个规则——前端校验一遍，后端再校验一遍。”</div></li>
+<li><div class="saycode">// 演示：故意把结束时间填到开始之前</div><div class="saytext">“演示的时候我可以故意把结束时间填到开始时间前面，给您看红字把它拦住，再补一句前端能绕过、后端还会再校验一次。”</div></li>
+</ol></div>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">const rules = {</span></div>
 <div class="nx">↳ 表单校验规则，每个字段一条</div>
@@ -1451,6 +1574,13 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 </div>
 <div class="okbox"><b>这段和后端的呼应：</b>这里是「前端校验一次」，后端 checkActivityField 里也有同样的「结束晚于开始」，是「后端再校验一次」。<b>演示时可以故意把结束时间填到开始之前</b>，前端弹红字拦住；再说「前端校验能绕过，用接口直接调后端也会拦」——一句话把双校验讲透。</div>
 <h3>灌数据、重置、提交（105-148 行）</h3>
+<div class="saybox">
+<div class="sayhd">🎤 对着老师这样说 <span>弹窗提交 submit · 指着代码从上往下念</span></div>
+<ol class="sayol">
+<li><div class="saycode">const isEdit = computed(() =&gt; !!form.id)</div><div class="saytext">“老师，弹窗靠有没有 id 来区分新增和修改：<code>isEdit</code> 就是看 <code>form.id</code> 在不在。”</div></li>
+<li><div class="saycode">if (isEdit.value) await activityApi.update({...form}) else await activityApi.add({...form})</div><div class="saytext">“提交时有 id 就走修改接口，没 id 就走发布接口。所以前端区分新增还是修改，就是靠这个 id；后端 <code>addActivity</code> 里还会强制把 id 清掉再防一次。”</div></li>
+<li><div class="saycode">emit(&quot;update:modelValue&quot;, false); emit(&quot;success&quot;)</div><div class="saytext">“成功后通知父组件关弹窗、刷新列表，新活动就出现在最前面。”</div></li>
+</ol></div>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">watch(</span></div>
 <div class="nx">↳ watch=盯着某个值，变了就做事</div>
