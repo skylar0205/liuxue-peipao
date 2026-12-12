@@ -125,6 +125,7 @@
   <div class="tab" id="tab-month" onclick="showTab('month')">📆 月计划</div>
   <div class="tab" id="tab-check" onclick="showTab('check')">✅ 打卡总览</div>
   <div class="tab" id="tab-gk" onclick="showTab('gk')">📚 公考</div>
+  <div class="tab" id="tab-db" onclick="showTab('db')">🎓 答辩</div>
 </div>
 
 <!-- ======= 日视图 ======= -->
@@ -366,7 +367,7 @@ let cur = todayOffset();
 const WKCOLOR = {1:'t-blue',2:'t-green',3:'t-amber',4:'t-pur',5:'t-teal'};
 
 function showTab(t){
-  ['day','week','month','check','gk'].forEach(k=>{
+  ['day','week','month','check','gk','db'].forEach(k=>{
     const tab=document.getElementById('tab-'+k), view=document.getElementById('view-'+k);
     if(tab) tab.className='tab'+(t===k?' on':'');
     if(view) view.className = t===k?'':'hidden';
@@ -534,6 +535,35 @@ renderCheck();
 
     <h2>🎫 口令卡（存手机备忘录）</h2>
     <div class="m" style="font-size:14px;line-height:1.6;margin:7px 0">· <b>行测复盘</b> 我选B 参考D → 我讲题<br>· <b>整卷</b> 甩图＋"帮我盘了" → 我盘分<br>· <b>申论批改</b> 发卷＋"申论批改" → 我批<br>· <b>晚打卡</b> "言语4错资料3错" → 我记</div>
+  </div>
+</div>
+
+<!-- ======= 答辩窗口 ======= -->
+<div id="view-db" class="hidden">
+  <div class="card">
+    <div class="head" style="background:linear-gradient(135deg,#12655c,#2f8a78)">🎓 综合实践答辩 · 活动管理模块</div>
+    <div class="lead">老师说：可以用 AI 辅助，但<b>要读懂代码、知道系统结构、最好能提改进思路</b>。手册按这三点准备——先「鸟瞰」看清每个模块在干嘛，再逐行看代码，最后背功能链路和改进话术。</div>
+
+    <a class="gkbtn" href="dabian-handbook.html" style="background:linear-gradient(135deg,#12655c,#2f8a78);font-size:16px">📖 打开完整《答辩代码讲解手册》→</a>
+    <div class="m" style="font-size:13px;color:#5b6577;margin:2px 0 12px">9 个文件真实代码逐行讲 + 系统结构 + 功能怎么实现 + 改进思路 + AI 辅助怎么说。手机上点开就能翻。</div>
+
+    <h2>🚀 按需要直接跳到某一节</h2>
+    <div style="margin:8px 0 12px">
+      <a class="chip" href="dabian-handbook.html#s0b">0.5 每个模块鸟瞰（先看这个）</a>
+      <a class="chip" href="dabian-handbook.html#s1b">1.5 系统结构全景</a>
+      <a class="chip" href="dabian-handbook.html#s6">2.5 ServiceImpl 核心代码</a>
+      <a class="chip" href="dabian-handbook.html#s11">4 功能怎么实现</a>
+      <a class="chip" href="dabian-handbook.html#s13">6 改进思路 ★</a>
+      <a class="chip" href="dabian-handbook.html#s14">7 AI 辅助怎么答 ★</a>
+    </div>
+
+    <h2>🎤 演示时边点边说的 3 句话</h2>
+    <div class="m" style="font-size:13.5px;line-height:1.7;margin:6px 0">
+      <b>1.</b>『我负责活动管理模块，后端 Controller 接请求、Service 写逻辑、Mapper 查库，前端四个页面。』<br>
+      <b>2.</b>『列表页的报名人数我做了批量查询：一条条查会打出四十多条 SQL，改成固定三条。』<br>
+      <b>3.</b>『权限上学生只能改自己的活动，后端拿 token 里的 userId 和发布人比对，前端藏按钮不算数。』
+    </div>
+    <div class="note">完整版在手册第 5 章；老师追问「哪里还能改进」翻第 6 章，先说安全 → 性能 → 状态规则这三条。</div>
   </div>
 </div>
 
