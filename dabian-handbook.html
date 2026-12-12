@@ -316,401 +316,337 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 <div class="q"><b>30 秒介绍系统结构的台词：</b>『系统是前后端分离的校园志愿平台。后端 Spring Boot 分 Controller、Service、Mapper 三层，前端 Vue3 + Element Plus。数据库 7 张表：用户、活动、报名、签到、时长、公告、反馈。用户和活动是多对多，用报名表拆开；一条报名最多一条签到。全组五个模块，我负责活动管理，就是 activity 一张表的增删改查加上下架，加列表页、详情页、我发布的和发布弹窗。身份统一走 JWT 拦截器，不信任前端传的 userId。』</div>
 </section>
 <section id="s2">
-<h2>2.1 实体类 Activity.java（完整 63 行）</h2>
+<h2>2.1 实体类 Activity.java（讲主体代码）</h2>
 <p class="path">backend/src/main/java/com/volunteer/entity/Activity.java</p>
 <p class="lead"><b>这文件是干嘛的：</b>定义「一条活动」长什么样。类里每个变量对应数据库 <code>activity</code> 表里的一列。查出来的每一行数据都会被装进这个模板，再传给前端。<b>它本身没有方法，全是字段。</b></p>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">package com.volunteer.entity;</span></div>
 <div class="nx">↳ 包名：声明这个类属于 com.volunteer.entity 这个「文件夹」，跟存储路径一致</div>
 <div class="cl"><span class="ln">2</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">3</span><span class="cs">import com.baomidou.mybatisplus.annotation.IdType;</span></div>
-<div class="nx">↳ 导入 MyBatis-Plus 的注解：id 生成策略</div>
-<div class="cl"><span class="ln">4</span><span class="cs">import com.baomidou.mybatisplus.annotation.TableField;</span></div>
-<div class="nx">↳ 导入注解：标记「这个字段表里有没有」</div>
-<div class="cl"><span class="ln">5</span><span class="cs">import com.baomidou.mybatisplus.annotation.TableId;</span></div>
-<div class="nx">↳ 导入注解：标记主键</div>
-<div class="cl"><span class="ln">6</span><span class="cs">import com.baomidou.mybatisplus.annotation.TableName;</span></div>
-<div class="nx">↳ 导入注解：标记这个类对应哪张表</div>
-<div class="cl"><span class="ln">7</span><span class="cs">import lombok.Data;</span></div>
-<div class="nx">↳ 导入 Lombok 的 @Data：自动生成 getter/setter</div>
-<div class="cl"><span class="ln">8</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">9</span><span class="cs">import java.time.LocalDateTime;</span></div>
-<div class="nx">↳ 导入日期时间类型，startTime、createTime 要用</div>
-<div class="cl"><span class="ln">10</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">11</span><span class="cs">/**</span></div>
-<div class="cl"><span class="ln">12</span><span class="cs"> * 志愿活动表</span></div>
-<div class="cl"><span class="ln">13</span><span class="cs"> */</span></div>
-<div class="cl"><span class="ln">14</span><span class="cs">@Data</span></div>
+<div class="cl"><span class="ln">3</span><span class="cs">/**</span></div>
+<div class="cl"><span class="ln">4</span><span class="cs"> * 志愿活动表</span></div>
+<div class="cl"><span class="ln">5</span><span class="cs"> */</span></div>
+<div class="cl"><span class="ln">6</span><span class="cs">@Data</span></div>
 <div class="nx">↳ Lombok 注解：自动生成所有字段的 getXxx()/setXxx()、toString()，省得手写几十行</div>
-<div class="cl"><span class="ln">15</span><span class="cs">@TableName(&quot;activity&quot;)</span></div>
+<div class="cl"><span class="ln">7</span><span class="cs">@TableName(&quot;activity&quot;)</span></div>
 <div class="nx">↳ 告诉 MyBatis-Plus：这个类对应数据库里名为 activity 的表</div>
-<div class="cl"><span class="ln">16</span><span class="cs">public class Activity {</span></div>
+<div class="cl"><span class="ln">8</span><span class="cs">public class Activity {</span></div>
 <div class="nx">↳ 定义一个公开的 class，类名叫 Activity（活动）</div>
-<div class="cl"><span class="ln">17</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">18</span><span class="cs">    @TableId(type = IdType.AUTO)</span></div>
+<div class="cl"><span class="ln">9</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">10</span><span class="cs">    @TableId(type = IdType.AUTO)</span></div>
 <div class="nx">↳ @TableId=这是主键；type=AUTO=数据库自增，插入时不用手动给 id，数据库自己生成</div>
-<div class="cl"><span class="ln">19</span><span class="cs">    private Long id;</span></div>
+<div class="cl"><span class="ln">11</span><span class="cs">    private Long id;</span></div>
 <div class="nx">↳ 活动编号，长整数。private=私有，Long=能装 null 的长整数，id=变量名</div>
-<div class="cl"><span class="ln">20</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">21</span><span class="cs">    /** 活动名称 */</span></div>
-<div class="cl"><span class="ln">22</span><span class="cs">    private String title;</span></div>
+<div class="cl"><span class="ln">12</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">13</span><span class="cs">    /** 活动名称 */</span></div>
+<div class="cl"><span class="ln">14</span><span class="cs">    private String title;</span></div>
 <div class="nx">↳ 活动标题，String=字符串（文字）</div>
-<div class="cl"><span class="ln">23</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">24</span><span class="cs">    /** 活动类型：迎新 / 支教 / 环保 / 敬老 / 赛会 等 */</span></div>
-<div class="cl"><span class="ln">25</span><span class="cs">    private String type;</span></div>
+<div class="cl"><span class="ln">15</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">16</span><span class="cs">    /** 活动类型：迎新 / 支教 / 环保 / 敬老 / 赛会 等 */</span></div>
+<div class="cl"><span class="ln">17</span><span class="cs">    private String type;</span></div>
 <div class="nx">↳ 活动类型文字，比如「环保」</div>
-<div class="cl"><span class="ln">26</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">27</span><span class="cs">    /** 活动地点 */</span></div>
-<div class="cl"><span class="ln">28</span><span class="cs">    private String location;</span></div>
+<div class="cl"><span class="ln">18</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">19</span><span class="cs">    /** 活动地点 */</span></div>
+<div class="cl"><span class="ln">20</span><span class="cs">    private String location;</span></div>
 <div class="nx">↳ 活动地点文字</div>
-<div class="cl"><span class="ln">29</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">30</span><span class="cs">    /** 开始时间 */</span></div>
-<div class="cl"><span class="ln">31</span><span class="cs">    private LocalDateTime startTime;</span></div>
+<div class="cl"><span class="ln">21</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">22</span><span class="cs">    /** 开始时间 */</span></div>
+<div class="cl"><span class="ln">23</span><span class="cs">    private LocalDateTime startTime;</span></div>
 <div class="nx">↳ 开始时间，LocalDateTime=年月日+时分秒</div>
-<div class="cl"><span class="ln">32</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">33</span><span class="cs">    /** 结束时间 */</span></div>
-<div class="cl"><span class="ln">34</span><span class="cs">    private LocalDateTime endTime;</span></div>
+<div class="cl"><span class="ln">24</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">25</span><span class="cs">    /** 结束时间 */</span></div>
+<div class="cl"><span class="ln">26</span><span class="cs">    private LocalDateTime endTime;</span></div>
 <div class="nx">↳ 结束时间</div>
-<div class="cl"><span class="ln">35</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">36</span><span class="cs">    /** 招募人数 */</span></div>
-<div class="cl"><span class="ln">37</span><span class="cs">    private Integer recruitNum;</span></div>
+<div class="cl"><span class="ln">27</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">28</span><span class="cs">    /** 招募人数 */</span></div>
+<div class="cl"><span class="ln">29</span><span class="cs">    private Integer recruitNum;</span></div>
 <div class="nx">↳ 计划招多少人，Integer=整数（能装 null）</div>
-<div class="cl"><span class="ln">38</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">39</span><span class="cs">    /** 活动简介 */</span></div>
-<div class="cl"><span class="ln">40</span><span class="cs">    private String description;</span></div>
+<div class="cl"><span class="ln">30</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">31</span><span class="cs">    /** 活动简介 */</span></div>
+<div class="cl"><span class="ln">32</span><span class="cs">    private String description;</span></div>
 <div class="nx">↳ 活动简介文字</div>
-<div class="cl"><span class="ln">41</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">42</span><span class="cs">    /** 状态：1 报名中 2 进行中 3 已结束 0 已下架 */</span></div>
-<div class="cl"><span class="ln">43</span><span class="cs">    private Integer status;</span></div>
+<div class="cl"><span class="ln">33</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">34</span><span class="cs">    /** 状态：1 报名中 2 进行中 3 已结束 0 已下架 */</span></div>
+<div class="cl"><span class="ln">35</span><span class="cs">    private Integer status;</span></div>
 <div class="nx">↳ 活动状态，用数字表示：1报名中/2进行中/3已结束/0已下架</div>
-<div class="cl"><span class="ln">44</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">45</span><span class="cs">    /** 发布人 ID */</span></div>
-<div class="cl"><span class="ln">46</span><span class="cs">    private Long publisherId;</span></div>
+<div class="cl"><span class="ln">36</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">37</span><span class="cs">    /** 发布人 ID */</span></div>
+<div class="cl"><span class="ln">38</span><span class="cs">    private Long publisherId;</span></div>
 <div class="nx">↳ 发布人编号，存的是这个人的 userId（不是姓名）</div>
-<div class="cl"><span class="ln">47</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">48</span><span class="cs">    private LocalDateTime createTime;</span></div>
+<div class="cl"><span class="ln">39</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">40</span><span class="cs">    private LocalDateTime createTime;</span></div>
 <div class="nx">↳ 活动创建（发布）时间，服务器自动生成</div>
-<div class="cl"><span class="ln">49</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">50</span><span class="cs">    <span class="cm">// ------- 以下字段不在表中，查询时联表带出来 -------</span></span></div>
-<div class="cl"><span class="ln">51</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">41</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">42</span><span class="cs">    <span class="cm">// ------- 以下字段不在表中，查询时联表带出来 -------</span></span></div>
+<div class="cl"><span class="ln">43</span><span class="cs"></span></div>
 <div class="nx">↳ 上面这行是注释：提醒下面三个字段数据库表里没有，是代码查出来后手工填的</div>
-<div class="cl"><span class="ln">52</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">53</span><span class="cs">    /** 发布人姓名 */</span></div>
-<div class="cl"><span class="ln">54</span><span class="cs">    @TableField(exist = false)</span></div>
+<div class="cl"><span class="ln">44</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">45</span><span class="cs">    /** 发布人姓名 */</span></div>
+<div class="cl"><span class="ln">46</span><span class="cs">    @TableField(exist = false)</span></div>
 <div class="nx">↳ exist=false=告诉框架：表里没有这一列，别在插入/查询时当成真字段去操作</div>
-<div class="cl"><span class="ln">55</span><span class="cs">    private String publisherName;</span></div>
+<div class="cl"><span class="ln">47</span><span class="cs">    private String publisherName;</span></div>
 <div class="nx">↳ 发布人姓名，从用户表查出来的，专门给页面显示用</div>
-<div class="cl"><span class="ln">56</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">57</span><span class="cs">    /** 已报名人数 */</span></div>
-<div class="cl"><span class="ln">58</span><span class="cs">    @TableField(exist = false)</span></div>
+<div class="cl"><span class="ln">48</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">49</span><span class="cs">    /** 已报名人数 */</span></div>
+<div class="cl"><span class="ln">50</span><span class="cs">    @TableField(exist = false)</span></div>
 <div class="nx">↳ 同上，表里没有这列</div>
-<div class="cl"><span class="ln">59</span><span class="cs">    private Integer registeredCount;</span></div>
+<div class="cl"><span class="ln">51</span><span class="cs">    private Integer registeredCount;</span></div>
 <div class="nx">↳ 已经报名的人数，从报名表统计出来的</div>
-<div class="cl"><span class="ln">60</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">61</span><span class="cs">    /** 当前登录用户是否已报名 */</span></div>
-<div class="cl"><span class="ln">62</span><span class="cs">    @TableField(exist = false)</span></div>
+<div class="cl"><span class="ln">52</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">53</span><span class="cs">    /** 当前登录用户是否已报名 */</span></div>
+<div class="cl"><span class="ln">54</span><span class="cs">    @TableField(exist = false)</span></div>
 <div class="nx">↳ 同上，表里没有这列</div>
-<div class="cl"><span class="ln">63</span><span class="cs">    private Boolean joined;</span></div>
+<div class="cl"><span class="ln">55</span><span class="cs">    private Boolean joined;</span></div>
 <div class="nx">↳ 当前这个用户报没报名，Boolean=真/假。决定按钮显示「已报名」还是「立即报名」</div>
-<div class="cl"><span class="ln">64</span><span class="cs">}</span></div>
+<div class="cl"><span class="ln">56</span><span class="cs">}</span></div>
 </div>
 <div class="okbox"><b>这文件解决了什么：</b>activity 表里其实只有 <code>publisherId</code>（发布人编号），没有姓名、没有报名人数。但页面要显示「发布人：崔老师、已报名 12/20、你已报名」。所以临时加了三个标了 <code>@TableField(exist=false)</code> 的字段，等查出来后由 ServiceImpl 的 <code>fillExtra</code> 方法把数据填进去。</div>
 <div class="q"><b>老师问『发布人姓名为什么不直接存活动表里』：</b>答『存了会冗余，用户改了姓名活动表还是旧名字。所以我只存 id，查询时联表取当前姓名，保证是最新的。』</div>
 </section>
 <section id="s3">
-<h2>2.2 Mapper：ActivityMapper.java（完整 36 行）</h2>
+<h2>2.2 Mapper：ActivityMapper.java（讲主体代码）</h2>
 <p class="path">backend/src/main/java/com/volunteer/mapper/ActivityMapper.java</p>
 <p class="lead"><b>这文件是干嘛的：</b>专门执行数据库操作的地方。它自己只写了 3 条手写 SQL，其余增删改查全靠继承的 <code>BaseMapper</code> 白拿。</p>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">package com.volunteer.mapper;</span></div>
 <div class="nx">↳ 包名</div>
 <div class="cl"><span class="ln">2</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">3</span><span class="cs">import com.baomidou.mybatisplus.core.mapper.BaseMapper;</span></div>
-<div class="nx">↳ 导入 BaseMapper：MyBatis-Plus 提供的通用增删改查接口</div>
-<div class="cl"><span class="ln">4</span><span class="cs">import com.volunteer.entity.Activity;</span></div>
-<div class="nx">↳ 导入活动实体</div>
-<div class="cl"><span class="ln">5</span><span class="cs">import com.volunteer.vo.NameValueVO;</span></div>
-<div class="nx">↳ 导入一个「名称+数值」的小对象，看板图表用</div>
-<div class="cl"><span class="ln">6</span><span class="cs">import org.apache.ibatis.annotations.Mapper;</span></div>
-<div class="nx">↳ 导入 @Mapper 注解</div>
-<div class="cl"><span class="ln">7</span><span class="cs">import org.apache.ibatis.annotations.Param;</span></div>
-<div class="nx">↳ 导入 @Param 注解：给 SQL 参数起名字</div>
-<div class="cl"><span class="ln">8</span><span class="cs">import org.apache.ibatis.annotations.Select;</span></div>
-<div class="nx">↳ 导入 @Select 注解：写查询 SQL</div>
-<div class="cl"><span class="ln">9</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">10</span><span class="cs">import java.time.LocalDateTime;</span></div>
-<div class="nx">↳ 导入日期时间类型</div>
-<div class="cl"><span class="ln">11</span><span class="cs">import java.util.List;</span></div>
-<div class="nx">↳ 导入 List 列表类型</div>
-<div class="cl"><span class="ln">12</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">13</span><span class="cs">/**</span></div>
-<div class="cl"><span class="ln">14</span><span class="cs"> * 志愿活动 Mapper</span></div>
-<div class="cl"><span class="ln">15</span><span class="cs"> */</span></div>
-<div class="cl"><span class="ln">16</span><span class="cs">@Mapper</span></div>
+<div class="cl"><span class="ln">3</span><span class="cs">/**</span></div>
+<div class="cl"><span class="ln">4</span><span class="cs"> * 志愿活动 Mapper</span></div>
+<div class="cl"><span class="ln">5</span><span class="cs"> */</span></div>
+<div class="cl"><span class="ln">6</span><span class="cs">@Mapper</span></div>
 <div class="nx">↳ 告诉 Spring：这是数据库访问接口，帮我生成实现类</div>
-<div class="cl"><span class="ln">17</span><span class="cs">public interface ActivityMapper extends BaseMapper&lt;Activity&gt; {</span></div>
+<div class="cl"><span class="ln">7</span><span class="cs">public interface ActivityMapper extends BaseMapper&lt;Activity&gt; {</span></div>
 <div class="nx">↳ interface=接口；extends BaseMapper&lt;Activity&gt;=继承通用 CRUD 能力，getById/save/updateById 这些白拿，不用写</div>
-<div class="cl"><span class="ln">18</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">19</span><span class="cs">    /** 看板：各类型活动数量（饼图） */</span></div>
-<div class="cl"><span class="ln">20</span><span class="cs">    @Select(&quot;SELECT type AS name, COUNT(*) AS value FROM activity GROUP BY type ORDER BY value DESC&quot;)</span></div>
+<div class="cl"><span class="ln">8</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">9</span><span class="cs">    /** 看板：各类型活动数量（饼图） */</span></div>
+<div class="cl"><span class="ln">10</span><span class="cs">    @Select(&quot;SELECT type AS name, COUNT(*) AS value FROM activity GROUP BY type ORDER BY value DESC&quot;)</span></div>
 <div class="nx">↳ @Select=手写一条查询 SQL：按类型分组数活动数量，多到少排。AS name/value 是给结果列起别名，好装进 NameValueVO</div>
-<div class="cl"><span class="ln">21</span><span class="cs">    List&lt;NameValueVO&gt; selectTypeStat();</span></div>
+<div class="cl"><span class="ln">11</span><span class="cs">    List&lt;NameValueVO&gt; selectTypeStat();</span></div>
 <div class="nx">↳ 方法声明：返回一组「类型名+数量」，给看板饼图用</div>
-<div class="cl"><span class="ln">22</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">23</span><span class="cs">    /**</span></div>
-<div class="cl"><span class="ln">24</span><span class="cs">     * 看板：最近一场活动所在月份（格式 yyyy-MM）</span></div>
-<div class="cl"><span class="ln">25</span><span class="cs">     */</span></div>
-<div class="cl"><span class="ln">26</span><span class="cs">    @Select(&quot;SELECT DATE_FORMAT(MAX(start_time), &#x27;%Y-%m&#x27;) FROM activity&quot;)</span></div>
+<div class="cl"><span class="ln">12</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">13</span><span class="cs">    /**</span></div>
+<div class="cl"><span class="ln">14</span><span class="cs">     * 看板：最近一场活动所在月份（格式 yyyy-MM）</span></div>
+<div class="cl"><span class="ln">15</span><span class="cs">     */</span></div>
+<div class="cl"><span class="ln">16</span><span class="cs">    @Select(&quot;SELECT DATE_FORMAT(MAX(start_time), &#x27;%Y-%m&#x27;) FROM activity&quot;)</span></div>
 <div class="nx">↳ 查最晚那场活动的开始时间是几月。MAX=取最大（最晚）时间，DATE_FORMAT=格式化成「2026-12」这种</div>
-<div class="cl"><span class="ln">27</span><span class="cs">    String selectLatestActivityMonth();</span></div>
+<div class="cl"><span class="ln">17</span><span class="cs">    String selectLatestActivityMonth();</span></div>
 <div class="nx">↳ 返回一个月份字符串，给趋势图定横轴终点</div>
-<div class="cl"><span class="ln">28</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">29</span><span class="cs">    /** 看板：近几个月的报名趋势（折线图），按月份分组计数 */</span></div>
-<div class="cl"><span class="ln">30</span><span class="cs">    @Select(&quot;SELECT DATE_FORMAT(apply_time, &#x27;%Y-%m&#x27;) AS name, COUNT(*) AS value &quot; +</span></div>
-<div class="cl"><span class="ln">31</span><span class="cs">            &quot;FROM registration WHERE apply_time &gt;= #{start} &quot; +</span></div>
+<div class="cl"><span class="ln">18</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">19</span><span class="cs">    /** 看板：近几个月的报名趋势（折线图），按月份分组计数 */</span></div>
+<div class="cl"><span class="ln">20</span><span class="cs">    @Select(&quot;SELECT DATE_FORMAT(apply_time, &#x27;%Y-%m&#x27;) AS name, COUNT(*) AS value &quot; +</span></div>
+<div class="cl"><span class="ln">21</span><span class="cs">            &quot;FROM registration WHERE apply_time &gt;= #{start} &quot; +</span></div>
 <div class="nx">↳ #{start}=占位符，运行时把方法参数填进来，能防 SQL 注入（不会拼接恶意字符串）</div>
-<div class="cl"><span class="ln">32</span><span class="cs">            &quot;GROUP BY name ORDER BY name&quot;)</span></div>
+<div class="cl"><span class="ln">22</span><span class="cs">            &quot;GROUP BY name ORDER BY name&quot;)</span></div>
 <div class="nx">↳ 按月份分组统计报名数，再按月份排序。字符串用 + 拼接成一条完整 SQL</div>
-<div class="cl"><span class="ln">33</span><span class="cs">    List&lt;NameValueVO&gt; selectMonthRegisterStat(@Param(&quot;start&quot;) LocalDateTime start);</span></div>
+<div class="cl"><span class="ln">23</span><span class="cs">    List&lt;NameValueVO&gt; selectMonthRegisterStat(@Param(&quot;start&quot;) LocalDateTime start);</span></div>
 <div class="nx">↳ @Param(&quot;start&quot;)=给参数起名 start，让上面的 #{start} 能取到它</div>
-<div class="cl"><span class="ln">34</span><span class="cs">}</span></div>
+<div class="cl"><span class="ln">24</span><span class="cs">}</span></div>
 </div>
 <div class="warnbox"><b>答辩要划清边界：</b>这 3 条 <code>@Select</code> 是李淼的数据看板在调用的，统计口径是看板那边定的，<b>不是你活动模块的活</b>。老师指着饼图问，别硬编，就说：『这是看板模块借用 activity 表加的统计方法，我这边主要逻辑在 ServiceImpl。』</div>
 <div class="okbox"><b>为什么 getById / save / updateById 这里看不到？</b>因为它们来自父类 <code>BaseMapper</code>，框架自动实现。你答辩时说的『我 Mapper 继承 BaseMapper 拿到通用 CRUD』就是指这个。</div>
 </section>
 <section id="s4">
-<h2>2.3 业务接口：ActivityService.java（完整 40 行）</h2>
+<h2>2.3 业务接口：ActivityService.java（讲主体代码）</h2>
 <p class="path">backend/src/main/java/com/volunteer/service/ActivityService.java</p>
 <p class="lead"><b>这文件是干嘛的：</b>只列出「这个模块有哪些方法」，<b>一个都不实现</b>。像菜单，真正做菜在 ServiceImpl。好处：Controller 只认这张菜单，不用管背后怎么做。</p>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">package com.volunteer.service;</span></div>
 <div class="nx">↳ 包名</div>
 <div class="cl"><span class="ln">2</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">3</span><span class="cs">import com.baomidou.mybatisplus.extension.service.IService;</span></div>
-<div class="nx">↳ 导入 IService：MyBatis-Plus 的通用业务接口</div>
-<div class="cl"><span class="ln">4</span><span class="cs">import com.volunteer.common.PageResult;</span></div>
-<div class="nx">↳ 导入分页结果对象（装着 rows 数据 + total 总数）</div>
-<div class="cl"><span class="ln">5</span><span class="cs">import com.volunteer.entity.Activity;</span></div>
-<div class="nx">↳ 导入活动实体</div>
-<div class="cl"><span class="ln">6</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">7</span><span class="cs">import java.time.LocalDate;</span></div>
-<div class="nx">↳ 导入日期类型（只有年月日，无时分秒）</div>
-<div class="cl"><span class="ln">8</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">9</span><span class="cs">/**</span></div>
-<div class="cl"><span class="ln">10</span><span class="cs"> * 志愿活动 业务接口</span></div>
-<div class="cl"><span class="ln">11</span><span class="cs"> */</span></div>
-<div class="cl"><span class="ln">12</span><span class="cs">public interface ActivityService extends IService&lt;Activity&gt; {</span></div>
+<div class="cl"><span class="ln">3</span><span class="cs">/**</span></div>
+<div class="cl"><span class="ln">4</span><span class="cs"> * 志愿活动 业务接口</span></div>
+<div class="cl"><span class="ln">5</span><span class="cs"> */</span></div>
+<div class="cl"><span class="ln">6</span><span class="cs">public interface ActivityService extends IService&lt;Activity&gt; {</span></div>
 <div class="nx">↳ 接口；继承 IService 后 save/getById/updateById 等通用业务方法白拿</div>
-<div class="cl"><span class="ln">13</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">14</span><span class="cs">    /**</span></div>
-<div class="cl"><span class="ln">15</span><span class="cs">     * 分页查询活动</span></div>
-<div class="cl"><span class="ln">16</span><span class="cs">     * @param role     当前用户角色，学生只能看到未下架的活动</span></div>
-<div class="cl"><span class="ln">17</span><span class="cs">     * @param userId   当前登录用户，用来标记「我是否已报名」</span></div>
-<div class="cl"><span class="ln">18</span><span class="cs">     */</span></div>
-<div class="cl"><span class="ln">19</span><span class="cs">    PageResult&lt;Activity&gt; pageQuery(Integer page, Integer pageSize, String title, String type,</span></div>
+<div class="cl"><span class="ln">7</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">8</span><span class="cs">    /**</span></div>
+<div class="cl"><span class="ln">9</span><span class="cs">     * 分页查询活动</span></div>
+<div class="cl"><span class="ln">10</span><span class="cs">     * @param role     当前用户角色，学生只能看到未下架的活动</span></div>
+<div class="cl"><span class="ln">11</span><span class="cs">     * @param userId   当前登录用户，用来标记「我是否已报名」</span></div>
+<div class="cl"><span class="ln">12</span><span class="cs">     */</span></div>
+<div class="cl"><span class="ln">13</span><span class="cs">    PageResult&lt;Activity&gt; pageQuery(Integer page, Integer pageSize, String title, String type,</span></div>
 <div class="nx">↳ 分页查询方法：page=第几页，pageSize=每页几条，title/type=搜索条件</div>
-<div class="cl"><span class="ln">20</span><span class="cs">                                   Integer status, LocalDate startDate, LocalDate endDate,</span></div>
+<div class="cl"><span class="ln">14</span><span class="cs">                                   Integer status, LocalDate startDate, LocalDate endDate,</span></div>
 <div class="nx">↳ status=状态筛选，startDate/endDate=开始时间的日期区间</div>
-<div class="cl"><span class="ln">21</span><span class="cs">                                   String role, Long userId);</span></div>
+<div class="cl"><span class="ln">15</span><span class="cs">                                   String role, Long userId);</span></div>
 <div class="nx">↳ role=角色（判断学生/管理员），userId=当前登录人（判断是否已报名）</div>
-<div class="cl"><span class="ln">22</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">23</span><span class="cs">    /** 活动详情（带发布人姓名、已报名人数、我是否已报名） */</span></div>
-<div class="cl"><span class="ln">24</span><span class="cs">    Activity detail(Long id, Long userId);</span></div>
+<div class="cl"><span class="ln">16</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">17</span><span class="cs">    /** 活动详情（带发布人姓名、已报名人数、我是否已报名） */</span></div>
+<div class="cl"><span class="ln">18</span><span class="cs">    Activity detail(Long id, Long userId);</span></div>
 <div class="nx">↳ 详情方法：id=要看哪场活动，userId=我是谁（用来算 joined）</div>
-<div class="cl"><span class="ln">25</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">26</span><span class="cs">    /** 发布活动 */</span></div>
-<div class="cl"><span class="ln">27</span><span class="cs">    void addActivity(Activity activity, Long publisherId, String role);</span></div>
+<div class="cl"><span class="ln">19</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">20</span><span class="cs">    /** 发布活动 */</span></div>
+<div class="cl"><span class="ln">21</span><span class="cs">    void addActivity(Activity activity, Long publisherId, String role);</span></div>
 <div class="nx">↳ 发布方法：void=不返回数据，做完就行；publisherId/role 从 token 来，不给前端伪造机会</div>
-<div class="cl"><span class="ln">28</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">29</span><span class="cs">    /** 修改活动（只能改自己的，管理员除外） */</span></div>
-<div class="cl"><span class="ln">30</span><span class="cs">    void updateActivity(Activity activity, Long userId, String role);</span></div>
+<div class="cl"><span class="ln">22</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">23</span><span class="cs">    /** 修改活动（只能改自己的，管理员除外） */</span></div>
+<div class="cl"><span class="ln">24</span><span class="cs">    void updateActivity(Activity activity, Long userId, String role);</span></div>
 <div class="nx">↳ 修改方法：userId 用来判断是不是本人发布的</div>
-<div class="cl"><span class="ln">31</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">32</span><span class="cs">    /** 删除活动（已有报名的不让删，防止把别人的报名记录弄成孤儿数据） */</span></div>
-<div class="cl"><span class="ln">33</span><span class="cs">    void deleteActivity(Long id, Long userId, String role);</span></div>
+<div class="cl"><span class="ln">25</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">26</span><span class="cs">    /** 删除活动（已有报名的不让删，防止把别人的报名记录弄成孤儿数据） */</span></div>
+<div class="cl"><span class="ln">27</span><span class="cs">    void deleteActivity(Long id, Long userId, String role);</span></div>
 <div class="nx">↳ 删除方法</div>
-<div class="cl"><span class="ln">34</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">35</span><span class="cs">    /** 上架 / 下架 */</span></div>
-<div class="cl"><span class="ln">36</span><span class="cs">    void updateStatus(Long id, Integer status, Long userId, String role);</span></div>
+<div class="cl"><span class="ln">28</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">29</span><span class="cs">    /** 上架 / 下架 */</span></div>
+<div class="cl"><span class="ln">30</span><span class="cs">    void updateStatus(Long id, Integer status, Long userId, String role);</span></div>
 <div class="nx">↳ 改状态方法：status 只收 0（下架）或 1（上架）</div>
-<div class="cl"><span class="ln">37</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">38</span><span class="cs">    /** 我发布的活动 */</span></div>
-<div class="cl"><span class="ln">39</span><span class="cs">    PageResult&lt;Activity&gt; myPage(Integer page, Integer pageSize, Long publisherId, Integer status);</span></div>
+<div class="cl"><span class="ln">31</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">32</span><span class="cs">    /** 我发布的活动 */</span></div>
+<div class="cl"><span class="ln">33</span><span class="cs">    PageResult&lt;Activity&gt; myPage(Integer page, Integer pageSize, Long publisherId, Integer status);</span></div>
 <div class="nx">↳ 我发布的：只按 publisherId 过滤，不接收 role/title</div>
-<div class="cl"><span class="ln">40</span><span class="cs">}</span></div>
+<div class="cl"><span class="ln">34</span><span class="cs">}</span></div>
 </div>
 <div class="q"><b>老师问『为什么发布方法要传 publisherId 和 role 两个参数』：</b>答『这俩值不从前端拿，是登录拦截器从 token 里解析出来传给业务的。前端可以伪造「我是管理员」，但伪造不了 token 里的身份，所以放在这里做权限判断更安全。』</div>
 <div class="okbox"><b>PageResult 是什么：</b>分页查询要返回两样东西——这一页的数据 rows、总条数 total。MyBatis-Plus 的 Page 对象字段太多，直接给前端太乱，所以用 PageResult 包一下，只保留 rows 和 total。</div>
 </section>
 <section id="s5">
-<h2>2.4 接口层：ActivityController.java（完整 96 行）</h2>
+<h2>2.4 接口层：ActivityController.java（讲主体代码）</h2>
 <p class="path">backend/src/main/java/com/volunteer/controller/ActivityController.java</p>
 <p class="lead"><b>这文件是干嘛的：</b>对外暴露 7 个网址接口，<b>只接参数、决定调哪个业务方法</b>，不写业务。老师问「你这个模块有哪些接口」，就是看这张表。</p>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">package com.volunteer.controller;</span></div>
 <div class="nx">↳ 包名</div>
 <div class="cl"><span class="ln">2</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">3</span><span class="cs">import com.volunteer.common.PageResult;</span></div>
-<div class="nx">↳ 导入分页结果对象</div>
-<div class="cl"><span class="ln">4</span><span class="cs">import com.volunteer.common.Result;</span></div>
-<div class="nx">↳ 导入统一返回包装类 Result</div>
-<div class="cl"><span class="ln">5</span><span class="cs">import com.volunteer.entity.Activity;</span></div>
-<div class="nx">↳ 导入活动实体</div>
-<div class="cl"><span class="ln">6</span><span class="cs">import com.volunteer.service.ActivityService;</span></div>
-<div class="nx">↳ 导入业务接口</div>
-<div class="cl"><span class="ln">7</span><span class="cs">import io.swagger.v3.oas.annotations.Operation;</span></div>
-<div class="nx">↳ 导入接口文档注解 @Operation：生成接口说明</div>
-<div class="cl"><span class="ln">8</span><span class="cs">import io.swagger.v3.oas.annotations.tags.Tag;</span></div>
-<div class="nx">↳ 导入 @Tag：接口分组标签</div>
-<div class="cl"><span class="ln">9</span><span class="cs">import lombok.RequiredArgsConstructor;</span></div>
-<div class="nx">↳ 导入 Lombok 注解：自动生成构造方法</div>
-<div class="cl"><span class="ln">10</span><span class="cs">import org.springframework.format.annotation.DateTimeFormat;</span></div>
-<div class="nx">↳ 导入日期格式化注解</div>
-<div class="cl"><span class="ln">11</span><span class="cs">import org.springframework.web.bind.annotation.*;</span></div>
-<div class="nx">↳ * 表示导入 web 包下所有注解（GetMapping 等）</div>
-<div class="cl"><span class="ln">12</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">13</span><span class="cs">import java.time.LocalDate;</span></div>
-<div class="nx">↳ 导入日期类型</div>
-<div class="cl"><span class="ln">14</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">15</span><span class="cs">/**</span></div>
-<div class="cl"><span class="ln">16</span><span class="cs"> * 志愿活动管理 接口（模块 B）</span></div>
-<div class="cl"><span class="ln">17</span><span class="cs"> */</span></div>
-<div class="cl"><span class="ln">18</span><span class="cs">@Tag(name = &quot;志愿活动管理&quot;)</span></div>
+<div class="cl"><span class="ln">3</span><span class="cs">/**</span></div>
+<div class="cl"><span class="ln">4</span><span class="cs"> * 志愿活动管理 接口（模块 B）</span></div>
+<div class="cl"><span class="ln">5</span><span class="cs"> */</span></div>
+<div class="cl"><span class="ln">6</span><span class="cs">@Tag(name = &quot;志愿活动管理&quot;)</span></div>
 <div class="nx">↳ 看板文档（Knife4j）里的分组标题，方便生成接口文档</div>
-<div class="cl"><span class="ln">19</span><span class="cs">@RestController</span></div>
+<div class="cl"><span class="ln">7</span><span class="cs">@RestController</span></div>
 <div class="nx">↳ 告诉 Spring：这是个接口控制器，别人能通过网址访问；等于 @Controller + @ResponseBody</div>
-<div class="cl"><span class="ln">20</span><span class="cs">@RequestMapping(&quot;/api/activity&quot;)</span></div>
+<div class="cl"><span class="ln">8</span><span class="cs">@RequestMapping(&quot;/api/activity&quot;)</span></div>
 <div class="nx">↳ 给这个类所有接口加统一前缀，访问地址都以 /api/activity 开头</div>
-<div class="cl"><span class="ln">21</span><span class="cs">@RequiredArgsConstructor</span></div>
+<div class="cl"><span class="ln">9</span><span class="cs">@RequiredArgsConstructor</span></div>
 <div class="nx">↳ 自动生成构造方法，把下面 final 的 service 自动注入进来（依赖注入）</div>
-<div class="cl"><span class="ln">22</span><span class="cs">public class ActivityController {</span></div>
+<div class="cl"><span class="ln">10</span><span class="cs">public class ActivityController {</span></div>
 <div class="nx">↳ 类的定义</div>
-<div class="cl"><span class="ln">23</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">24</span><span class="cs">    private final ActivityService activityService;</span></div>
+<div class="cl"><span class="ln">11</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">12</span><span class="cs">    private final ActivityService activityService;</span></div>
 <div class="nx">↳ final + 上面的注解 = Spring 自动把这个对象装进来，不用手动 new</div>
-<div class="cl"><span class="ln">25</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">26</span><span class="cs">    @Operation(summary = &quot;活动分页查询（名称/类型/状态/时间筛选）&quot;)</span></div>
+<div class="cl"><span class="ln">13</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">14</span><span class="cs">    @Operation(summary = &quot;活动分页查询（名称/类型/状态/时间筛选）&quot;)</span></div>
 <div class="nx">↳ 接口文档上的一句话说明</div>
-<div class="cl"><span class="ln">27</span><span class="cs">    @GetMapping(&quot;/page&quot;)</span></div>
+<div class="cl"><span class="ln">15</span><span class="cs">    @GetMapping(&quot;/page&quot;)</span></div>
 <div class="nx">↳ 这个方法用 GET 方式访问 /api/activity/page，查数据用 GET</div>
-<div class="cl"><span class="ln">28</span><span class="cs">    public Result&lt;PageResult&lt;Activity&gt;&gt; page(</span></div>
+<div class="cl"><span class="ln">16</span><span class="cs">    public Result&lt;PageResult&lt;Activity&gt;&gt; page(</span></div>
 <div class="nx">↳ 返回值：统一包装 Result，里面装分页结果，分页里装活动列表</div>
-<div class="cl"><span class="ln">29</span><span class="cs">            @RequestParam(defaultValue = &quot;1&quot;) Integer page,</span></div>
+<div class="cl"><span class="ln">17</span><span class="cs">            @RequestParam(defaultValue = &quot;1&quot;) Integer page,</span></div>
 <div class="nx">↳ @RequestParam=从网址问号后取值；?page=1，不传默认第1页</div>
-<div class="cl"><span class="ln">30</span><span class="cs">            @RequestParam(defaultValue = &quot;10&quot;) Integer pageSize,</span></div>
+<div class="cl"><span class="ln">18</span><span class="cs">            @RequestParam(defaultValue = &quot;10&quot;) Integer pageSize,</span></div>
 <div class="nx">↳ 每页条数，默认10</div>
-<div class="cl"><span class="ln">31</span><span class="cs">            @RequestParam(required = false) String title,</span></div>
+<div class="cl"><span class="ln">19</span><span class="cs">            @RequestParam(required = false) String title,</span></div>
 <div class="nx">↳ 标题，required=false=可不传</div>
-<div class="cl"><span class="ln">32</span><span class="cs">            @RequestParam(required = false) String type,</span></div>
+<div class="cl"><span class="ln">20</span><span class="cs">            @RequestParam(required = false) String type,</span></div>
 <div class="nx">↳ 类型，可不传</div>
-<div class="cl"><span class="ln">33</span><span class="cs">            @RequestParam(required = false) Integer status,</span></div>
+<div class="cl"><span class="ln">21</span><span class="cs">            @RequestParam(required = false) Integer status,</span></div>
 <div class="nx">↳ 状态，可不传</div>
-<div class="cl"><span class="ln">34</span><span class="cs">            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,</span></div>
+<div class="cl"><span class="ln">22</span><span class="cs">            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,</span></div>
 <div class="nx">↳ 开始日期；@DateTimeFormat=按 yyyy-MM-dd 格式把字符串转成日期</div>
-<div class="cl"><span class="ln">35</span><span class="cs">            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,</span></div>
+<div class="cl"><span class="ln">23</span><span class="cs">            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,</span></div>
 <div class="nx">↳ 结束日期，同上</div>
-<div class="cl"><span class="ln">36</span><span class="cs">            @RequestAttribute(&quot;userId&quot;) Long userId,</span></div>
+<div class="cl"><span class="ln">24</span><span class="cs">            @RequestAttribute(&quot;userId&quot;) Long userId,</span></div>
 <div class="nx">↳ @RequestAttribute=取登录拦截器提前放进 request 的 userId；不是前端传的</div>
-<div class="cl"><span class="ln">37</span><span class="cs">            @RequestAttribute(&quot;role&quot;) String role) {</span></div>
+<div class="cl"><span class="ln">25</span><span class="cs">            @RequestAttribute(&quot;role&quot;) String role) {</span></div>
 <div class="nx">↳ 同上，取当前用户角色</div>
-<div class="cl"><span class="ln">38</span><span class="cs">        return Result.success(activityService.pageQuery(page, pageSize, title, type, status, startDate, endDate, role, userId));</span></div>
+<div class="cl"><span class="ln">26</span><span class="cs">        return Result.success(activityService.pageQuery(page, pageSize, title, type, status, startDate, endDate, role, userId));</span></div>
 <div class="nx">↳ 调用业务方法查询，再用 Result.success 包成统一格式返回给前端</div>
-<div class="cl"><span class="ln">39</span><span class="cs">    }</span></div>
-<div class="cl"><span class="ln">40</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">41</span><span class="cs">    @Operation(summary = &quot;我发布的活动&quot;)</span></div>
+<div class="cl"><span class="ln">27</span><span class="cs">    }</span></div>
+<div class="cl"><span class="ln">28</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">29</span><span class="cs">    @Operation(summary = &quot;我发布的活动&quot;)</span></div>
 <div class="nx">↳ 接口说明</div>
-<div class="cl"><span class="ln">42</span><span class="cs">    @GetMapping(&quot;/mine&quot;)</span></div>
+<div class="cl"><span class="ln">30</span><span class="cs">    @GetMapping(&quot;/mine&quot;)</span></div>
 <div class="nx">↳ GET /api/activity/mine</div>
-<div class="cl"><span class="ln">43</span><span class="cs">    public Result&lt;PageResult&lt;Activity&gt;&gt; mine(</span></div>
+<div class="cl"><span class="ln">31</span><span class="cs">    public Result&lt;PageResult&lt;Activity&gt;&gt; mine(</span></div>
 <div class="nx">↳ 返回分页结果</div>
-<div class="cl"><span class="ln">44</span><span class="cs">            @RequestParam(defaultValue = &quot;1&quot;) Integer page,</span></div>
+<div class="cl"><span class="ln">32</span><span class="cs">            @RequestParam(defaultValue = &quot;1&quot;) Integer page,</span></div>
 <div class="nx">↳ 第几页</div>
-<div class="cl"><span class="ln">45</span><span class="cs">            @RequestParam(defaultValue = &quot;10&quot;) Integer pageSize,</span></div>
+<div class="cl"><span class="ln">33</span><span class="cs">            @RequestParam(defaultValue = &quot;10&quot;) Integer pageSize,</span></div>
 <div class="nx">↳ 每页几条</div>
-<div class="cl"><span class="ln">46</span><span class="cs">            @RequestParam(required = false) Integer status,</span></div>
+<div class="cl"><span class="ln">34</span><span class="cs">            @RequestParam(required = false) Integer status,</span></div>
 <div class="nx">↳ 状态筛选</div>
-<div class="cl"><span class="ln">47</span><span class="cs">            @RequestAttribute(&quot;userId&quot;) Long userId) {</span></div>
+<div class="cl"><span class="ln">35</span><span class="cs">            @RequestAttribute(&quot;userId&quot;) Long userId) {</span></div>
 <div class="nx">↳ 只取 userId，不取 role——查自己发布的不需要角色判断</div>
-<div class="cl"><span class="ln">48</span><span class="cs">        return Result.success(activityService.myPage(page, pageSize, userId, status));</span></div>
+<div class="cl"><span class="ln">36</span><span class="cs">        return Result.success(activityService.myPage(page, pageSize, userId, status));</span></div>
 <div class="nx">↳ 把 userId 当 publisherId 传给业务方法</div>
-<div class="cl"><span class="ln">49</span><span class="cs">    }</span></div>
-<div class="cl"><span class="ln">50</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">51</span><span class="cs">    @Operation(summary = &quot;活动详情&quot;)</span></div>
+<div class="cl"><span class="ln">37</span><span class="cs">    }</span></div>
+<div class="cl"><span class="ln">38</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">39</span><span class="cs">    @Operation(summary = &quot;活动详情&quot;)</span></div>
 <div class="nx">↳ 接口说明</div>
-<div class="cl"><span class="ln">52</span><span class="cs">    @GetMapping(&quot;/{id}&quot;)</span></div>
+<div class="cl"><span class="ln">40</span><span class="cs">    @GetMapping(&quot;/{id}&quot;)</span></div>
 <div class="nx">↳ {id} 是路径变量：/api/activity/5 里的 5 就是 id</div>
-<div class="cl"><span class="ln">53</span><span class="cs">    public Result&lt;Activity&gt; detail(@PathVariable Long id, @RequestAttribute(&quot;userId&quot;) Long userId) {</span></div>
+<div class="cl"><span class="ln">41</span><span class="cs">    public Result&lt;Activity&gt; detail(@PathVariable Long id, @RequestAttribute(&quot;userId&quot;) Long userId) {</span></div>
 <div class="nx">↳ @PathVariable=从网址路径取 id；userId 还是从 token 来</div>
-<div class="cl"><span class="ln">54</span><span class="cs">        return Result.success(activityService.detail(id, userId));</span></div>
+<div class="cl"><span class="ln">42</span><span class="cs">        return Result.success(activityService.detail(id, userId));</span></div>
 <div class="nx">↳ 两个 id 都往下传：一个查是哪场活动，一个判断我报没报名</div>
-<div class="cl"><span class="ln">55</span><span class="cs">    }</span></div>
-<div class="cl"><span class="ln">56</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">57</span><span class="cs">    @Operation(summary = &quot;发布活动&quot;)</span></div>
+<div class="cl"><span class="ln">43</span><span class="cs">    }</span></div>
+<div class="cl"><span class="ln">44</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">45</span><span class="cs">    @Operation(summary = &quot;发布活动&quot;)</span></div>
 <div class="nx">↳ 接口说明</div>
-<div class="cl"><span class="ln">58</span><span class="cs">    @PostMapping</span></div>
+<div class="cl"><span class="ln">46</span><span class="cs">    @PostMapping</span></div>
 <div class="nx">↳ POST /api/activity，新增数据用 POST</div>
-<div class="cl"><span class="ln">59</span><span class="cs">    public Result&lt;Void&gt; add(@RequestBody Activity activity,</span></div>
+<div class="cl"><span class="ln">47</span><span class="cs">    public Result&lt;Void&gt; add(@RequestBody Activity activity,</span></div>
 <div class="nx">↳ @RequestBody=把前端发来的 JSON 自动转成 Activity 对象</div>
-<div class="cl"><span class="ln">60</span><span class="cs">                            @RequestAttribute(&quot;userId&quot;) Long userId,</span></div>
+<div class="cl"><span class="ln">48</span><span class="cs">                            @RequestAttribute(&quot;userId&quot;) Long userId,</span></div>
 <div class="nx">↳ 发布人身份从 token 取</div>
-<div class="cl"><span class="ln">61</span><span class="cs">                            @RequestAttribute(&quot;role&quot;) String role) {</span></div>
+<div class="cl"><span class="ln">49</span><span class="cs">                            @RequestAttribute(&quot;role&quot;) String role) {</span></div>
 <div class="nx">↳ 角色从 token 取</div>
-<div class="cl"><span class="ln">62</span><span class="cs">        activityService.addActivity(activity, userId, role);</span></div>
+<div class="cl"><span class="ln">50</span><span class="cs">        activityService.addActivity(activity, userId, role);</span></div>
 <div class="nx">↳ 调业务方法发布；Result&lt;Void&gt;=成功但没数据返回</div>
-<div class="cl"><span class="ln">63</span><span class="cs">        return Result.success();</span></div>
+<div class="cl"><span class="ln">51</span><span class="cs">        return Result.success();</span></div>
 <div class="nx">↳ 返回成功标记</div>
-<div class="cl"><span class="ln">64</span><span class="cs">    }</span></div>
-<div class="cl"><span class="ln">65</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">66</span><span class="cs">    @Operation(summary = &quot;修改活动&quot;)</span></div>
+<div class="cl"><span class="ln">52</span><span class="cs">    }</span></div>
+<div class="cl"><span class="ln">53</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">54</span><span class="cs">    @Operation(summary = &quot;修改活动&quot;)</span></div>
 <div class="nx">↳ 接口说明</div>
-<div class="cl"><span class="ln">67</span><span class="cs">    @PutMapping</span></div>
+<div class="cl"><span class="ln">55</span><span class="cs">    @PutMapping</span></div>
 <div class="nx">↳ PUT /api/activity，修改数据用 PUT</div>
-<div class="cl"><span class="ln">68</span><span class="cs">    public Result&lt;Void&gt; update(@RequestBody Activity activity,</span></div>
+<div class="cl"><span class="ln">56</span><span class="cs">    public Result&lt;Void&gt; update(@RequestBody Activity activity,</span></div>
 <div class="nx">↳ 前端传来的新数据转成对象</div>
-<div class="cl"><span class="ln">69</span><span class="cs">                               @RequestAttribute(&quot;userId&quot;) Long userId,</span></div>
+<div class="cl"><span class="ln">57</span><span class="cs">                               @RequestAttribute(&quot;userId&quot;) Long userId,</span></div>
 <div class="nx">↳ 当前用户</div>
-<div class="cl"><span class="ln">70</span><span class="cs">                               @RequestAttribute(&quot;role&quot;) String role) {</span></div>
+<div class="cl"><span class="ln">58</span><span class="cs">                               @RequestAttribute(&quot;role&quot;) String role) {</span></div>
 <div class="nx">↳ 角色</div>
-<div class="cl"><span class="ln">71</span><span class="cs">        activityService.updateActivity(activity, userId, role);</span></div>
+<div class="cl"><span class="ln">59</span><span class="cs">        activityService.updateActivity(activity, userId, role);</span></div>
 <div class="nx">↳ 调修改业务方法</div>
-<div class="cl"><span class="ln">72</span><span class="cs">        return Result.success();</span></div>
+<div class="cl"><span class="ln">60</span><span class="cs">        return Result.success();</span></div>
 <div class="nx">↳ 返回成功</div>
-<div class="cl"><span class="ln">73</span><span class="cs">    }</span></div>
-<div class="cl"><span class="ln">74</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">75</span><span class="cs">    @Operation(summary = &quot;删除活动&quot;)</span></div>
+<div class="cl"><span class="ln">61</span><span class="cs">    }</span></div>
+<div class="cl"><span class="ln">62</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">63</span><span class="cs">    @Operation(summary = &quot;删除活动&quot;)</span></div>
 <div class="nx">↳ 接口说明</div>
-<div class="cl"><span class="ln">76</span><span class="cs">    @DeleteMapping(&quot;/{id}&quot;)</span></div>
+<div class="cl"><span class="ln">64</span><span class="cs">    @DeleteMapping(&quot;/{id}&quot;)</span></div>
 <div class="nx">↳ DELETE /api/activity/5，删除用 DELETE，id 从路径取</div>
-<div class="cl"><span class="ln">77</span><span class="cs">    public Result&lt;Void&gt; delete(@PathVariable Long id,</span></div>
+<div class="cl"><span class="ln">65</span><span class="cs">    public Result&lt;Void&gt; delete(@PathVariable Long id,</span></div>
 <div class="nx">↳ 活动编号</div>
-<div class="cl"><span class="ln">78</span><span class="cs">                               @RequestAttribute(&quot;userId&quot;) Long userId,</span></div>
+<div class="cl"><span class="ln">66</span><span class="cs">                               @RequestAttribute(&quot;userId&quot;) Long userId,</span></div>
 <div class="nx">↳ 当前用户</div>
-<div class="cl"><span class="ln">79</span><span class="cs">                               @RequestAttribute(&quot;role&quot;) String role) {</span></div>
+<div class="cl"><span class="ln">67</span><span class="cs">                               @RequestAttribute(&quot;role&quot;) String role) {</span></div>
 <div class="nx">↳ 角色</div>
-<div class="cl"><span class="ln">80</span><span class="cs">        activityService.deleteActivity(id, userId, role);</span></div>
+<div class="cl"><span class="ln">68</span><span class="cs">        activityService.deleteActivity(id, userId, role);</span></div>
 <div class="nx">↳ 调删除业务方法</div>
-<div class="cl"><span class="ln">81</span><span class="cs">        return Result.success();</span></div>
+<div class="cl"><span class="ln">69</span><span class="cs">        return Result.success();</span></div>
 <div class="nx">↳ 返回成功</div>
-<div class="cl"><span class="ln">82</span><span class="cs">    }</span></div>
-<div class="cl"><span class="ln">83</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">84</span><span class="cs">    @Operation(summary = &quot;上架/下架（status：1上架 0下架）&quot;)</span></div>
+<div class="cl"><span class="ln">70</span><span class="cs">    }</span></div>
+<div class="cl"><span class="ln">71</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">72</span><span class="cs">    @Operation(summary = &quot;上架/下架（status：1上架 0下架）&quot;)</span></div>
 <div class="nx">↳ 接口说明</div>
-<div class="cl"><span class="ln">85</span><span class="cs">    @PutMapping(&quot;/{id}/status&quot;)</span></div>
+<div class="cl"><span class="ln">73</span><span class="cs">    @PutMapping(&quot;/{id}/status&quot;)</span></div>
 <div class="nx">↳ PUT /api/activity/5/status，专门改状态的接口</div>
-<div class="cl"><span class="ln">86</span><span class="cs">    public Result&lt;Void&gt; updateStatus(@PathVariable Long id,</span></div>
+<div class="cl"><span class="ln">74</span><span class="cs">    public Result&lt;Void&gt; updateStatus(@PathVariable Long id,</span></div>
 <div class="nx">↳ 活动编号从路径取</div>
-<div class="cl"><span class="ln">87</span><span class="cs">                                     @RequestParam Integer status,</span></div>
+<div class="cl"><span class="ln">75</span><span class="cs">                                     @RequestParam Integer status,</span></div>
 <div class="nx">↳ 新状态从 ?status=0 取</div>
-<div class="cl"><span class="ln">88</span><span class="cs">                                     @RequestAttribute(&quot;userId&quot;) Long userId,</span></div>
+<div class="cl"><span class="ln">76</span><span class="cs">                                     @RequestAttribute(&quot;userId&quot;) Long userId,</span></div>
 <div class="nx">↳ 当前用户</div>
-<div class="cl"><span class="ln">89</span><span class="cs">                                     @RequestAttribute(&quot;role&quot;) String role) {</span></div>
+<div class="cl"><span class="ln">77</span><span class="cs">                                     @RequestAttribute(&quot;role&quot;) String role) {</span></div>
 <div class="nx">↳ 角色</div>
-<div class="cl"><span class="ln">90</span><span class="cs">        activityService.updateStatus(id, status, userId, role);</span></div>
+<div class="cl"><span class="ln">78</span><span class="cs">        activityService.updateStatus(id, status, userId, role);</span></div>
 <div class="nx">↳ 调改状态业务方法</div>
-<div class="cl"><span class="ln">91</span><span class="cs">        return Result.success();</span></div>
+<div class="cl"><span class="ln">79</span><span class="cs">        return Result.success();</span></div>
 <div class="nx">↳ 返回成功</div>
-<div class="cl"><span class="ln">92</span><span class="cs">    }</span></div>
-<div class="cl"><span class="ln">93</span><span class="cs">}</span></div>
+<div class="cl"><span class="ln">80</span><span class="cs">    }</span></div>
+<div class="cl"><span class="ln">81</span><span class="cs">}</span></div>
 </div>
 <h3>这 7 个接口是答辩必须背下来的表</h3>
 <table>
@@ -727,7 +663,7 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 <div class="q"><b>老师指着 detail 那行问「这两个 Long 是什么」：</b>答『<code>@PathVariable Long id</code> 是网址里的活动编号，比如 /api/activity/5 里的 5；<code>@RequestAttribute Long userId</code> 是拦截器从 token 解出来的当前用户编号。都往下传给 Service——一个查是哪场活动，一个判断我报没报名。』</div>
 </section>
 <section id="s6">
-<h2>2.5 核心：ActivityServiceImpl.java（完整 275 行）</h2>
+<h2>2.5 核心：ActivityServiceImpl.java（讲主体代码）</h2>
 <p class="path">backend/src/main/java/com/volunteer/service/impl/ActivityServiceImpl.java</p>
 <p class="lead"><b>这文件是干嘛的：</b>整个模块的心脏。7 个业务方法 + 4 个私有工具方法全在这。<b>你答辩被追问，90% 落在这个文件。</b>下面按代码顺序一个方法一个方法拆，每行都有讲解。</p>
 <h3>开头：导包 + 类定义 + 常量（1-46 行）</h3>
@@ -735,77 +671,25 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 <div class="cl"><span class="ln">1</span><span class="cs">package com.volunteer.service.impl;</span></div>
 <div class="nx">↳ 包名</div>
 <div class="cl"><span class="ln">2</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">3</span><span class="cs">import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;</span></div>
-<div class="nx">↳ 导入查询条件构造器：拼 SQL 条件用</div>
-<div class="cl"><span class="ln">4</span><span class="cs">import com.baomidou.mybatisplus.extension.plugins.pagination.Page;</span></div>
-<div class="nx">↳ 导入分页对象</div>
-<div class="cl"><span class="ln">5</span><span class="cs">import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;</span></div>
-<div class="nx">↳ 导入父类 ServiceImpl：白拿通用 CRUD</div>
-<div class="cl"><span class="ln">6</span><span class="cs">import com.volunteer.common.BusinessException;</span></div>
-<div class="nx">↳ 导入业务异常：抛出的错误会被统一处理成友好提示</div>
-<div class="cl"><span class="ln">7</span><span class="cs">import com.volunteer.common.PageResult;</span></div>
-<div class="nx">↳ 导入分页结果对象</div>
-<div class="cl"><span class="ln">8</span><span class="cs">import com.volunteer.entity.Activity;</span></div>
-<div class="nx">↳ 导入活动实体</div>
-<div class="cl"><span class="ln">9</span><span class="cs">import com.volunteer.entity.Registration;</span></div>
-<div class="nx">↳ 导入报名实体：删除时要查报名数</div>
-<div class="cl"><span class="ln">10</span><span class="cs">import com.volunteer.entity.SysUser;</span></div>
-<div class="nx">↳ 导入用户实体：查发布人姓名用</div>
-<div class="cl"><span class="ln">11</span><span class="cs">import com.volunteer.mapper.ActivityMapper;</span></div>
-<div class="nx">↳ 导入活动 Mapper</div>
-<div class="cl"><span class="ln">12</span><span class="cs">import com.volunteer.mapper.RegistrationMapper;</span></div>
-<div class="nx">↳ 导入报名 Mapper</div>
-<div class="cl"><span class="ln">13</span><span class="cs">import com.volunteer.mapper.SysUserMapper;</span></div>
-<div class="nx">↳ 导入用户 Mapper</div>
-<div class="cl"><span class="ln">14</span><span class="cs">import com.volunteer.service.ActivityService;</span></div>
-<div class="nx">↳ 导入自己实现的接口</div>
-<div class="cl"><span class="ln">15</span><span class="cs">import com.volunteer.vo.IdCountVO;</span></div>
-<div class="nx">↳ 导入「编号+数量」小对象：统计报名人数用</div>
-<div class="cl"><span class="ln">16</span><span class="cs">import lombok.RequiredArgsConstructor;</span></div>
-<div class="nx">↳ 导入 Lombok 注解：生成构造方法注入依赖</div>
-<div class="cl"><span class="ln">17</span><span class="cs">import org.springframework.stereotype.Service;</span></div>
-<div class="nx">↳ 导入 @Service 注解</div>
-<div class="cl"><span class="ln">18</span><span class="cs">import org.springframework.util.StringUtils;</span></div>
-<div class="nx">↳ 导入 StringUtils：判断字符串是否有内容</div>
-<div class="cl"><span class="ln">19</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">20</span><span class="cs">import java.time.LocalDate;</span></div>
-<div class="nx">↳ 日期类型</div>
-<div class="cl"><span class="ln">21</span><span class="cs">import java.time.LocalDateTime;</span></div>
-<div class="nx">↳ 日期时间类型</div>
-<div class="cl"><span class="ln">22</span><span class="cs">import java.util.HashMap;</span></div>
-<div class="nx">↳ 哈希表：存「id→姓名」对照表</div>
-<div class="cl"><span class="ln">23</span><span class="cs">import java.util.HashSet;</span></div>
-<div class="nx">↳ 集合：存「我报名的活动id」</div>
-<div class="cl"><span class="ln">24</span><span class="cs">import java.util.List;</span></div>
-<div class="nx">↳ 列表</div>
-<div class="cl"><span class="ln">25</span><span class="cs">import java.util.Map;</span></div>
-<div class="nx">↳ 映射表接口</div>
-<div class="cl"><span class="ln">26</span><span class="cs">import java.util.Objects;</span></div>
-<div class="nx">↳ 工具类：Objects.equals 安全比较，不会空指针</div>
-<div class="cl"><span class="ln">27</span><span class="cs">import java.util.Set;</span></div>
-<div class="nx">↳ 集合接口</div>
-<div class="cl"><span class="ln">28</span><span class="cs">import java.util.stream.Collectors;</span></div>
-<div class="nx">↳ stream 收集器：把流 collect 成 Map/List</div>
-<div class="cl"><span class="ln">29</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">30</span><span class="cs">/**</span></div>
-<div class="cl"><span class="ln">31</span><span class="cs"> * 志愿活动 业务实现（模块 B）</span></div>
-<div class="cl"><span class="ln">32</span><span class="cs"> */</span></div>
-<div class="cl"><span class="ln">33</span><span class="cs">@Service</span></div>
+<div class="cl"><span class="ln">3</span><span class="cs">/**</span></div>
+<div class="cl"><span class="ln">4</span><span class="cs"> * 志愿活动 业务实现（模块 B）</span></div>
+<div class="cl"><span class="ln">5</span><span class="cs"> */</span></div>
+<div class="cl"><span class="ln">6</span><span class="cs">@Service</span></div>
 <div class="nx">↳ 告诉 Spring：这是业务类，帮我创建并管理这个对象</div>
-<div class="cl"><span class="ln">34</span><span class="cs">@RequiredArgsConstructor</span></div>
+<div class="cl"><span class="ln">7</span><span class="cs">@RequiredArgsConstructor</span></div>
 <div class="nx">↳ 自动生成构造方法，注入下面两个 final 的 Mapper</div>
-<div class="cl"><span class="ln">35</span><span class="cs">public class ActivityServiceImpl extends ServiceImpl&lt;ActivityMapper, Activity&gt; implements ActivityService {</span></div>
+<div class="cl"><span class="ln">8</span><span class="cs">public class ActivityServiceImpl extends ServiceImpl&lt;ActivityMapper, Activity&gt; implements ActivityService {</span></div>
 <div class="nx">↳ extends 父类白拿 getById/save/updateById/removeById/page；implements 接口=要实现那 7 个方法</div>
-<div class="cl"><span class="ln">36</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">37</span><span class="cs">    private final SysUserMapper userMapper;</span></div>
+<div class="cl"><span class="ln">9</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">10</span><span class="cs">    private final SysUserMapper userMapper;</span></div>
 <div class="nx">↳ 注入用户 Mapper：要查发布人姓名</div>
-<div class="cl"><span class="ln">38</span><span class="cs">    private final RegistrationMapper registrationMapper;</span></div>
+<div class="cl"><span class="ln">11</span><span class="cs">    private final RegistrationMapper registrationMapper;</span></div>
 <div class="nx">↳ 注入报名 Mapper：要查报名人数、查我报没报名</div>
-<div class="cl"><span class="ln">39</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">40</span><span class="cs">    /** 活动状态：1 报名中 2 进行中 3 已结束 0 已下架 */</span></div>
-<div class="cl"><span class="ln">41</span><span class="cs">    private static final int STATUS_OFF = 0;</span></div>
+<div class="cl"><span class="ln">12</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">13</span><span class="cs">    /** 活动状态：1 报名中 2 进行中 3 已结束 0 已下架 */</span></div>
+<div class="cl"><span class="ln">14</span><span class="cs">    private static final int STATUS_OFF = 0;</span></div>
 <div class="nx">↳ 常量：下架=0。static final=全局固定不变；起名字避免到处写裸 0 写错</div>
-<div class="cl"><span class="ln">42</span><span class="cs">    private static final int STATUS_RECRUITING = 1;</span></div>
+<div class="cl"><span class="ln">15</span><span class="cs">    private static final int STATUS_RECRUITING = 1;</span></div>
 <div class="nx">↳ 常量：报名中=1</div>
 </div>
 <h3>方法 1 · pageQuery 分页查询（54-85 行）</h3>
@@ -1168,47 +1052,33 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 <div class="warnbox"><b>一处真实短板（主动说加分）：</b>招募人数输入框空着时前端可能传空字符串，后端按 Integer 接收会转换失败报 400，而不是走这段友好提示。另外 updateStatus 没有状态迁移规则。老师问「哪里还能改进」可以说这两点。</div>
 </section>
 <section id="s7">
-<h2>3.1 列表页 ActivityList.vue（完整 407 行，讲关键部分）</h2>
+<h2>3.1 列表页 ActivityList.vue（讲主体代码）</h2>
 <p class="path">frontend/src/views/ActivityList.vue</p>
 <p class="lead"><b>这文件是干嘛的：</b>学生和管理员都看到的那个活动卡片页——上面一排筛选框，下面一堆卡片，能搜索、报名、发布、编辑、删除、上下架。<b>CSS 样式（217 行往后）答辩不用看，只看 template（页面结构）和 script（逻辑）。</b></p>
-<h3>script 开头：import 和变量（108-127 行）</h3>
+<h3>script 开头：变量定义（108-127 行）</h3>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">&lt;script setup&gt;</span></div>
 <div class="nx">↳ Vue3 的组合式 API 写法；setup 表示这是组件的逻辑部分</div>
-<div class="cl"><span class="ln">2</span><span class="cs">import { ref, reactive, onMounted } from &#x27;vue&#x27;</span></div>
-<div class="nx">↳ ref/reactive=定义会变的变量；onMounted=页面打开时执行</div>
-<div class="cl"><span class="ln">3</span><span class="cs">import { useRouter } from &#x27;vue-router&#x27;</span></div>
-<div class="nx">↳ 路由：用来跳转页面</div>
-<div class="cl"><span class="ln">4</span><span class="cs">import { ElMessage, ElMessageBox } from &#x27;element-plus&#x27;</span></div>
-<div class="nx">↳ 弹提示框、确认框的组件</div>
-<div class="cl"><span class="ln">5</span><span class="cs">import { Plus, Search, RefreshLeft, Location, Clock, ArrowDown } from &#x27;@element-plus/icons-vue&#x27;</span></div>
-<div class="nx">↳ 导入图标</div>
-<div class="cl"><span class="ln">6</span><span class="cs">import { activityApi, registrationApi } from &#x27;../api&#x27;</span></div>
-<div class="nx">↳ ★ 导入封装好的接口：activityApi 是你的模块，registrationApi 是报名模块的</div>
-<div class="cl"><span class="ln">7</span><span class="cs">import { canManage } from &#x27;../store/user&#x27;</span></div>
-<div class="nx">↳ canManage=判断当前用户是不是管理者（管理员/组织者），来自张凯月的用户模块</div>
-<div class="cl"><span class="ln">8</span><span class="cs">import ActivityFormDialog from &#x27;../components/ActivityFormDialog.vue&#x27;</span></div>
-<div class="nx">↳ 导入发布/编辑弹窗组件</div>
-<div class="cl"><span class="ln">9</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">10</span><span class="cs">const router = useRouter()</span></div>
+<div class="cl"><span class="ln">2</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">3</span><span class="cs">const router = useRouter()</span></div>
 <div class="nx">↳ 拿到路由对象，用于跳转</div>
-<div class="cl"><span class="ln">11</span><span class="cs">const TYPES = [&#x27;迎新&#x27;, &#x27;支教&#x27;, &#x27;环保&#x27;, &#x27;敬老&#x27;, &#x27;赛会&#x27;, &#x27;校园服务&#x27;]</span></div>
+<div class="cl"><span class="ln">4</span><span class="cs">const TYPES = [&#x27;迎新&#x27;, &#x27;支教&#x27;, &#x27;环保&#x27;, &#x27;敬老&#x27;, &#x27;赛会&#x27;, &#x27;校园服务&#x27;]</span></div>
 <div class="nx">↳ 类型下拉框的固定选项</div>
-<div class="cl"><span class="ln">12</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">13</span><span class="cs">const loading = ref(false)</span></div>
+<div class="cl"><span class="ln">5</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">6</span><span class="cs">const loading = ref(false)</span></div>
 <div class="nx">↳ 是否加载中，控制转圈；ref 包一层，改 .value 页面会跟着变</div>
-<div class="cl"><span class="ln">14</span><span class="cs">const list = ref([])</span></div>
+<div class="cl"><span class="ln">7</span><span class="cs">const list = ref([])</span></div>
 <div class="nx">↳ 这页要显示的活动数组</div>
-<div class="cl"><span class="ln">15</span><span class="cs">const total = ref(0)</span></div>
+<div class="cl"><span class="ln">8</span><span class="cs">const total = ref(0)</span></div>
 <div class="nx">↳ 总条数，分页组件用</div>
-<div class="cl"><span class="ln">16</span><span class="cs">const dateRange = ref([])</span></div>
+<div class="cl"><span class="ln">9</span><span class="cs">const dateRange = ref([])</span></div>
 <div class="nx">↳ 日期筛选：[开始, 结束]</div>
-<div class="cl"><span class="ln">17</span><span class="cs">const dialogVisible = ref(false)</span></div>
+<div class="cl"><span class="ln">10</span><span class="cs">const dialogVisible = ref(false)</span></div>
 <div class="nx">↳ 发布弹窗开不开</div>
-<div class="cl"><span class="ln">18</span><span class="cs">const editing = ref(null)</span></div>
+<div class="cl"><span class="ln">11</span><span class="cs">const editing = ref(null)</span></div>
 <div class="nx">↳ 正在编辑的活动；null=新增</div>
-<div class="cl"><span class="ln">19</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">20</span><span class="cs">const query = reactive({ page: 1, pageSize: 9, title: &#x27;&#x27;, type: &#x27;&#x27;, status: null })</span></div>
+<div class="cl"><span class="ln">12</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">13</span><span class="cs">const query = reactive({ page: 1, pageSize: 9, title: &#x27;&#x27;, type: &#x27;&#x27;, status: null })</span></div>
 <div class="nx">↳ 查询条件打包；reactive 适合一组相关的响应式变量</div>
 </div>
 <h3>三个显示用的小函数（129-142 行）</h3>
@@ -1350,38 +1220,24 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 <div class="q"><b>模板里 <code>v-if="canManage()"</code> 是什么？</b>判断是不是管理者。学生看到「报名」按钮，管理者看到「管理」下拉框。<code>canManage()</code> 读的是登录时存的角色。<b>关键：前端隐藏按钮只是好看，真正拦人的是后端 checkManageRole / checkOwner。</b>老师要是问「学生能不能改前端直接发布」，你要答「前端能藏按钮，但后端 token 判断才是真防线」。</div>
 </section>
 <section id="s8">
-<h2>3.2 详情页 ActivityDetail.vue（完整 372 行，讲关键部分）</h2>
+<h2>3.2 详情页 ActivityDetail.vue（讲主体代码）</h2>
 <p class="path">frontend/src/views/ActivityDetail.vue</p>
 <p class="lead"><b>这文件是干嘛的：</b>点活动卡片进来的那一页。左边显示活动信息，右边显示报名进度和操作按钮，管理者还能看到报名名单表格。</p>
-<h3>import 和变量（135-149 行）</h3>
+<h3>变量定义（135-149 行）</h3>
 <div class="codeblock">
 <div class="cl"><span class="ln">1</span><span class="cs">&lt;script setup&gt;</span></div>
-<div class="cl"><span class="ln">2</span><span class="cs">import { ref, computed, onMounted } from &#x27;vue&#x27;</span></div>
-<div class="nx">↳ computed=根据别的数据自动算出来的值</div>
-<div class="cl"><span class="ln">3</span><span class="cs">import { useRoute, useRouter } from &#x27;vue-router&#x27;</span></div>
-<div class="nx">↳ route=读取当前网址；router=跳转</div>
-<div class="cl"><span class="ln">4</span><span class="cs">import { ElMessage, ElMessageBox } from &#x27;element-plus&#x27;</span></div>
-<div class="nx">↳ 提示框</div>
-<div class="cl"><span class="ln">5</span><span class="cs">import { ArrowLeft } from &#x27;@element-plus/icons-vue&#x27;</span></div>
-<div class="nx">↳ 返回图标</div>
-<div class="cl"><span class="ln">6</span><span class="cs">import { activityApi, registrationApi, checkinApi } from &#x27;../api&#x27;</span></div>
-<div class="nx">↳ checkinApi 是签到模块的，管理者查报名名单用</div>
-<div class="cl"><span class="ln">7</span><span class="cs">import { canManage } from &#x27;../store/user&#x27;</span></div>
-<div class="nx">↳ 判断角色</div>
-<div class="cl"><span class="ln">8</span><span class="cs">import ActivityFormDialog from &#x27;../components/ActivityFormDialog.vue&#x27;</span></div>
-<div class="nx">↳ 编辑弹窗</div>
-<div class="cl"><span class="ln">9</span><span class="cs"></span></div>
-<div class="cl"><span class="ln">10</span><span class="cs">const route = useRoute()</span></div>
+<div class="cl"><span class="ln">2</span><span class="cs"></span></div>
+<div class="cl"><span class="ln">3</span><span class="cs">const route = useRoute()</span></div>
 <div class="nx">↳ 拿到当前路由，route.params.id 就是网址里的活动编号</div>
-<div class="cl"><span class="ln">11</span><span class="cs">const router = useRouter()</span></div>
+<div class="cl"><span class="ln">4</span><span class="cs">const router = useRouter()</span></div>
 <div class="nx">↳ 跳转用</div>
-<div class="cl"><span class="ln">12</span><span class="cs">const loading = ref(false)</span></div>
+<div class="cl"><span class="ln">5</span><span class="cs">const loading = ref(false)</span></div>
 <div class="nx">↳ 转圈</div>
-<div class="cl"><span class="ln">13</span><span class="cs">const act = ref({})</span></div>
+<div class="cl"><span class="ln">6</span><span class="cs">const act = ref({})</span></div>
 <div class="nx">↳ 当前活动的详情数据</div>
-<div class="cl"><span class="ln">14</span><span class="cs">const signups = ref([])</span></div>
+<div class="cl"><span class="ln">7</span><span class="cs">const signups = ref([])</span></div>
 <div class="nx">↳ 报名名单（管理者才查）</div>
-<div class="cl"><span class="ln">15</span><span class="cs">const dialogVisible = ref(false)</span></div>
+<div class="cl"><span class="ln">8</span><span class="cs">const dialogVisible = ref(false)</span></div>
 <div class="nx">↳ 编辑弹窗开关</div>
 </div>
 <h3>四个 computed 算出来的值（151-172 行）</h3>
@@ -1457,7 +1313,7 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 <div class="warnbox"><b>一个真实漏洞（可主动提）：</b>详情页只查了活动存不存在，没判断状态，学生地址栏直接敲 /activities/5，活动已下架也能看到。修法：detail 接口加 role 参数，仅「status==0 且 STUDENT」时拒绝——注意下架活动对管理者必须可见，否则没法重新上架。</div>
 </section>
 <section id="s9">
-<h2>3.3 我发布的 MyActivities.vue（完整 194 行，讲关键部分）</h2>
+<h2>3.3 我发布的 MyActivities.vue（讲主体代码）</h2>
 <p class="path">frontend/src/views/MyActivities.vue</p>
 <p class="lead"><b>这文件是干嘛的：</b>组织者专用的表格页，只列出自己发布的活动，能编辑、上下架、删除。跟列表页最大区别：用 <code>el-table</code> 表格，不是卡片。</p>
 <h3>加载：调 mine 接口（107-121 行）</h3>
@@ -1520,7 +1376,7 @@ ServiceImpl 拿 userId 判断「是不是本人发布的」、算 joined（我�
 <p>逻辑跟列表页几乎一样，只是换成表格。<code>openCreate</code> 传 null、<code>openEdit</code> 传活动对象——弹窗靠<b>有没有 id</b> 判断是新增还是修改。</p>
 </section>
 <section id="s10">
-<h2>3.4 发布弹窗 ActivityFormDialog.vue（完整 157 行，讲关键部分）</h2>
+<h2>3.4 发布弹窗 ActivityFormDialog.vue（讲主体代码）</h2>
 <p class="path">frontend/src/components/ActivityFormDialog.vue</p>
 <p class="lead"><b>这文件是干嘛的：</b>一个被列表页和我发布的页共用的弹窗表单，新增和修改活动都用它。它是「子组件」——通过 props 接收数据、通过 emit 通知父组件。</p>
 <h3>组件怎么跟外面通信（61-81 行）</h3>
