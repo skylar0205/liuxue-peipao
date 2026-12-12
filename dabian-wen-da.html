@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>答辩追问预测清单 · 刘雪 · 活动管理模块</title>
+<style>
+  :root{--bg:#f5f8f6;--card:#fff;--ink:#1d2b28;--sub:#5c6f69;--line:#e2eae6;--primary:#12655c;--soft:#e8f3ef;--accent:#b0603f;--purple:#5b4bb5;--purplesoft:#f1eeff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+  a{color:var(--primary)}
+  .wrap{max-width:980px;margin:0 auto;padding:18px 16px 80px}
+  header.hero{background:linear-gradient(135deg,#12655c,#2f8a78);color:#fff;border-radius:16px;padding:24px 26px;margin-bottom:18px}
+  header.hero h1{margin:0 0 6px;font-size:23px}
+  header.hero p{margin:4px 0;opacity:.95;font-size:14px}
+  .badge{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:2px 11px;font-size:12px;margin-right:6px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:16px}
+  h2{margin:0 0 12px;font-size:19px;padding-left:11px;border-left:4px solid var(--primary)}
+  h3{font-size:16px;margin:18px 0 8px;color:#0d4f48}
+  p{margin:8px 0}
+  .lead{background:var(--soft);border-radius:10px;padding:12px 15px;margin:10px 0;font-size:14.5px}
+  .say{background:var(--purplesoft);border-left:4px solid var(--purple);border-radius:8px;padding:10px 14px;margin:9px 0;font-size:14px}
+  .say b{color:var(--purple)}
+  .warn{background:#fff4e9;border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
+  .key{background:#fff8e6;border-left:4px solid #e0a800;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#eef4f1;font-weight:600;color:#0d4f48}
+  tr:nth-child(even) td{background:#fbfdfc}
+  code{font-family:Consolas,"Courier New",monospace;background:#eef2f0;padding:1px 5px;border-radius:4px;font-size:12.8px;color:#0d4f48}
+  .q{background:#f7fbfa;border:1px dashed #b9d3cb;border-radius:9px;padding:10px 13px;margin:8px 0;font-size:13.8px}
+  .q .qt{font-weight:700;color:var(--primary)}
+  .step{display:inline-block;background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-size:12px;margin-right:6px}
+  .no{display:inline-block;background:#c0392b;color:#fff;border-radius:5px;padding:0 8px;font-size:12px;margin-right:5px}
+  .yes{display:inline-block;background:#12655c;color:#fff;border-radius:5px;padding:0 8px;font-size:12px;margin-right:5px}
+  .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:22px}
+  ol,ul{padding-left:22px;margin:8px 0}
+  li{margin:6px 0}
+  @media (max-width:600px){.wrap{padding:12px 10px 60px} section{padding:14px 13px} table{font-size:12.5px} th,td{padding:7px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>🎯 答辩追问预测清单</h1>
+  <p>刘雪 · 校园志愿服务管理系统 · 活动管理模块</p>
+  <p>根据已经答辩同学的真实提问反推，按老师提问的套路整理。每个回答都对着你<b>真实实现的代码和表</b>，能直接念。</p>
+  <p style="margin-top:10px"><span class="badge">先演示功能</span><span class="badge">再问用了啥</span><span class="badge">深挖怎么实现</span><span class="badge">追问判断逻辑</span></p>
+</header>
+
+<section>
+  <h2>一、老师提问的套路（从同学那反推）</h2>
+  <div class="lead">你朋友被问的 4 道题，其实踩的是老师固定的几步。看清套路，就知道该准备什么：</div>
+  <table>
+    <tr><th>步骤</th><th>老师会说什么</th><th>你要准备什么</th><th>你朋友踩的是哪步</th></tr>
+    <tr><td><span class="step">1</span></td><td>「先演示一下你的功能」</td><td>演示路径 + 边点边说的台词（手册第 5 章）</td><td>—</td></tr>
+    <tr><td><span class="step">2</span></td><td>「用了哪些技术 / 什么框架」</td><td>技术栈 + 架构一句话说清（本清单第二部分）</td><td>—</td></tr>
+    <tr><td><span class="step">3</span></td><td>「这个功能是怎么实现的」</td><td>挑一个功能走完整链路（手册第 4 章）</td><td>✅ 你朋友被问到</td></tr>
+    <tr><td><span class="step">4</span></td><td>「怎么判断把 XX 放到失效的地方」</td><td>状态 / 下架 / 拦截的具体判断逻辑（本清单第三部分）</td><td>✅ 你朋友被问到</td></tr>
+    <tr><td><span class="step">5</span></td><td>「树形结构怎么实现」「环形验证」</td><td>随机抽查计算机基础，跟项目不一定强相关</td><td>✅ 你朋友被问到</td></tr>
+  </table>
+  <div class="warn"><b>先分清哪些是你要背的：</b>第 1~4 步都跟你的项目直接相关，必须准备；第 5 步是老师看基础功的抽查，<b>你项目里没有树形结构，也用不到环形验证</b>，别硬编——第四部分给了你诚实接话的办法。</div>
+</section>
+
+<section>
+  <h2>二、展示完几乎必问的 5 个通用题</h2>
+
+  <div class="q"><div class="qt">Q1. 你负责哪个模块？做了哪些功能？</div>
+  <div class="say"><b>这样答：</b>「我负责活动管理模块。后端 5 个文件——实体类、Mapper、Service 接口、Controller、ServiceImpl；前端 4 个页面——列表页、详情页、我发布的、发布弹窗。功能一共 7 个接口：分页查询、详情、发布、编辑、删除、上下架、我发布的活动。」</div></div>
+
+  <div class="q"><div class="qt">Q2. 用了哪些技术？</div>
+  <div class="say"><b>这样答：</b>「后端 Spring Boot + MyBatis-Plus + MySQL，前端 Vue3 + Element Plus，登录鉴权用 JWT。」<br><b>再补一句：</b>「MyBatis-Plus 单表增删改查不用手写 SQL，条件构造器拼查询条件方便。」</div></div>
+
+  <div class="q"><div class="qt">Q3. 系统整体架构是什么？</div>
+  <div class="say"><b>这样答：</b>「前后端分离。后端分四层：Controller 接请求和参数、Service 写业务逻辑、Mapper 操作数据库、Entity 对应表。前端 Vue3 组件调用封装好的 api 发请求。身份靠 JWT token，拦截器把 userId 和 role 取出来给后端用。」</div></div>
+
+  <div class="q"><div class="qt">Q4. 数据库几张表？你用到哪几张？</div>
+  <div class="say"><b>这样答：</b>「一共 7 张表：用户表、活动表、报名表、签到表、时长汇总表、公告表、反馈表。我这个模块主要用 activity 活动表，另外联查 sys_user 拿发布人姓名、registration 报名表算报名人数和我是否报名。」</div></div>
+
+  <div class="q"><div class="qt">Q5. 你这个模块难点 / 亮点是什么？</div>
+  <div class="say"><b>这样答：</b>「列表要显示报名人数、我是否报名，这些字段活动表里没有，数据散在三张表。如果一条条查，一页 20 条会打出四十多条 SQL。我做的是批量查询——发布人用 IN 一次查、报名人数用 group by 一次统计、我报没报名查一次，固定 3 条 SQL，不随条数增长。」<br><span style="color:#5c6f69;font-size:13px">（这段在手册 2.5 fillExtra 和 4.1，务必背熟，是最容易拿分的点）</span></div></div>
+</section>
+
+<section>
+  <h2>三、重点：怎么判断"放到失效的地方"★</h2>
+  <div class="lead">你朋友被问的这道题，在你项目里<b>正好有三处真实对应</b>。这是你最好答的题，因为它就是你的核心逻辑。</div>
+
+  <h3>① 活动下架 —— 最典型的"置为失效"</h3>
+  <div class="say"><b>这样答：</b>「下架不是真删，是把 status 字段改成 0。我在 Controller 有个专门的接口 <code>PUT /api/activity/{id}/status?status=0</code>，ServiceImpl 里只 <code>new</code> 一个装了 id 和 status 的对象，<code>updateById</code> 只改 status 这一列，不动别的字段。」<br><b>老师追问「学生怎么看不到的」：</b>「学生查列表时，<code>pageQuery</code> 里加了 <code>ne(status, 0)</code>，就是把已下架的排除掉。但数据还在，管理员能看见、能重新上架。」</div>
+
+  <h3>② 删除前拦截 —— 有报名就不让"失效"</h3>
+  <div class="say"><b>这样答：</b>「删除我之前会先查报名数，<code>selectCount</code> 查报名表里有几条指向这个活动。只要大于 0 就抛异常拦住，提示改成下架。因为直接删了，报名记录就指向一个不存在的活动，成了孤儿数据。数据库外键也会拦，但我在应用层先查一次，是为了给用户一句人话提示。」</div>
+
+  <h3>③ 报名驳回 —— 驳回不算"已报名"</h3>
+  <div class="say"><b>这样答：</b>「报名审核状态 audit_status 有 0 待审核、1 通过、2 驳回。我算『我是否报名』和『报名人数』的时候都把 2 驳回排除了——查 joined 用 <code>ne(audit_status, 2)</code>，统计人数的 SQL 也写了 <code>audit_status != 2</code>。这样被驳回的人按钮不会显示『已报名』，也不占名额。」</div>
+
+  <div class="key"><b>一句话总结这道题：</b>『我用 status 这类状态字段来标记失效，改状态用专门的接口只更新那一列；查的时候按角色和状态过滤——学生看不到下架的，驳回的不算报名，有报名的活动不让删只能下架。』</div>
+</section>
+
+<section>
+  <h2>四、树形结构 / 环形验证 —— 你没有，别硬编</h2>
+  <div class="warn"><b>先说清楚：</b>你项目里我核对过源码和数据库，<b>没有树形结构、没有 parent_id 自关联、没有环形验证</b>。活动是平铺的一张表，用 <code>type</code> 字段（迎新/支教/环保…）分类，那是字符串标签，不是父子层级的树。你朋友被问这两道，多半是他们组做了分类目录或组织架构。</div>
+
+  <div class="q"><div class="qt">万一老师问「你的分类怎么做的 / 有没有树形结构」</div>
+  <div class="say"><b>诚实答：</b>「老师，我这个模块没有做树形结构。活动是平铺的，用 type 字段做类型标签，比如迎新、支教、环保，前端是下拉框筛选，没有父子层级，所以没用到递归和树的算法。」<br><b>想加分就补一句：</b>「如果后面要加分类导航树，我会给活动类型加 parent_id 自关联，用递归或者 MySQL 的 CTE 查子树；插入节点时做环路检测——沿着 parent_id 一路往上找祖先，看会不会绕回自己，绕回来就说明成环了、拒绝保存。」</div></div>
+
+  <div class="q"><div class="qt">万一老师问「环形验证 / 环形校验」</div>
+  <div class="say"><b>诚实答：</b>「环形校验一般是防止树形结构里出现环（A 的父节点是 B、B 的父节点又是 A），或者防止表单/依赖出现循环引用。我的系统里没有树形结构和循环依赖，所以没用到这块。但原理我了解，就是DFS 遍历时记录访问路径，遇到已经访问过的节点就判定成环。」</div></div>
+  <div class="key"><b>铁律：</b>老师问到你没做的东西，<b>先说没有，再讲你知道的原理和改进思路</b>，千万别点头装作做过——一追代码细节就露馅，反而扣分。诚实 + 懂原理，比硬编安全得多。</div>
+</section>
+
+<section>
+  <h2>五、数据库 / 设计类追问</h2>
+
+  <div class="q"><div class="qt">Q. 用户和活动是多对多，为什么要拆一张报名表？</div>
+  <div class="say"><b>答：</b>「一个学生能报多个活动、一个活动有多个学生报名，是多对多，必须中间表。而且报名本身有属性——报名时间、审核状态、备注，这些不能塞进用户表或活动表。所以拆出 registration 表，用 activity_id 和 user_id 关联两张表，还加了联合唯一约束防止重复报名。」</div></div>
+
+  <div class="q"><div class="qt">Q. 为什么报名和签到是 1:1？</div>
+  <div class="say"><b>答：</b>「一条报名记录最多对应一次签到，所以 checkin 表里用 registration_id 关联，还加了唯一约束 uk_registration，防止同一条报名重复签到。」</div></div>
+
+  <div class="q"><div class="qt">Q. 状态为什么用数字不用文字？</div>
+  <div class="say"><b>答：</b>「数字省空间、比较快，代码里用常量命名，比如 <code>STATUS_OFF=0</code>，不会到处写裸 0 写错。前端再映射成汉字显示，比如 1 显示『报名中』、0 显示『已下架』。」</div></div>
+
+  <div class="q"><div class="qt">Q. 表里的唯一约束有什么用？</div>
+  <div class="say"><b>答：</b>「<code>uk_activity_user(activity_id,user_id)</code> 防止同一个学生重复报同一个活动；<code>uk_registration</code> 防止重复签到；<code>uk_user_semester</code> 防止同一学期时长被重复累加。约束放数据库层，就算应用层漏判也兜得住。」</div></div>
+</section>
+
+<section>
+  <h2>六、老师挑刺 / 改进类追问</h2>
+
+  <div class="q"><div class="qt">Q. 为什么用 Objects.equals 不用 ==？</div>
+  <div class="say"><b>答（高频，必须秒答）：</b>「这里两个都是 Long 对象，<code>==</code> 比的是内存地址，Long 在 -128~127 有缓存碰巧相等，超过 127 就是两个不同对象，<code>==</code> 会误判成不相等，导致用户改不了自己的活动。<code>Objects.equals</code> 比的是数值，还能处理 null。」</div></div>
+
+  <div class="q"><div class="qt">Q. 前端校验了，后端为什么还要校验？</div>
+  <div class="say"><b>答：</b>「前端校验只是为了界面好看，用户用 Postman 直接调接口就绕过了。后端是最后一道门，必须自己再拦一遍。像结束时间必须晚于开始时间、招募人数大于 0，两边都写了。」</div></div>
+
+  <div class="q"><div class="qt">Q. 学生能自己发布 / 改别人的活动吗？</div>
+  <div class="say"><b>答：</b>「不能。前端用 <code>canManage()</code> 把按钮藏起来，但那只是好看。真正的防线在后端：发布时 <code>checkManageRole</code> 只允许管理员和组织者；修改删除时 <code>checkOwner</code> 拿 token 里的 userId 和活动发布人比对，不是本人的就抛异常。身份从 token 来，前端伪造不了。」</div></div>
+
+  <div class="q"><div class="qt">Q. 哪里还能改进？</div>
+  <div class="say"><b>答（先说三条）：</b>「一是详情页没校验下架状态，学生直接敲网址还能看到已下架活动；二是 pageSize 没设上限，能一次查很多条；三是上下架没有状态迁移规则，已结束的活动理论上也能改回报名中。这些都是我后面会补的。」<br><span style="color:#5c6f69;font-size:13px">（完整的 9 条改进在手册第 6 章）</span></div></div>
+</section>
+
+<section>
+  <h2>七、被问懵了的万能接话</h2>
+  <div class="lead">真被问到没准备的，<b>别沉默、别硬编</b>，用这个模板争取思考时间：</div>
+  <div class="say"><b>模板：</b>「老师这块我的实现大概是在 [某个方法] 的这一步，我的思路是先 [查数据 / 判权限 / 改状态]，具体代码我记得是这样……我可以看一下再说。」<br><b>如果确实没做：</b>「这个功能我没有实现，我的模块主要是活动的增删改查和上下架。您说的这个我了解原理，如果是我来做会这样设计……」</div>
+  <div class="key"><b>三条保命原则：</b><br>1. <b>诚实 &gt; 硬编</b>——没做的说没做，懂原理能挽回印象；编的一追就穿。<br>2. <b>往你的实现上靠</b>——尽量把问题引到活动增删改查、状态判断、权限、批量查询这几块你熟的地方。<br>3. <b>边界要清楚</b>——报名审核、签到、时长统计是鲁寒雪和郝乐琦的模块，老师深挖你就说「那块是同组同学负责的，我这边只调用接口显示状态」，别替别人答。</div>
+</section>
+
+<p class="foot">本清单依据你项目的真实源码、数据库脚本和已答辩同学的提问整理。配合《答辩代码讲解手册》使用：这份看「问什么、怎么答」，那份看「代码逐行怎么讲」。</p>
+
+</div>
+</body>
+</html>
