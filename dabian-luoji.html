@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>答辩实现逻辑讲稿 · 刘雪 · 活动管理模块</title>
+<style>
+  :root{--bg:#f5f8f6;--card:#fff;--ink:#1d2b28;--sub:#5c6f69;--line:#e2eae6;--primary:#12655c;--soft:#e8f3ef;--accent:#b0603f;--gold:#c8901a;--goldsoft:#fff8e6;--purple:#5b4bb5;--purplesoft:#f1eeff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;font-size:15px}
+  a{color:var(--primary)}
+  .wrap{max-width:980px;margin:0 auto;padding:18px 16px 80px}
+  header.hero{background:linear-gradient(135deg,#12655c,#2f8a78);color:#fff;border-radius:16px;padding:24px 26px;margin-bottom:18px}
+  header.hero h1{margin:0 0 6px;font-size:23px}
+  header.hero p{margin:4px 0;opacity:.95;font-size:14px}
+  .badge{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:2px 11px;font-size:12px;margin-right:6px;margin-top:6px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:16px}
+  h2{margin:0 0 12px;font-size:19px;padding-left:11px;border-left:4px solid var(--primary)}
+  h3{font-size:16px;margin:20px 0 8px;color:#0d4f48}
+  p{margin:8px 0}
+  .lead{background:var(--soft);border-radius:10px;padding:12px 15px;margin:10px 0;font-size:14.5px}
+  .say{background:var(--purplesoft);border-left:4px solid var(--purple);border-radius:8px;padding:11px 14px;margin:9px 0;font-size:14px}
+  .say b{color:var(--purple)}
+  .warn{background:#fff4e9;border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
+  .key{background:var(--goldsoft);border-left:4px solid var(--gold);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14px}
+  .key b{color:#95690c}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#eef4f1;font-weight:600;color:#0d4f48}
+  tr:nth-child(even) td{background:#fbfdfc}
+  .q{background:#f7fbfa;border:1px dashed #b9d3cb;border-radius:9px;padding:11px 14px;margin:10px 0;font-size:14px}
+  .qt{font-weight:700;color:var(--primary);margin-bottom:3px}
+  .step{display:inline-block;background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-size:12px;margin-right:6px}
+  .chip{display:inline-block;background:#eef4f1;color:#0d4f48;border-radius:7px;padding:2px 9px;font-size:12.5px;margin:3px 4px 0 0}
+  /* 流程图 */
+  .flowbox{background:#f3f8f6;border:1px solid #d8e8e2;border-radius:12px;padding:16px 14px;margin:12px 0}
+  .flowrow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px}
+  .fnode{flex:1;min-width:110px;background:#fff;border:1.5px solid var(--primary);border-radius:10px;padding:10px 8px;text-align:center;font-size:13px;font-weight:600;color:#0d4f48}
+  .fnode small{display:block;font-weight:400;color:var(--sub);font-size:11.5px;margin-top:3px}
+  .farr{align-self:center;color:var(--primary);font-size:19px;font-weight:700;padding:0 2px}
+  /* 功能卡 */
+  .fun{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:#fff}
+  .fun-hd{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .fun-num{background:var(--primary);color:#fff;border-radius:8px;width:30px;height:30px;line-height:30px;text-align:center;font-weight:700;flex:none}
+  .fun-title{font-size:16px;font-weight:700;color:#0d4f48}
+  .fun-oneline{color:var(--sub);font-size:13.5px;margin:2px 0 8px}
+  .flist{margin:8px 0 4px;padding-left:0;list-style:none;counter-reset:fl}
+  .flist li{position:relative;padding:6px 0 6px 34px;border-bottom:1px dashed #eef0ec;line-height:1.7;font-size:14px}
+  .flist li:last-child{border-bottom:none}
+  .flist li::before{content:"";counter-increment:fl;position:absolute;left:0;top:10px;width:22px;height:22px;background:var(--soft);color:var(--primary);border-radius:50%;text-align:center;line-height:22px;font-size:12px;font-weight:700}
+  .flist li::after{content:counter(fl);position:absolute;left:0;top:10px;width:22px;text-align:center;line-height:22px;font-size:12px;font-weight:700;color:var(--primary)}
+  .frame{background:#0f2e2a;color:#eaf5f1;border-radius:10px;padding:14px 16px;margin:12px 0;font-size:14px}
+  .frame .fr{display:inline-block;background:#1c4a43;border-radius:7px;padding:5px 11px;margin:4px 4px 4px 0;font-weight:600;color:#fff}
+  .frame .frarr{color:#7fd4bf;margin:0 3px;font-weight:700}
+  .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:22px}
+  ol,ul{padding-left:22px;margin:8px 0}
+  li{margin:6px 0}
+  @media (max-width:600px){.wrap{padding:12px 10px 60px} section{padding:14px 13px} table{font-size:12.5px} th,td{padding:7px 8px} .fnode{min-width:80px;font-size:12px} .farr{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>🗣️ 答辩实现逻辑讲稿</h1>
+  <p>刘雪 · 校园志愿服务管理系统 · 活动管理模块</p>
+  <p>老师说<strong>不问代码</strong>，只问「这个功能怎么实现的」「整体逻辑是什么」。这份稿子全程大白话、零代码符号，照着念就行。</p>
+  <p style="margin-top:8px"><span class="badge">一个万能框架</span><span class="badge">整体逻辑怎么说</span><span class="badge">8 个功能逐个讲</span><span class="badge">追问怎么接</span></p>
+</header>
+
+<section>
+  <h2>零、先看这个：一句话降维（背下来）</h2>
+  <div class="key">
+    <b>你只需要记住一个套路：</b>我做的所有功能，本质上都是同一件事——<b>网页把用户操作发过来 → 后端先确认你是谁 → 判断能不能做 → 去数据库读写 → 把结果发回网页显示</b>。<br>
+    换句话说，<b>每个功能都是这五步的重复，只是"判断"和"读写"的内容不一样</b>。你把这五步说顺了，任何功能都能套上去，不用一个个死背。
+  </div>
+  <div class="frame">
+    <span class="fr">① 网页发请求</span><span class="frarr">→</span>
+    <span class="fr">② 确认身份</span><span class="frarr">→</span>
+    <span class="fr">③ 判断能不能做</span><span class="frarr">→</span>
+    <span class="fr">④ 读写数据库</span><span class="frarr">→</span>
+    <span class="fr">⑤ 结果返回显示</span>
+  </div>
+  <div class="say"><b>老师要你说"整体逻辑"时，先抛这句：</b>「我这个模块的所有功能，其实都是一套流程：前端发请求、后端先确认身份、再判断该不该让做、然后操作数据库、最后把结果返回给页面。不同的只是每一步里的具体内容。我拿发布这个功能举个例子……」——然后接下面第二部分的功能讲法。</div>
+</section>
+
+<section>
+  <h2>一、整体逻辑是什么（30 秒讲清系统）</h2>
+  <div class="lead">老师问"你这个系统整体是什么逻辑/什么架构"，别慌，按"系统是什么→分成几块→一次操作怎么流"三句话讲。</div>
+
+  <h3>1. 系统是什么（一句话）</h3>
+  <div class="q"><div class="qt">直接念</div>「这是一个校园志愿服务管理系统，学生能浏览和报名活动，组织者能发布和管理活动，管理员能看全站。我负责的是里面的<strong>活动管理模块</strong>，就是活动的增删改查、上下架，还有'我发布的活动'。」</div>
+
+  <h3>2. 分成几块（前后端 + 数据）</h3>
+  <div class="flowbox">
+    <div class="flowrow">
+      <div class="fnode">前端页面<small>用户看到、能点的界面</small></div>
+      <div class="farr">→</div>
+      <div class="fnode">后端服务<small>判断身份、处理逻辑</small></div>
+      <div class="farr">→</div>
+      <div class="fnode">数据库<small>真正存数据的地方</small></div>
+    </div>
+    <p style="text-align:center;color:var(--sub);font-size:12.5px;margin:10px 0 0">用户点一下 → 网页发请求给后端 → 后端处理并读写数据库 → 结果返回网页显示</p>
+  </div>
+  <div class="q"><div class="qt">直接念</div>「系统前后端分开。前端就是网页，负责显示和收集用户操作；后端负责判断身份、处理业务逻辑、读写数据库；数据库真正存数据。后端内部分三层——接请求的一层、写业务逻辑的一层、操作数据库的一层，各管各的，这样改一层不影响别处。」</div>
+
+  <h3>3. 数据存在哪（表的关系，讲清就加分）</h3>
+  <p>老师说"整体逻辑"，常会顺带问"数据怎么存的"。你不用背所有字段，讲清<strong>谁和谁有关系、为什么这么存</strong>就够：</p>
+  <table>
+    <tr><th>表</th><th>存什么</th><th>和活动的关系（要讲的点）</th></tr>
+    <tr><td>活动表</td><td>活动本身：标题、类型、地点、时间、人数、状态、发布人编号</td><td>主表，一条就是一个活动</td></tr>
+    <tr><td>用户表</td><td>用户信息和登录身份</td><td>一个用户能发多个活动，活动表只存发布人的编号</td></tr>
+    <tr><td>报名表</td><td>谁报了哪场活动、审核状态</td><td>一个活动很多人报、一个人报很多活动，所以单独拆一张表把这些关系连起来</td></tr>
+    <tr><td>签到表 / 时长表</td><td>签到记录、服务时长</td><td>报名审核通过才有后面的签到和时长，是别人的模块</td></tr>
+  </table>
+  <div class="say"><b>讲表的关键一句：</b>「活动和人是'多对多'——一个活动很多人报、一个人报很多活动，这种关系不能直接塞进活动表，所以我用一张报名表把它们连起来。这也是数据库设计里多对多要拆表的原则。」</div>
+</section>
+
+<section>
+  <h2>二、每个功能是怎么实现的（8 个功能，逐个念）</h2>
+  <div class="lead">每个功能我都按同一套路写：<b>一句话概括 → 分几步走 → 老师问"这个怎么实现的"怎么念</b>。你会发现套路完全一样——就是第零章那五步在变形。</div>
+
+  <div class="fun">
+    <div class="fun-hd"><span class="fun-num">1</span><span class="fun-title">发布活动</span></div>
+    <div class="fun-oneline">一句话：组织者填好表单，后端确认身份和内容没问题后存进数据库，活动默认"报名中"。</div>
+    <ol class="flist">
+      <li>组织者点"发布活动"，弹出一个空表单。</li>
+      <li>用户填的时候网页就先检查一遍：名称、类型、地点、时间、人数都得填，结束时间必须晚于开始时间，填错就弹红字，提交不了。</li>
+      <li>点发布后，网页把表单内容发给后端。</li>
+      <li>后端第一步先确认：你是不是组织者或管理员，学生不让发。</li>
+      <li>第二步再检查内容合不合规（和网页那遍一样，防止有人绕过网页直接调接口）。</li>
+      <li>第三步把"发布人"写成当前登录的人、把"状态"设成报名中、把"发布时间"用服务器的当前时间——这几个都不信网页填的，防止造假。</li>
+      <li>最后存进数据库，网页提示成功、刷新列表，新活动就出现在最前面。</li>
+    </ol>
+    <div class="say"><b>老师问"发布怎么实现的"，直接念：</b>「前端校验通过后把表单发给后端。后端先判断角色，只有组织者和管理员能发；再校验字段；然后把发布人、发布时间、状态这些不能信前端的字段覆盖成可信的值，最后存库，默认报名中。这样既保证合法，又防止用户伪造身份和时间。」</div>
+  </div>
+
+  <div class="fun">
+    <div class="fun-hd"><span class="fun-num">2</span><span class="fun-title">查看活动列表 / 搜索筛选</span></div>
+    <div class="fun-oneline">一句话：按条件去数据库查活动，再补三样页面上要显示、但活动表里没有的信息。</div>
+    <ol class="flist">
+      <li>用户在搜索框输入关键词、选类型或时间，点查询。</li>
+      <li>网页把条件发给后端，同时带上当前用户的身份。</li>
+      <li>后端先按身份区分：学生不显示已下架的活动，管理员可以按状态看全部。</li>
+      <li>按条件去数据库查，只查当前这一页的几条，不做全表扫描（分页）。</li>
+      <li>关键：页面每张卡片要显示"发布人姓名、报名人数、我报没报名"，但这三样活动表里都没有——姓名在用户表、人数要数报名表、是否已报名要看报名表里有没有你。所以分三次批量查出来，拼到每一条活动上。</li>
+      <li>结果返回网页，显示成卡片。</li>
+    </ol>
+    <div class="say"><b>老师问"列表怎么实现的 / 为什么分三次查"，直接念：</b>「列表要显示的这三样数据散在三张表里，如果每条活动都单独查一遍，一页十几条就要打出几十条查询，越翻越卡。我的做法是先收集这一页的活动编号，然后批量查三次——发布人一次、人数一次、我的报名状态一次——再在内存里配对贴回去。这样固定三次查询，不随条数增长，这就是避免 N+1 问题。」</div>
+  </div>
+
+  <div class="fun">
+    <div class="fun-hd"><span class="fun-num">3</span><span class="fun-title">看活动详情</span></div>
+    <div class="fun-oneline">一句话：点卡片跳到详情页，后端按编号查出这一场、补上报名情况，网页算出进度条和按钮。</div>
+    <ol class="flist">
+      <li>用户点一张卡片，网页跳到详情页，并把这场活动的编号告诉后端。</li>
+      <li>后端按编号查出这场活动，查不到就提示"活动不存在"。</li>
+      <li>同样补上发布人姓名、报名人数、当前用户报没报名。</li>
+      <li>返回给网页，网页自己算出报名进度条、还差几个名额、预计服务多久，再决定报名按钮显示"立即报名"还是"已报名"。</li>
+    </ol>
+    <div class="say"><b>老师问"详情怎么实现的"，直接念：</b>「前端把活动编号发过来，后端按编号查这条记录、补齐发布人和报名情况再返回。页面拿到数据后，自己根据报名人数和状态算出进度条和按钮该显示什么。这里要传两个东西：一个是活动编号，用来查是哪场；一个是当前用户，用来判断我报没报名。」</div>
+  </div>
+
+  <div class="fun">
+    <div class="fun-hd"><span class="fun-num">4</span><span class="fun-title">报名（你调用别人的模块）</span></div>
+    <div class="fun-oneline">一句话：学生点报名，写进报名表等审核，你这边只负责显示状态。</div>
+    <ol class="flist">
+      <li>学生点"立即报名"，先弹确认框。</li>
+      <li>网页调用报名模块的接口（这是同组同学负责的），把活动编号和自己报上去。</li>
+      <li>后端把这条报名写进报名表，状态是"待审核"。</li>
+      <li>审核通过后，列表和详情里"我是否已报名"就能查到，按钮变成"已报名"。</li>
+    </ol>
+    <div class="warn"><b>答辩边界：</b>报名、审核、签到、时长统计是别人的模块。老师深挖这些，你就说"那是报名签到模块的，我这边负责在活动列表和详情里调用接口、显示状态"——<b>别替别人答，也别不懂装懂</b>。</div>
+  </div>
+
+  <div class="fun">
+    <div class="fun-hd"><span class="fun-num">5</span><span class="fun-title">编辑活动</span></div>
+    <div class="fun-oneline">一句话：带出原信息改完提交，后端确认是你发的、再把不能改的字段盖回旧值，最后更新。</div>
+    <ol class="flist">
+      <li>点"编辑"，弹窗里带出这个活动原来的信息（因为有编号，网页就知道是修改不是新增）。</li>
+      <li>改完提交，网页把新内容发给后端。</li>
+      <li>后端先查出数据库里的原记录，确认这个活动确实是你发布的（管理员除外）。</li>
+      <li>再检查新内容合不合规。</li>
+      <li>把"发布人""创建时间"这两个不让改的字段，用数据库里的旧值盖回去，防止被人偷偷改掉。</li>
+      <li>最后更新数据库。</li>
+    </ol>
+    <div class="say"><b>老师问"编辑怎么实现的"，直接念：</b>「我先查出数据库里的原记录，不是为了拿数据，而是为了拿到真实的发布人来判断权限——不能拿前端传来的值判断，那等于让小偷自己说是不是主人。确认是本人后校验字段，再把发布人和创建时间用旧值盖回去，最后更新。」</div>
+  </div>
+
+  <div class="fun">
+    <div class="fun-hd"><span class="fun-num">6</span><span class="fun-title">删除活动</span></div>
+    <div class="fun-oneline">一句话：有人报名的不让删、提示改成下架，没人报名才真删。</div>
+    <ol class="flist">
+      <li>点删除，先弹确认框。</li>
+      <li>后端查出这条活动、确认是你发的。</li>
+      <li>关键：查一下这个活动有没有人报名。</li>
+      <li>有人报名就拦住不让删，提示"可以改为下架"；没人报名才真正从数据库删掉。</li>
+    </ol>
+    <div class="say"><b>老师问"为什么有报名就不让删"，直接念：</b>「如果直接删，报名表里那些报名记录就指向一个不存在的活动，成了找不到主的数据，统计也会对不上。所以先查报名数，有就不让删、建议下架。数据库的外键约束其实也会拦，我在应用层先查一遍是为了给用户一句人话提示。」</div>
+  </div>
+
+  <div class="fun">
+    <div class="fun-hd"><span class="fun-num">7</span><span class="fun-title">上架 / 下架</span></div>
+    <div class="fun-oneline">一句话：只改状态这一个字段，不是真删；下架后学生看不到，数据还在，随时能上架。</div>
+    <ol class="flist">
+      <li>在管理菜单点"上架"或"下架"。</li>
+      <li>后端先检查传过来的状态是不是合法的 0 或 1。</li>
+      <li>查出活动、确认是你发的。</li>
+      <li>只把"状态"这一个字段改掉，其他字段一个都不动——所以专门造一个只有编号和状态的对象去更新，避免误改别的数据。</li>
+    </ol>
+    <div class="say"><b>老师问"删除和上下架有什么区别"，直接念：</b>「删除是真把记录删掉，但有人报名时删不了；下架只是把状态改成已下架，学生列表里看不到，但记录还在，报名数据都保留，随时能再上架。所以想让一个活动'消失'又不想破坏历史数据，就用下架。」</div>
+    <div class="warn"><b>可主动提的改进（加分）：</b>现在只检查了"传的是不是 0 或 1"，没检查"当前状态能不能变过去"——比如已结束的活动能被改回报名中。可以说"我会加一张状态迁移规则表，改之前先查当前状态允不允许变到目标状态"。（手册第 6 章有完整话术）</div>
+  </div>
+
+  <div class="fun">
+    <div class="fun-hd"><span class="fun-num">8</span><span class="fun-title">我发布的活动</span></div>
+    <div class="fun-oneline">一句话：后端按"当前登录的人"筛选，只显示你自己发的，不用前端传身份。</div>
+    <ol class="flist">
+      <li>组织者进"我发布的"页面。</li>
+      <li>网页发请求，后端从登录信息里拿到"你是谁"。</li>
+      <li>查数据库时强制按"发布人 = 当前用户"筛选，天然就只看自己的。</li>
+      <li>标题搜索这一步后端没做，因为就你自己发的几条、数据量小，网页这边再过滤一下就行。</li>
+    </ol>
+    <div class="say"><b>老师问"这个页面为什么不传身份"，直接念：</b>「查自己发布的只需要按发布人编号筛选，天然就是自己的，不需要角色判断，也不怕越权——身份从登录信息里取，前端改不了。」</div>
+  </div>
+</section>
+
+<section>
+  <h2>三、老师追问"为什么这么做"，通用接法</h2>
+  <div class="lead">老师在你讲完实现后，最爱追"为什么这么设计"。这几条是万能理由，往任意功能上套。</div>
+  <table>
+    <tr><th>老师可能问</th><th>你的理由（直接念）</th></tr>
+    <tr><td>为什么不信前端传的身份？</td><td>前端可以随便传，但登录信息里的身份是系统发的、伪造不了。所以发布人、当前用户、角色都从登录信息取，不从页面参数取。</td></tr>
+    <tr><td>为什么前端校验了后端还校验？</td><td>前端校验只是为了好用，用户用工具直接调接口就能绕过。后端是最后一道门，必须自己再拦一遍。</td></tr>
+    <tr><td>为什么能算出来的不存数据库？</td><td>存了就容易过期、对不上。报名人数随时在变，姓名会改，是否已报名跟着人走——这些现查现算永远是最新的，也避免数据冗余。</td></tr>
+    <tr><td>为什么要分页 / 批量查？</td><td>数据一多，一次全查会慢、会占内存。分页只查当前页，批量查把多次查询合成几次，都是为了性能。</td></tr>
+    <tr><td>你怎么保证别人改不了我的活动？</td><td>每次修改、删除、上下架，后端都会查出数据库里的原记录，比对发布人是不是当前用户，不是就拦住（管理员除外）。</td></tr>
+    <tr><td>这个项目哪里还能改进？</td><td>三条就够：上下架加状态迁移规则；招募人数空值校验更友好；详情页也挡一下已下架活动。都是加校验，不动主体功能。</td></tr>
+  </table>
+  <div class="key"><b>万能收尾：</b>如果实在被问住，别硬编。说"这一点我当时没深入做，但按您的提示，我应该从××方向补，比如加校验、做批量优化"。<b>诚实 + 有思路，比瞎编强得多。</b></div>
+</section>
+
+<section>
+  <h2>四、完整口述（30 秒版 / 60 秒版，直接背）</h2>
+  <h3>30 秒版（老师让"简单说说整体逻辑"）</h3>
+  <div class="say">「我负责活动管理模块，做活动的增删改查、上下架和我发布的活动。整体上前、后端分开：前端负责显示和收集操作，后端判断身份、处理逻辑、读写数据库。我所有功能都是一套流程——前端发请求，后端先确认你是谁、判断能不能做，再去操作数据库，最后把结果返回显示。区别只在每一步的具体内容。比如发布，就是组织者填表、前端校验、后端确认身份和字段、把发布人和时间设成可信值、最后存库，活动默认报名中。」</div>
+
+  <h3>60 秒版（老师让"讲讲你做了什么、怎么实现的"）</h3>
+  <div class="say">「我负责活动管理模块，一共八个功能：发布、列表查询、详情、编辑、删除、上下架、我发布的活动，还有报名按钮的调用显示。技术上后端 Spring Boot 加 MyBatis-Plus 加 MySQL，前端 Vue3 加 Element Plus，登录用 JWT。<br><br>整体逻辑是前后端分离，我在后端内部分了三层——接请求、写业务逻辑、操作数据库。所有功能本质都是同一套：前端发请求、后端从登录信息确认身份、判断该不该让做、读写数据库、返回结果。<br><br>我做的时候重点考虑了三点：一是<strong>安全</strong>，发布人和当前用户都从登录信息取，改删之前都查是不是本人；二是<strong>性能</strong>，列表要显示的发布人、人数、是否已报名散在三张表，我用三次批量查补齐，避免一条条查的 N+1 问题；三是<strong>数据一致</strong>，能算出来的字段不存表，有人报名的活动不让删、只让下架。这就是我整个模块的思路。」</div>
+  <div class="foot">这份稿子全程不讲代码，专门应付老师问"怎么实现 / 整体逻辑"。配合《答辩追问预测清单》看追问，配合《代码讲解手册》看细节。</div>
+</section>
+
+</div>
+</body>
+</html>
